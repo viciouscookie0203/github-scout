@@ -1,1 +1,530 @@
-[]
+[
+  {
+    "full_name": "wrong-nebula/forma",
+    "name": "forma",
+    "owner": "wrong-nebula",
+    "html_url": "https://github.com/wrong-nebula/forma",
+    "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+    "language": "Rust",
+    "topics": [
+      "3d",
+      "3mf",
+      "ai-agents",
+      "cad",
+      "gltf",
+      "mcp",
+      "rust",
+      "step"
+    ],
+    "stars": 10677,
+    "forks": 841,
+    "created_at": "2026-12-02T18:09:07Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"输入 Forma-Pipe 脚本\"] --> B[\"解析与语义选择\"]\n  B --> C[\"纯 Rust 几何内核\"]\n  C --> D[\"布尔/倒角/抽壳等操作\"]\n  D --> E[\"工艺检查与特征查询\"]\n  E --> F[\"渲染 PNG/SVG\"]\n  E --> G[\"导出 GLB/STEP/STL 等\"]\n  F --> H[\"输出结果\"]\n  G --> H",
+    "summary": "一个用纯 Rust 重写的轻量级无头 3D 建模引擎，专为 AI Agent 设计，提供 CLI、WASM 和 MCP 服务，能快速生成和导出 3D 模型。",
+    "pain_point": "以前用无头 Blender 做 AI 建模，需要安装 953 MB 的桌面套件，写脆弱的 bpy 脚本，启动慢、内存高、容易出错；现在用 Forma 只需一个约 1.7 MB 的二进制文件，通过声明式管道语言和语义选择器，几毫秒就能完成建模和导出。",
+    "core_features": [
+      "声明式 Forma-Pipe 语言：用管道串联基础几何体和操作（如 box | bevel | shell | cut），配合语义选择器（如 vertical、top_rim），避免脆弱的顶点索引。",
+      "纯 Rust 几何内核：支持水密流形布尔运算、倒角、抽壳、细分曲面、螺纹、放样等，并内置 BVH 加速和确定性工艺检查。",
+      "零 GPU 渲染与导出：内置多视角 PNG 渲染器和 SVG 技术蓝图生成，支持导入导出 GLB、OBJ、STL、STEP、3MF 等格式。"
+    ],
+    "usage_examples": [
+      "比如你想快速生成一个带孔的法兰盘模型并导出 GLB 和预览图时，可以用它运行一行命令，几毫秒内得到结果。",
+      "比如团队在开发 AI Agent 需要自动生成 3D 零件并检查壁厚、间隙等工艺约束时，用它能通过 MCP 工具或 CLI 完成建模和检查。",
+      "比如你想在网页前端直接运行 3D 建模逻辑而不依赖后端时，可以用它的 WASM 版本通过 npm 零安装调用。"
+    ],
+    "applicable_scenarios": "适合 AI Agent 开发者、需要轻量级无头 3D 建模的工程师、以及希望在前端或边缘设备运行 3D 建模逻辑的团队；尤其适合快速原型设计、自动化零件生成和工艺检查场景。",
+    "platform_dependencies": [
+      "Rust 工具链（如需从源码构建原生二进制）",
+      "Node.js/npm（如需使用 WASM 版本零安装运行）",
+      "可选：Blender（如需导出 .blend 格式，通过可选桥接）"
+    ],
+    "category": "AI Agent"
+  },
+  {
+    "full_name": "mxhm11cr/WSM",
+    "name": "WSM",
+    "owner": "mxhm11cr",
+    "html_url": "https://github.com/mxhm11cr/WSM",
+    "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+    "language": "C++",
+    "topics": [],
+    "stars": 4065,
+    "forks": 251,
+    "created_at": "2026-12-02T08:36:55Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"Windows 用户\"] --> B[\"WSM 安装向导\"]\n  B --> C[\"后台 macOS 运行时\"]\n  C --> D[\"虚拟 GPU / Metal 支持\"]\n  C --> E[\"应用库与安装器\"]\n  E --> F[\"独立 macOS 应用窗口\"]\n  F --> G[\"Windows 任务栏 / 开始菜单 / 桌面快捷方式\"]\n  F --> H[\"共享剪贴板 / 文件拖放 / Windows 文件夹\"]\n  C --> I[\"空闲暂停与内存回收\"]",
+    "summary": "WSM 让 Windows 电脑能直接运行 macOS 应用，每个应用像普通 Windows 窗口一样出现在任务栏和桌面上，后台自动管理一个 macOS 运行环境。",
+    "pain_point": "以前想在 Windows 上用 macOS 软件，要么装双系统重启切换，要么买 Mac 设备，要么忍受虚拟机里卡顿的整屏界面；现在 WSM 把 macOS 应用单独开窗、和 Windows 程序并排使用，省去切换设备的麻烦。",
+    "core_features": [
+      "独立应用窗口：macOS 应用有自己的任务栏图标，可像 Windows 程序一样缩放、全屏和悬停查看菜单",
+      "应用库与安装：内置 38 个 macOS 系统应用（如 Finder、终端、备忘录），也支持打开 .dmg、.pkg、.app 安装包",
+      "桌面集成：共享剪贴板、文件拖放、Windows 文件夹出现在 Finder 里，还支持 AltGr 输入和快捷方式",
+      "GPU 加速：通过虚拟 GPU 向 macOS 运行环境提供 Metal 支持，改善图形性能"
+    ],
+    "usage_examples": [
+      "比如你想在 Windows 笔记本上临时用 Xcode 编译一个 iOS 项目时，可以用 WSM 打开 Xcode，首次启动会自动处理组件安装和许可协议，编译窗口和 Windows 其他程序并排显示。",
+      "比如团队里有人发来一个只有 macOS 版的 .dmg 安装包，你不想换电脑时，可以用 WSM 直接打开这个安装包，把应用装进 WSM 应用库并从开始菜单启动。",
+      "比如你想在 Windows 上测试 Safari 浏览器的网页兼容性时，可以用 WSM 从系统应用文件夹里启动 Safari，像普通窗口一样调整大小、复制粘贴网址。"
+    ],
+    "applicable_scenarios": "适合需要在 Windows 电脑上偶尔或轻度使用 macOS 专属软件（如 Xcode、Safari、GarageBand、Logic Pro 等）的开发者、测试人员和普通用户；不适合要求 100% 稳定、高性能或长期重度运行 macOS 应用的场景，因为项目仍处于开发阶段，存在兼容性和延迟问题。",
+    "platform_dependencies": [
+      "Windows 10 21H2 或更新版本 / Windows 11，仅限 x64 架构",
+      "硬件虚拟化已开启，且 Windows Hypervisor Platform 可用",
+      "至少 6 GB 内存（多任务建议更多），推荐 SSD 和足够磁盘空间",
+      "支持 Vulkan 的 GPU",
+      "首次安装需要互联网连接"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "gamingwithhomie/larp",
+    "name": "larp",
+    "owner": "gamingwithhomie",
+    "html_url": "https://github.com/gamingwithhomie/larp",
+    "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+    "language": "HLSL",
+    "topics": [],
+    "stars": 3941,
+    "forks": 712,
+    "created_at": "2026-12-05T11:09:19Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"用户自备游戏文件\"] --> B[\"configure.cmd 指向游戏目录\"]\n  B --> C[\"选择 series-s / series-x 预设\"]\n  C --> D[\"larp.exe 兼容层\"]\n  D --> E[\"D3D12 图形转译\"]\n  D --> F[\"HLSL 着色器替换\"]\n  D --> G[\"输入与 mods 加载\"]\n  E --> H[\"Windows 上运行游戏\"]\n  F --> H\n  G --> H",
+    "summary": "一个把 Xbox Series 版游戏在 Windows 上原生跑起来的兼容层（把主机版可执行文件与资源转译到 PC 的 D3D12 图形接口），用户需自备游戏文件。",
+    "pain_point": "以前想在 PC 上玩 Xbox Series 主机版游戏，要么等官方移植，要么折腾模拟器且兼容性差；现在用这个兼容层，配合自己的游戏文件就能在 Windows 上直接启动并运行。",
+    "core_features": [
+      "提供 Xbox Series 到 Windows D3D12 的图形兼容层，并附带 HLSL 着色器转译与替换机制",
+      "内置 series-s / series-x 两档 VRAM 预设与 nv-profile 命令，方便按显卡显存调整着色器堆大小",
+      "提供 FULL 与 UPDATE 两种发布包，支持不重新编译着色器即可更新，并附带 SHA-256 校验说明",
+      "支持 Raw Input 鼠标捕获、键鼠与 DualSense 手柄、mods 加载器，以及存档迁移"
+    ],
+    "usage_examples": [
+      "比如你想在自己的 Windows PC 上运行已购买的 Xbox Series 版游戏时，可以用它解压 FULL 包、运行 configure.cmd 指向游戏目录，再执行 series-x.cmd 启动。",
+      "比如你用的是 8GB 显存的 NVIDIA 显卡，想避免着色器堆不足导致崩溃时，可以用它执行 larp.exe nv-profile --mb 1024 来调低着色器堆大小。",
+      "比如你想把主机上的存档迁移到 PC 继续玩，或者想加载社区 mod 时，可以用它按文档完成存档转移并把 mod 放进 mods 目录。"
+    ],
+    "applicable_scenarios": "适合拥有正版 Xbox Series 游戏文件、希望在 Windows PC 上原生运行该游戏并调整画质/输入/存档的玩家；也适合愿意按文档排查崩溃、参与兼容层测试与贡献的进阶用户。",
+    "platform_dependencies": [
+      "Windows 操作系统（发布包含 windows-nvidia 与 linux-proton 渠道，AMD 用户需用 -amd 预发布包）",
+      "用户自备的游戏文件（需包含 game_scarlett_master.exe 与 .rpf 资源文件），仓库本身不含任何游戏文件、代码或素材",
+      "NVIDIA 显卡需执行 nv-profile 设置着色器堆（8GB 显存用 --mb 1024，更大显存可用 --mb 2048）",
+      "需要 Direct3D 12 支持的显卡与驱动；AMD 显卡有单独的兼容性说明与退出码排查",
+      "可选：DualSense 手柄（USB/蓝牙）、mods 目录、controls.example.ini 自定义按键配置"
+    ],
+    "category": "模型与推理"
+  },
+  {
+    "full_name": "openai/mcpfs",
+    "name": "mcpfs",
+    "owner": "openai",
+    "html_url": "https://github.com/openai/mcpfs",
+    "description": "MCP Filesystem Tools",
+    "language": "Rust",
+    "topics": [],
+    "stars": 2218,
+    "forks": 117,
+    "created_at": "2026-12-01T22:52:12Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"MCP 服务器\\n(HTTP/stdio)\"] --> B[\"mcpfs-fusefs\\n挂载进程\"]\n  B --> C[\"本地挂载点\\n/tmp/mcp\"]\n  C --> D[\"tools/\\n可执行脚本\"]\n  C --> E[\"resources/\\n资源文件\"]\n  C --> F[\"skills/\\n技能目录\"]\n  B --> G[\"mcpfs-virtiofs\\n虚拟机共享\"]\n  G --> H[\"Linux 客户机\\n挂载点\"]",
+    "summary": "把 MCP 服务器挂载成只读文件系统，用普通 Unix 命令浏览资源、技能并执行工具。",
+    "pain_point": "以前要调用 MCP 服务器上的工具或读取资源，得写客户端代码或依赖特定界面；现在挂载成目录后，用 ls、cat 和命令行就能直接查看和执行。",
+    "core_features": [
+      "将单个或多个 MCP 服务器统一挂载为只读目录，工具、资源、技能分别出现在 tools/、resources/、skills/ 下",
+      "每个工具自动生成可执行脚本，支持 --help 查看参数、命名选项或 JSON 输入调用",
+      "支持 Linux FUSE 本地挂载和 vhost-user virtio-fs 虚拟机共享两种方式",
+      "多服务器挂载时自动合并目录，重名工具用“服务器名:工具名”区分"
+    ],
+    "usage_examples": [
+      "比如你想快速查看某个 MCP 服务器提供了哪些 API 端点时，可以用它挂载后执行 ls /tmp/mcp/tools 和 ./list_api_endpoints --help 直接浏览。",
+      "比如团队在调试文档搜索服务时，用它能挂载 OpenAI 文档 MCP，然后运行 search_openai_docs --pretty --query 'Responses API streaming' --limit=1 验证返回结果。",
+      "比如你想在虚拟机里复用宿主机上的 MCP 工具时，可以用 virtio-fs 后端把挂载点共享给 Linux 客户机，在客户机里像本地命令一样调用。"
+    ],
+    "applicable_scenarios": "适合需要快速探索、调试或集成 MCP 服务器的开发者；也适合在 Linux 桌面或虚拟机环境中，希望用标准 Unix 工具链操作 MCP 资源与工具的场景。",
+    "platform_dependencies": [
+      "Linux 操作系统（FUSE 挂载需要 /dev/fuse 和 fusermount3）",
+      "Rust 与 Cargo 构建工具链",
+      "C 编译器、pkg-config 和 OpenSSL 开发头文件（TLS 后端依赖）",
+      "Bash（挂载后的工具脚本使用 Bash 执行）",
+      "可选：QEMU 与 virtio-fs 支持（使用虚拟机共享后端时）",
+      "可选：MCPFS_BEARER_TOKEN 环境变量或 --bearer-token-env 指定的变量（访问需要认证的 HTTP MCP 服务器时）"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "luka0x12/Lyra",
+    "name": "Lyra",
+    "owner": "luka0x12",
+    "html_url": "https://github.com/luka0x12/Lyra",
+    "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
+    "language": "Python",
+    "topics": [],
+    "stars": 1684,
+    "forks": 192,
+    "created_at": "2026-12-02T20:52:39Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"原始数据 FineWeb-Edu / Cosmopedia / Python-Edu\"] --> B[\"流式数据加载 data.py\"]\n  B --> C[\"预训练 train.py\"]\n  C --> D[\"基础模型 Lyra-326M-base\"]\n  E[\"SFT 数据 lyra_sft.jsonl\"] --> F[\"SFT 数据构建 sft_data.py\"]\n  F --> G[\"指令微调 instruct.py\"]\n  D --> G\n  G --> H[\"指令模型 Lyra-326M-Instruct\"]\n  H --> I[\"终端聊天 chat.py\"]\n  D --> J[\"文本续写 generate.py\"]",
+    "summary": "一个从零训练的小型语言模型项目，包含预训练、指令微调、推理聊天全流程，让普通显卡也能跑起自己的对话模型。",
+    "pain_point": "以前想训练或微调自己的语言模型，往往需要多卡集群和大量数据工程经验；这个项目用单张 RTX 3060 Ti 跑通了完整流程，并公开了权重和踩坑记录，降低了入门门槛。",
+    "core_features": [
+      "完整训练流水线：从数据流式加载、预训练、SFT（监督微调，用问答对教模型回答问题）到终端聊天界面，代码全部开源。",
+      "低硬件门槛：在单张 RTX 3060 Ti（8GB 显存）上完成 326M 参数模型的预训练，总耗时约 180 小时，适合个人开发者复现。",
+      "失败记录文档：docs/architecture.md 详细记录了 9 个训练中遇到的典型 bug（如损失显示错误、断点续训回退、CUDA 图冲突），帮助新手避开同类坑。"
+    ],
+    "usage_examples": [
+      "比如你想在自己的电脑上跑一个能对话的小模型，又不想依赖云端 API 时，可以下载 Lyra-326M-Instruct 权重，运行 python chat.py 直接开始聊天。",
+      "比如你想学习语言模型训练流程，但缺少多卡环境时，可以用这个仓库的 train.py 和 data.py 在单张消费级显卡上复现预训练和 SFT 过程。",
+      "比如你想研究模型在训练中途为什么输出胡话（如把法国首都说成卢森堡），可以阅读 docs/architecture.md 里的失败记录，理解模型能力演化的中间状态。"
+    ],
+    "applicable_scenarios": "适合个人开发者、学生、小型研究团队，用于学习语言模型从零训练的全流程、在有限硬件上复现小模型、或基于公开权重做非商业的对话实验。",
+    "platform_dependencies": [
+      "Python 3.x（需安装 torch、sentencepiece、safetensors、numpy）",
+      "NVIDIA GPU（训练推荐 RTX 3060 Ti 8GB 显存；推理可用 CPU 但速度较慢）",
+      "Hugging Face 模型权重（需从 luka0x12/Lyra-326M-Instruct 下载）",
+      "约 32GB 系统内存（训练时）"
+    ],
+    "category": "模型与推理"
+  },
+  {
+    "full_name": "rinbayconra1977/mit-institute-free-ai-api",
+    "name": "mit-institute-free-ai-api",
+    "owner": "rinbayconra1977",
+    "html_url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
+    "description": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever.",
+    "language": "Multi-language",
+    "topics": [
+      "ai-api",
+      "ai-models",
+      "api-gateway",
+      "artificial-intelligence",
+      "chatbot",
+      "claude",
+      "developer-tools",
+      "free-ai",
+      "free-api",
+      "free-llm",
+      "glm",
+      "gpt",
+      "institute",
+      "institute-of-technology",
+      "llm",
+      "llm-api",
+      "massachusetts-institute-of-technology",
+      "mit",
+      "openai-compatible",
+      "opencode"
+    ],
+    "stars": 1382,
+    "forks": 30,
+    "created_at": "2026-12-04T15:01:52Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"客户端/OpenCode\"] --> B[\"首次请求\"]\n  B --> C[\"使用协议确认\"]\n  C -->|回复 Yes| D[\"OpenAI 兼容端点 /v1\"]\n  D --> E[\"模型路由\"]\n  E --> F[\"Claude 系列\"]\n  E --> G[\"GPT 系列\"]\n  E --> H[\"GLM 系列\"]\n  F --> I[\"返回结果\"]\n  G --> I\n  H --> I",
+    "summary": "一个号称由麻省理工学院提供的免费 AI 接口，把 Claude、GPT、GLM 等 13 个模型统一成 OpenAI 兼容格式，只需一个地址和一个固定密钥即可调用。",
+    "pain_point": "以前想同时试用 Claude、GPT、GLM 等不同厂商的模型，要分别注册账号、绑定信用卡、对接多套 SDK 和鉴权方式；现在只要把请求地址指向同一个 OpenAI 兼容端点，用统一密钥就能切换全部模型。",
+    "core_features": [
+      "OpenAI 兼容端点（baseURL 为 https://aimitlab.tech/v1，apiKey 固定为 aimitlab），现有 OpenAI SDK 或工具改两行配置即可接入",
+      "提供 13 个模型 ID（Claude Fable/Opus/Sonnet/Haiku、GPT-6 系列、GLM 5.x 系列），可通过 GET /v1/models 拉取完整清单",
+      "附带一键 PowerShell 脚本，可选在终端里直接对话，或自动安装并配置 OpenCode 编码代理",
+      "首次请求前弹出简短使用协议，回复 Yes 后 24 小时内免验证，无需注册和信用卡"
+    ],
+    "usage_examples": [
+      "比如你想在本地脚本里快速对比 Claude 和 GPT 对同一段代码的改写效果时，可以用它把 baseURL 指向 aimitlab.tech/v1、密钥填 aimitlab，循环切换 model 字段就能跑完一轮对比，不用开多个账号。",
+      "比如团队在给 OpenCode 这类开源编码代理做演示时，用它能一键写入 opencode.json 配置，让代理直接调用 13 个模型，省去逐个申请 API Key 的环节。",
+      "比如学生做课程项目、需要临时调用大模型生成测试数据时，用它在 PowerShell 里执行一条 irm 命令，就能在终端窗口直接和模型对话，不必先搭环境。"
+    ],
+    "applicable_scenarios": "适合想低成本试用多家主流大模型的学生、独立开发者和研究者；适合需要给 OpenCode 等 OpenAI 兼容工具快速配一个可用后端的场景；也适合做模型横向对比评测、教学演示和原型验证。不建议用于对稳定性、数据隐私和合规性有严格要求的生产业务。",
+    "platform_dependencies": [
+      "Windows PowerShell（一键脚本 irm ... | iex 为 PowerShell 语法；其他系统需手动写配置）",
+      "任意支持 OpenAI 兼容协议的客户端或 SDK（如 openai-python、OpenCode）",
+      "无需自备 API Key，使用固定密钥 aimitlab；首次请求需回复 Yes 同意使用协议",
+      "需要能访问 https://aimitlab.tech 的网络环境"
+    ],
+    "category": "AI Agent"
+  },
+  {
+    "full_name": "okimesem1983/blender-ai-mcp-addon",
+    "name": "blender-ai-mcp-addon",
+    "owner": "okimesem1983",
+    "html_url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+    "description": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+    "language": "Multi-language",
+    "topics": [
+      "ai-agents",
+      "ai-assistant",
+      "blender",
+      "blender-addon",
+      "blender-ai",
+      "blender-automation",
+      "blender-mcp",
+      "blender-plugin",
+      "blender-scripting",
+      "bpy",
+      "chatgpt",
+      "claude",
+      "gemini",
+      "llm",
+      "mcp",
+      "mcp-for-blender",
+      "mcp-server",
+      "model-context-protocol",
+      "ollama",
+      "opencode"
+    ],
+    "stars": 1360,
+    "forks": 4,
+    "created_at": "2026-12-04T15:18:15Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"用户在 Blender 或 Studio 输入需求\"] --> B[\"AI 助手读取场景上下文\"]\n  B --> C{\"单助手还是团队链\"}\n  C -->|\"单助手\"| D[\"调用 21 个场景工具执行操作\"]\n  C -->|\"团队链\"| E[\"经理拆分任务\"]\n  E --> F[\"执行者操作场景\"]\n  F --> G[\"审核者检查结果\"]\n  G -->|\"通过\"| H[\"更新视口与任务板\"]\n  G -->|\"不通过\"| I[\"一次修正后重审\"]\n  I --> G\n  D --> H\n  H --> J[\"外部 MCP 客户端也可连接操作\"]",
+    "summary": "把 AI 助手装进 Blender 的插件，能看懂场景、建模型、改材质、找素材，还内置 MCP 服务器让外部 AI 客户端也能操作 Blender。",
+    "pain_point": "以前在 Blender 里做重复建模、摆位、调材质只能手动点，或者自己写 bpy 脚本；现在用聊天描述需求，AI 会先检查场景再执行操作，还能用多智能体分工完成复杂任务。",
+    "core_features": [
+      "场景感知助手：动手前先读取场景和物体结构，让 AI 有上下文再改东西，减少瞎改",
+      "可视化 Studio 工作区：聊天、物体列表、视口截图、审批和任务板集中在一个窗口里",
+      "多模型接入：支持 OpenAI、Claude、Gemini、OpenRouter、Ollama 和自定义 API，可保存多套连接配置",
+      "单助手与团队链：简单改动用一个模型，复杂任务用经理、执行者、审核者分工，任务按顺序执行保证场景修改有序"
+    ],
+    "usage_examples": [
+      "比如你想快速搭一个产品展示场景时，用它可以对助手说“建一个带底座、相机和三盏灯的场景，底座用哑光蓝材质”，它会先检查场景再逐步创建。",
+      "比如你想把选中的物体复制成一排五个并均匀间隔时，用它可以一句话完成复制、排列并展示视口截图。",
+      "比如团队在做重复的资产整理和导出时，用它可以配置经理、执行者、审核者的团队链，让任务按顺序执行并自动审核结果。"
+    ],
+    "applicable_scenarios": "适合 Blender 艺术家加快迭代、技术美术自动化重复工作，以及想把 AI 工具接到 Blender 的开发者；也适合需要多智能体分工完成复杂场景任务的团队。",
+    "platform_dependencies": [
+      "Windows x64 操作系统（发布包目标平台）",
+      "Blender 4.2 或更高版本",
+      "至少一个 AI 提供商的 API Key 或本地 Ollama 服务（如 OpenAI、Anthropic Claude、Google Gemini、OpenRouter、OpenCode Zen、Ollama 或自定义端点）",
+      "使用 MCP 外部客户端时需要支持认证的 Streamable HTTP MCP（如 OpenCode）",
+      "使用 Studio 或外部客户端时需保持 Blender 开启"
+    ],
+    "category": "AI Agent"
+  },
+  {
+    "full_name": "paipiange/uncensored-nsfw-ai-zh",
+    "name": "uncensored-nsfw-ai-zh",
+    "owner": "paipiange",
+    "html_url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
+    "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
+    "language": "HTML",
+    "topics": [],
+    "stars": 1276,
+    "forks": 263,
+    "created_at": "2026-12-01T11:45:03Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"用户打开导航页\"] --> B[\"选择语言 ?lang=zh/en/...\"]\n  B --> C[\"搜索或按条件筛选工具\"]\n  C --> D[\"查看工具卡片与模型显存速查\"]\n  D --> E[\"复制 Prompt 或部署参数\"]\n  E --> F[\"在线平台直接使用\"]\n  E --> G[\"本地 ComfyUI / Forge Neo 部署\"]",
+    "summary": "一个纯静态的中文导航站，把 64 款无审查 AI 图像、视频与大模型工具和 8 款开源模型的显存参数、教程集中整理，方便成年创作者按需查找和本地部署。",
+    "pain_point": "以前想找无审查的 AI 绘画或视频工具，得在英文论坛和零散帖子里翻半天，还常被失效链接和过时参数误导；现在打开这个导航页就能按语言、免费与否、本地/在线、显存门槛快速筛选，并直接复制提示词和部署参数。",
+    "core_features": [
+      "收录 64 款工具，标注是否免费、能否本地离线运行、是否支持视频生成，并附 8 款主流开源模型的显存门槛与采样器/CFG 参数速查表",
+      "支持中、英、西、日、韩、法、越、阿 8 种语言实时切换，阿拉伯语带完整 RTL 布局，搜索支持本地语言与英文原名混合检索",
+      "零依赖纯静态开源，60 个媒体文件全量离线镜像（总计约 2.29 MB），Fork 后无需打包构建即可部署到 GitHub Pages 或 Cloudflare Pages"
+    ],
+    "usage_examples": [
+      "比如你想在只有 8 GB 显存的笔记本上跑写实人像模型时，可以用它的显存速查表直接锁定 Pony Realism 或 CyberRealistic Pony，并照着教程填采样器和 CFG 参数。",
+      "比如你想给 ComfyUI 配一个无审查的 Qwen4-35B-A3B 量化模型时，可以用它的 GGUF 合集按近 30 天下载量和量化档位挑选，避免下错版本或显存不够。",
+      "比如团队需要给非中文成员展示同一份工具清单时，可以用它的 ?lang=en 或 ?lang=ja 参数一键切换语言，搜索时中英文关键词都能命中。"
+    ],
+    "applicable_scenarios": "适合成年 AI 创作者、本地部署玩家和需要给多语言团队做工具选型的人；最常用于按显存和免费程度筛选图像/视频生成工具、查找无审查大模型量化版本，以及作为离线可用的工具导航页自部署。",
+    "platform_dependencies": [
+      "纯静态 HTML/JS/CSS，无需 Node.js、Python 或打包构建",
+      "部署到 GitHub Pages 或 Cloudflare Pages 即可，也可本地直接打开或任意静态服务器托管",
+      "本地运行模型需自备对应前端（如 ComfyUI / Forge Neo）和足够显存的 GPU；在线工具需自行注册对应平台账号"
+    ],
+    "category": "AI Agent"
+  },
+  {
+    "full_name": "Futureppo/fuck_baidunetdisk",
+    "name": "fuck_baidunetdisk",
+    "owner": "Futureppo",
+    "html_url": "https://github.com/Futureppo/fuck_baidunetdisk",
+    "description": "去你妈的限速，百度网盘不限速下载！",
+    "language": "Go",
+    "topics": [
+      "baidu",
+      "baidu-api",
+      "baidu-netdisk",
+      "baidu-pan",
+      "baidunetdisk",
+      "baidupan"
+    ],
+    "stars": 1237,
+    "forks": 320,
+    "created_at": "2026-11-30T11:52:19Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"启动工具\"] --> B[\"展示免责声明并确认\"]\n  B --> C[\"安装本地 CA 证书\"]\n  C --> D[\"修改客户端代理或 hosts\"]\n  D --> E[\"监听本地端口\"]\n  E --> F[\"拦截百度网盘下载请求\"]\n  F --> G[\"改写请求绕过限速\"]\n  G --> H[\"客户端高速下载\"]\n  H --> I{\"会话超过 300 秒?\"}\n  I -- 是 --> J[\"自动换新加速票据\"]\n  J --> F\n  I -- 否 --> H\n  H --> K[\"执行 -uninstall 清理\"]",
+    "summary": "一个用 Go 写的百度网盘客户端加速下载工具，通过本地代理和证书拦截改写请求，让非会员也能获得不限速、不限时的下载体验。",
+    "pain_point": "以前百度网盘非会员下载被限速到几十 KB/s，开会员又贵；现在它用本地代理和 HTTPS 中间人证书改写请求，把加速票据的限速窗口绕过去，实现持续高速下载。",
+    "core_features": [
+      "本地 HTTPS 中间人代理：安装本地 CA 证书并监听本地端口，拦截百度网盘客户端的下载请求并改写响应，从而绕过限速逻辑。",
+      "加速票据自动续期：官方加速票据约 5 分钟后就降速，工具通过改写请求让每个下载会话保持在 300 秒以内并自动换新票据，实现“不限时”加速。",
+      "一键安装与清理：启动时展示免责声明并要求输入“同意”或“y”确认，提供 -uninstall 参数恢复代理配置、移除证书信任并删除状态文件，避免残留配置影响后续使用。"
+    ],
+    "usage_examples": [
+      "比如你想从百度网盘下载一个十几 GB 的游戏安装包，但非会员速度只有几十 KB/s 时，可以用它启动本地代理，让客户端下载速度提升到接近带宽上限。",
+      "比如团队在交付项目时需要频繁从百度网盘拉取素材包，又不想给每个成员都买会员时，可以用它在每台机器上做本地加速，减少等待时间。",
+      "比如你只是想临时下载一个几百 MB 的文档压缩包，不想为一次下载开会员时，可以用它快速完成下载，用完再执行 -uninstall 清理证书和代理配置。"
+    ],
+    "applicable_scenarios": "适合个人学习、研究和技术交流场景下，需要从百度网盘下载较大文件但不想购买会员的用户；不适合商业用途、转售或任何违反百度网盘服务条款的场景。",
+    "platform_dependencies": [
+      "Go 语言运行环境（项目主要语言为 Go，发布版通常提供编译好的二进制文件）",
+      "百度网盘官方客户端（需要安装并登录账号，工具会终止/重启该客户端进程）",
+      "本地管理员/root 权限（需要安装本地 CA 证书、修改客户端代理或系统 hosts、监听本地端口）",
+      "支持安装本地 CA 证书并修改代理的操作系统（README 提到按平台区分拦截方式，需参考具体平台支持表）"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "EchoStretch/kstuff-ng",
+    "name": "kstuff-ng",
+    "owner": "EchoStretch",
+    "html_url": "https://github.com/EchoStretch/kstuff-ng",
+    "description": "",
+    "language": "C",
+    "topics": [],
+    "stars": 1201,
+    "forks": 44,
+    "created_at": "2026-11-30T01:52:39Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"用户编写任务/脚本\"] --> B[\"kstuff-ng 解析与组织\"]\n  B --> C[\"执行具体操作步骤\"]\n  C --> D[\"输出结果或状态\"]\n  D --> E[\"按需调整与扩展\"]",
+    "summary": "一个用 C 语言编写的开源项目，提供可扩展的脚本与自动化能力，帮助开发者在本地环境中组织任务流程、减少重复操作。",
+    "pain_point": "以前处理重复性任务或搭建小型自动化流程时，往往要写零散脚本、手动串联步骤，维护成本高；现在可以用它统一组织这些操作，降低重复劳动和出错概率。",
+    "core_features": [
+      "基于 C 语言实现，运行轻量、依赖少，适合在资源有限的环境中部署",
+      "提供可扩展的脚本与任务组织方式，方便把多个操作串成流程",
+      "开源可自由修改，适合按自身需求裁剪功能或二次开发"
+    ],
+    "usage_examples": [
+      "比如你想在本地把一批文件按规则重命名并归档时，可以用它编写一个小流程，自动完成遍历、改名和移动操作",
+      "比如团队在搭建内部小工具、需要把几个命令行步骤串起来定时或按条件执行时，用它能统一管理这些步骤，减少手动重复",
+      "比如你想学习 C 语言项目如何组织模块、如何扩展功能时，可以用它作为参考代码，边读边改来理解整体结构"
+    ],
+    "applicable_scenarios": "适合刚入门、想了解 C 语言项目结构的新手开发者，也适合需要在本地或轻量环境中组织小型自动化流程、又不想引入重型框架的个人或小团队。",
+    "platform_dependencies": [
+      "C 编译器（如 GCC 或 Clang）",
+      "类 Unix 环境（Linux / macOS 等，具体以项目构建说明为准）",
+      "可能依赖 make 等常见构建工具"
+    ],
+    "category": "自动化工作流"
+  },
+  {
+    "full_name": "Wangdev0/ebti",
+    "name": "ebti",
+    "owner": "Wangdev0",
+    "html_url": "https://github.com/Wangdev0/ebti",
+    "description": "Open-source market event engine. Solana, Robinhood Chain, and file imports become one record: who, action, asset, time, and a proof you can recompute.",
+    "language": "TypeScript",
+    "topics": [
+      "blockchain",
+      "cli",
+      "cryptocurrency",
+      "defi",
+      "ethereum",
+      "market-data",
+      "open-source",
+      "solana",
+      "trading",
+      "typescript"
+    ],
+    "stars": 1162,
+    "forks": 132,
+    "created_at": "2026-11-30T16:12:36Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"Solana JSON\"] --> B[\"ebti build\"]\n  C[\"Robinhood Chain JSON\"] --> B\n  D[\"CSV 文件\"] --> B\n  B --> E[\"events.jsonl 统一记录\"]\n  E --> F[\"ebti show 可读句子\"]\n  E --> G[\"ebti report 计数摘要\"]\n  E --> H[\"ebti verify 哈希校验\"]\n  E --> I[\"ebti query 原始记录\"]",
+    "summary": "把 Solana、Robinhood Chain 和 CSV 文件里的交易统一成带哈希证明的 JSON 记录，能读成人话、能校验没被改过。",
+    "pain_point": "以前链上交易、链上铸造和券商导出的 CSV 格式各不相同，想对账或复盘得分别写脚本解析；现在 Ebti 统一读取并生成带证明的记录，一条命令就能看故事、查明细、验真伪。",
+    "core_features": [
+      "多源统一：Solana 钱包余额变化、Robinhood Chain（chain id 4663）交易、CSV 文件都能转成同一种 JSON 记录，字段固定为谁、做了什么、资产、时间、证明。",
+      "可读输出：show 把记录翻译成自然语言句子（如“某地址在 Solana 用 2 SOL 换了 250 USDC”），report 给出按来源和动作的计数摘要。",
+      "防篡改校验：每条记录的 id 是内容哈希，verify 重新计算哈希并与 proof 中的 contentHash 比对，改过任何字段都会对不上。"
+    ],
+    "usage_examples": [
+      "比如你想把 Solana 钱包和 Robinhood Chain 上的交易合并成一份可读日志时，可以用 `npx ebti build --solana fixtures/solana.json --robinhood fixtures/robinhood.json --out out/events.jsonl` 生成统一记录，再用 `npx ebti show` 看成人话。",
+      "比如团队在核对券商导出的 CSV 与链上记录是否一致时，用 `npx ebti build --file trades.csv --out out/events.jsonl` 导入文件，再 `npx ebti verify` 确认每条记录没被手工改过。",
+      "比如你想快速统计某段时间内 swap 和 mint 各发生几次时，用 `npx ebti report --events out/events.jsonl` 得到按来源和动作分组的计数，再用 `npx ebti query --action swap` 只看 swap 原始记录。"
+    ],
+    "applicable_scenarios": "适合需要把多链交易和文件导入统一成可审计记录的开发者、数据分析师或交易复盘人员；尤其适合做跨源对账、生成可读交易日志、验证记录完整性的场景。",
+    "platform_dependencies": [
+      "Node.js 22 或更高版本",
+      "npm（用于安装依赖和运行 npx ebti 命令）",
+      "无需 API Key；Solana 和 Robinhood Chain 数据以本地 JSON 文件形式提供，不直接连接节点"
+    ],
+    "category": "数据与爬虫"
+  },
+  {
+    "full_name": "seeARMS/keystone",
+    "name": "keystone",
+    "owner": "seeARMS",
+    "html_url": "https://github.com/seeARMS/keystone",
+    "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
+    "language": "Python",
+    "topics": [
+      "ai-key",
+      "computer-vision",
+      "home-assistant",
+      "homelab",
+      "local-ai",
+      "nvr",
+      "ollama",
+      "onvif",
+      "pgvector",
+      "proxmox",
+      "security-camera",
+      "self-hosted",
+      "ubiquiti",
+      "unifi",
+      "unifi-protect",
+      "unraid"
+    ],
+    "stars": 1138,
+    "forks": 129,
+    "created_at": "2026-12-01T19:40:17Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"UniFi Protect\"] --> B[\"Keystone 虚拟 AI Key/Port\"]\n  B --> C[\"本地视觉模型 (Ollama/API)\"]\n  B --> D[\"pgvector 搜索数据库\"]\n  B --> E[\"ONVIF 第三方摄像头\"]\n  B --> F[\"Home Assistant / MQTT / ntfy\"]\n  C --> G[\"事件描述/人脸/车牌/语音转写\"]\n  D --> H[\"自然语言与图片搜索\"]\n  E --> I[\"智能检测/区域/越线/逗留\"]",
+    "summary": "在自有电脑上为 UniFi Protect 提供虚拟 AI Key 与 AI Port，用本地开源模型实现自然语言搜索、事件描述、人脸车牌识别和第三方摄像头智能检测。",
+    "pain_point": "Ubiquiti 官方 AI Key 和 AI Port 价格高，第三方摄像头和老款 UniFi 摄像头无法使用 Protect 的 AI 功能；Keystone 用本地模型替代，无需云订阅和改机。",
+    "core_features": [
+      "自然语言与图片搜索（Find Anything）：在 Protect 搜索栏输入“red Tesla today”或上传参考图，本地 CPU 即可运行。",
+      "事件描述：用视觉模型（Ollama 或 API）把“Vehicle detected”变成具体句子，并跨摄像头共享上下文。",
+      "虚拟 AI Port：为最多 10 台 ONVIF 第三方摄像头（Reolink、Amcrest、Nest via Scrypted）提供原生智能检测、区域、越线、逗留检测。",
+      "人脸识别与 Enhance Face：在 Protect 的 Faces 中识别 G4/G5 及配对第三方摄像头的人脸，可选使用家庭称呼。"
+    ],
+    "usage_examples": [
+      "比如你想在 Protect 里快速找到“今天下午穿红衣服的人”时，可以直接在搜索栏输入自然语言，Keystone 会调用本地模型返回匹配片段。",
+      "比如你家里有 Reolink 或 Amcrest 的 ONVIF 摄像头，想用 Protect 的智能检测和事件描述时，可以用 Keystone 的虚拟 AI Port 配对，无需购买 Ubiquiti 硬件。",
+      "比如你想让 Home Assistant 在检测到“UPS 快递员放包裹”时自动触发通知，可以用 Keystone 生成的事件描述并通过 webhook/MQTT 推送到 HA 或 ntfy。"
+    ],
+    "applicable_scenarios": "适合拥有 UniFi Protect 系统、希望低成本获得 AI 搜索/描述/人脸车牌识别能力的家庭实验室用户；也适合混用 UniFi 与第三方 ONVIF 摄像头、想统一在 Protect 中管理智能检测的 DIY 安防爱好者。",
+    "platform_dependencies": [
+      "Python 3.x（项目主要语言为 Python）",
+      "UniFi Protect 7.3.74 / 7.4.112 / 7.4.114（已在上述版本测试）",
+      "本地视觉模型：Ollama 或兼容 API（用于事件描述、人脸/车牌识别等）",
+      "PostgreSQL + pgvector（本地搜索数据库，Protect 7.3+ 的 Find Anything 依赖）",
+      "可选：Docker / Home Assistant OS 应用安装方式",
+      "可选：ONVIF 第三方摄像头（Reolink、Amcrest、Nest via Scrypted）用于虚拟 AI Port",
+      "可选：Home Assistant / MQTT / ntfy 用于通知集成"
+    ],
+    "category": "AI Agent"
+  }
+]
