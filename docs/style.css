@@ -278,7 +278,7 @@ dialog.editorial-dialog::backdrop {
 /* 3:4 Vertical XiaoHongShu Preview Frame */
 .xhs-card-frame {
   aspect-ratio: 3 / 4;
-  inline-size: min(100%, 460px);
+  inline-size: 750px;
   margin-inline: auto;
   padding: 1.1rem;
   display: flex;
@@ -288,6 +288,17 @@ dialog.editorial-dialog::backdrop {
   border: 1.5px solid #18181b;
   overflow: hidden;
   box-shadow: 6px 6px 0 0 rgba(24, 24, 27, 0.12);
+}
+
+/* 离屏渲染源容器：html2canvas 需要真实 DOM，移到屏幕外避免影响布局 */
+.xhs-card-source {
+  position: fixed;
+  left: -99999px;
+  top: 0;
+  width: 750px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
 }
 
 .xhs-card-frame[data-theme="paper"] {

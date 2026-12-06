@@ -88,6 +88,9 @@ const dom = {
 
   xhsCardDialog: document.getElementById("xhs-card-dialog"),
   xhsCardMount: document.getElementById("xhs-card-mount"),
+  xhsCardPreview: document.getElementById("xhs-card-preview"),
+  xhsCardLoading: document.getElementById("xhs-card-loading"),
+  btnDownloadXhs: document.getElementById("btn-download-xhs"),
 
   mermaidDialog: document.getElementById("mermaid-dialog"),
   mermaidDialogRepo: document.getElementById("mermaid-dialog-repo"),
@@ -640,6 +643,11 @@ function renderTrashList() {
 
 async function openXhsCardModal(repo) {
   state.activeXhsRepo = repo;
+  dom.xhsCardPreview.hidden = true;
+  dom.xhsCardLoading.hidden = false;
+  dom.xhsCardLoading.textContent = "正在生成卡片图片…";
+  dom.btnDownloadXhs.disabled = true;
+  dom.btnDownloadXhs.dataset.href = "";
   await renderXhsCardPreview();
   dom.xhsCardDialog.showModal();
 }
@@ -717,6 +725,30 @@ async function renderXhsCardPreview() {
       </div>
     </div>
   `;
+
+  // 等待 DOM 布局完成，再用 html2canvas 渲染成图片
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+  const frame = dom.xhsCardMount.querySelector(".xhs-card-frame");
+  if (!frame) return;
+
+  try {
+    const canvas = await html2canvas(frame, {
+      backgroundColor: null,
+      scale: 2,
+      useCORS: true,
+      logging: false,
+    });
+    const dataUrl = canvas.toDataURL("image/png");
+    dom.xhsCardPreview.src = dataUrl;
+    dom.xhsCardPreview.hidden = false;
+    dom.xhsCardLoading.hidden = true;
+    dom.btnDownloadXhs.disabled = false;
+    dom.btnDownloadXhs.dataset.href = dataUrl;
+  } catch (err) {
+    console.warn("小红书卡片渲染失败：", err);
+    dom.xhsCardLoading.textContent = "卡片图片生成失败，请重试";
+  }
 }
 
 async function openMermaidModal(repo) {
@@ -1057,8 +1089,23 @@ function bindEvents() {
       document.querySelectorAll(".card-theme-btn").forEach((b) => {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
+      dom.xhsCardPreview.hidden = true;
+      dom.xhsCardLoading.hidden = false;
+      dom.xhsCardLoading.textContent = "正在生成卡片图片…";
+      dom.btnDownloadXhs.disabled = true;
       await renderXhsCardPreview();
     });
+  });
+
+  dom.btnDownloadXhs.addEventListener("click", () => {
+    const href = dom.btnDownloadXhs.dataset.href;
+    if (!href) return;
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = `${state.activeXhsRepo?.name || "xhs-card"}-3x4.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   });
 }
 

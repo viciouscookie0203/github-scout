@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GitHub Frontier Radar｜每周前沿开源情报与周刊工作台</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body class="text-zinc-900 antialiased">
@@ -342,7 +343,22 @@
         <button type="button" data-card-theme="dark" class="card-theme-btn filter-pill" aria-pressed="false">极客暗黑</button>
         <button type="button" data-card-theme="blueprint" class="card-theme-btn filter-pill" aria-pressed="false">网格蓝图</button>
       </div>
-      <div id="xhs-card-mount"></div>
+      <div class="flex justify-center">
+        <img id="xhs-card-preview" class="max-w-full rounded shadow-md" alt="小红书卡片预览" hidden />
+        <div id="xhs-card-loading" class="text-xs text-zinc-500">正在生成卡片图片…</div>
+      </div>
+      <div class="flex justify-center">
+        <button
+          id="btn-download-xhs"
+          type="button"
+          disabled
+          class="border border-zinc-900 bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-stone-50 hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+        >
+          ⬇️ 下载 3:4 卡片图片
+        </button>
+      </div>
+      <!-- 离屏渲染源：html2canvas 需要真实 DOM，移到屏幕外避免影响布局 -->
+      <div id="xhs-card-mount" class="xhs-card-source"></div>
     </div>
   </dialog>
 
