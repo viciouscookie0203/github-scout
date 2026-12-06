@@ -648,8 +648,9 @@ async function openXhsCardModal(repo) {
   dom.xhsCardLoading.textContent = "正在生成卡片图片…";
   dom.btnDownloadXhs.disabled = true;
   dom.btnDownloadXhs.dataset.href = "";
-  await renderXhsCardPreview();
+  // 必须先 showModal，否则 dialog 内部 display:none，html2canvas 无法渲染
   dom.xhsCardDialog.showModal();
+  await renderXhsCardPreview();
 }
 
 async function renderXhsCardPreview() {
@@ -670,48 +671,48 @@ async function renderXhsCardPreview() {
 
   dom.xhsCardMount.innerHTML = `
     <div class="xhs-card-frame" data-theme="${escapeHtml(state.cardTheme)}">
-      <div class="space-y-2.5 min-h-0">
+      <div class="flex-1 flex flex-col justify-between gap-5">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-mono-tech border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${pillStyle}">
+          <span class="font-mono-tech border px-3 py-1 text-sm font-bold uppercase tracking-wider ${pillStyle}">
             ${CATEGORY_ICONS[repo.category] || "📌"} ${escapeHtml(repo.category || "开源精选")}
           </span>
-          <span class="font-mono-tech text-xs font-bold">⭐ ${Number(repo.stars || 0).toLocaleString()}</span>
+          <span class="font-mono-tech text-2xl font-bold">⭐ ${Number(repo.stars || 0).toLocaleString()}</span>
         </div>
 
         <div>
-          <div class="font-mono-tech text-[11px] ${mutedText}">${escapeHtml(repo.owner || "")} /</div>
-          <h2 class="text-xl font-extrabold leading-tight tracking-tight">${escapeHtml(repo.name)}</h2>
+          <div class="font-mono-tech text-base ${mutedText}">${escapeHtml(repo.owner || "")} /</div>
+          <h2 class="text-5xl font-extrabold leading-tight tracking-tight">${escapeHtml(repo.name)}</h2>
         </div>
 
-        <p class="text-xs font-semibold leading-relaxed">
+        <p class="text-xl font-semibold leading-relaxed">
           ${escapeHtml(repo.summary || "")}
         </p>
 
-        <div class="border p-2.5 space-y-1 ${boxStyle}">
-          <div class="text-[11px] leading-snug">
+        <div class="border-2 p-5 space-y-2 ${boxStyle}">
+          <div class="text-lg leading-relaxed">
             <span class="font-bold">🎯 适用：</span>${escapeHtml(repo.applicable_scenarios || "")}
           </div>
           ${
             repo.pain_point
-              ? `<p class="text-[11px] leading-snug ${mutedText}"><span class="font-bold text-zinc-900 dark:text-stone-50">🔥 解决痛点：</span>${escapeHtml(
+              ? `<p class="text-lg leading-relaxed ${mutedText}"><span class="font-bold">🔥 解决痛点：</span>${escapeHtml(
                   repo.pain_point
                 )}</p>`
               : ""
           }
         </div>
 
-        <div class="border p-2.5 space-y-1 ${boxStyle}">
-          <div class="text-[11px] font-bold">✨ 核心亮点</div>
-          <ul class="list-disc pl-4 space-y-0.5 text-[11px] leading-snug ${mutedText}">
+        <div class="border-2 p-5 space-y-2 ${boxStyle}">
+          <div class="text-lg font-bold">✨ 核心亮点</div>
+          <ul class="list-disc pl-6 space-y-1.5 text-lg leading-relaxed ${mutedText}">
             ${features.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}
           </ul>
         </div>
 
         ${
           firstExample
-            ? `<div class="border p-2.5 ${boxStyle}">
-                <div class="text-[11px] font-bold">💡 常用例子</div>
-                <p class="mt-0.5 text-[11px] leading-snug ${mutedText}">${escapeHtml(
+            ? `<div class="border-2 p-5 ${boxStyle}">
+                <div class="text-lg font-bold">💡 常用例子</div>
+                <p class="mt-1.5 text-lg leading-relaxed ${mutedText}">${escapeHtml(
                   firstExample
                 )}</p>
               </div>`
@@ -719,7 +720,7 @@ async function renderXhsCardPreview() {
         }
       </div>
 
-      <div class="flex items-center justify-between border-t pt-2 shrink-0 font-mono-tech text-[10px] ${mutedText}" style="border-color: currentColor; opacity: 0.78;">
+      <div class="flex items-center justify-between border-t pt-3 font-mono-tech text-sm ${mutedText}" style="border-color: currentColor; opacity: 0.78;">
         <span>github.com/${escapeHtml(repo.full_name)}</span>
         <span>${escapeHtml(state.latestData?.period_label || "")}</span>
       </div>
