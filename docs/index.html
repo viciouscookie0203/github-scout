@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Frontier Radar｜每周前沿开源情报与周刊工作台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="text-zinc-900 antialiased">
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- 顶部工作台控制栏 -->
+    <header class="crosshair-box mb-6 p-5 sm:p-6">
+      <div class="crosshair-inner">
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono-tech inline-flex items-center border border-zinc-900 bg-zinc-900 px-2 py-0.5 text-xs font-semibold tracking-wider text-stone-50">
+                GITHUB FRONTIER RADAR
+              </span>
+              <span id="period-label" class="font-mono-tech inline-flex items-center border border-zinc-300 bg-stone-100 px-2.5 py-0.5 text-xs text-zinc-700">
+                周期加载中...
+              </span>
+              <span id="last-synced" class="font-mono-tech text-xs text-zinc-500">
+                最近同步：--
+              </span>
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
+              每周前沿编码项目拆解与小红书周刊工作台
+            </h1>
+            <p class="max-w-2xl text-sm text-zinc-600">
+              自动汇总近 7 天 GitHub 高增速新仓库与 Hacker News Show HN 信号，提取适用场景、外部资源依赖与原生 Mermaid 架构图。支持前端一键剔除并直写仓库数据库。
+            </p>
+          </div>
+
+          <!-- 核心主操作按钮 -->
+          <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:justify-end">
+            <button
+              id="btn-generate-digest"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 border border-zinc-900 bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-stone-50 transition hover:bg-zinc-800 cursor-pointer"
+            >
+              <span>📝 一键生成当前保留项目的小红书周刊文案</span>
+            </button>
+
+            <button
+              id="btn-open-sync"
+              type="button"
+              class="relative inline-flex items-center justify-center gap-2 border border-zinc-900 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 transition hover:bg-stone-100 cursor-pointer"
+            >
+              <span>🗑️ 同步删除至仓库数据库</span>
+              <span
+                id="sync-badge"
+                hidden
+                class="font-mono-tech inline-flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 py-0.5 text-xs font-bold leading-none text-white"
+              >0</span>
+            </button>
+
+            <button
+              id="btn-open-trash"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 border border-zinc-300 bg-stone-50 px-3.5 py-2.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-900 hover:text-zinc-900 cursor-pointer"
+            >
+              <span>♻️ 已删除回收区</span>
+              <span id="trash-btn-count" class="font-mono-tech text-xs text-zinc-500">(0)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 统计指标栏 -->
+        <div class="mt-5 grid grid-cols-2 gap-3 border-t border-zinc-200 pt-4 sm:grid-cols-4">
+          <div class="border border-zinc-200 bg-stone-50/70 px-3.5 py-2.5">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">当前保留项目</div>
+            <div id="retained-count" class="font-mono-tech mt-0.5 text-2xl font-bold text-emerald-700">0</div>
+          </div>
+          <div class="border border-zinc-200 bg-stone-50/70 px-3.5 py-2.5">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">已删除剔除</div>
+            <div id="deleted-count" class="font-mono-tech mt-0.5 text-2xl font-bold text-red-700">0</div>
+          </div>
+          <div class="border border-zinc-200 bg-stone-50/70 px-3.5 py-2.5">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">本周精选收录</div>
+            <div id="weekly-count" class="font-mono-tech mt-0.5 text-2xl font-bold text-zinc-900">0</div>
+          </div>
+          <div class="border border-zinc-200 bg-stone-50/70 px-3.5 py-2.5">
+            <div class="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">待同步数据库变更</div>
+            <div id="pending-sync-count" class="font-mono-tech mt-0.5 text-2xl font-bold text-amber-700">0</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 视图切换与分类筛选栏 -->
+    <section aria-label="项目筛选与视图切换" class="mb-6 flex flex-col gap-3 border border-zinc-200 bg-white p-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="inline-flex border border-zinc-300 bg-stone-100 p-0.5 self-start" role="group" aria-label="数据范围切换">
+          <button
+            id="scope-latest"
+            type="button"
+            data-scope="latest"
+            aria-pressed="true"
+            class="scope-btn px-3 py-1.5 text-xs font-semibold bg-zinc-900 text-stone-50 cursor-pointer"
+          >
+            本周精选 (latest.json)
+          </button>
+          <button
+            id="scope-archive"
+            type="button"
+            data-scope="archive"
+            aria-pressed="false"
+            class="scope-btn px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:text-zinc-900 cursor-pointer"
+          >
+            历史全量归档 (archive.json)
+          </button>
+        </div>
+
+        <div class="relative w-full sm:w-72">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="搜索仓库名、核心能力或依赖..."
+            aria-label="搜索项目"
+            class="w-full border border-zinc-300 bg-stone-50 px-3 py-1.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div id="category-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="按技术分类筛选"></div>
+    </section>
+
+    <!-- 项目卡片 Bento Grid -->
+    <main>
+      <div id="loading-state" class="border border-zinc-200 bg-white p-10 text-center text-sm text-zinc-500">
+        正在加载本期开源情报数据...
+      </div>
+      <div id="empty-state" hidden class="border border-dashed border-zinc-300 bg-white p-12 text-center">
+        <p class="text-base font-semibold text-zinc-800">当前筛选条件下暂无保留项目</p>
+        <p class="mt-1 text-sm text-zinc-500">可切换分类筛选、清空搜索词，或在「已删除回收区」中恢复项目。</p>
+      </div>
+      <section id="cards-grid" class="radar-grid" aria-label="项目拆解列表"></section>
+    </main>
+  </div>
+
+  <!-- 1. 小红书周刊合集文案弹窗 -->
+  <dialog id="digest-dialog" class="editorial-dialog" closedby="any" aria-labelledby="digest-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="digest-dialog-title" class="text-lg font-bold text-zinc-900">每周小红书周刊合集草稿</h1>
+        <p id="digest-dialog-subtitle" class="font-mono-tech text-xs text-zinc-500"></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" aria-label="关闭弹窗" class="border border-zinc-300 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-700 hover:border-zinc-900 hover:text-zinc-900 cursor-pointer">
+          关闭 ✕
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body space-y-4">
+      <div id="digest-category-pills" class="flex flex-wrap gap-1.5"></div>
+      <textarea
+        id="digest-textarea"
+        rows="16"
+        aria-label="小红书周刊文案内容"
+        class="w-full border border-zinc-300 bg-white p-3.5 font-sans text-sm leading-relaxed text-zinc-900 focus:border-zinc-900 focus:outline-none"
+      ></textarea>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span id="digest-char-count" class="font-mono-tech text-xs text-zinc-500">0 字</span>
+        <div class="flex flex-wrap gap-2">
+          <button
+            id="btn-regenerate-digest"
+            type="button"
+            class="border border-zinc-300 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-800 hover:border-zinc-900 cursor-pointer"
+          >
+            ↻ 按当前保留项目重新生成
+          </button>
+          <button
+            id="btn-copy-digest"
+            type="button"
+            class="border border-zinc-900 bg-zinc-900 px-4 py-2 text-xs font-semibold text-stone-50 hover:bg-zinc-800 cursor-pointer"
+          >
+            📋 一键复制周刊文案
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. 数据库级删除同步弹窗 -->
+  <dialog id="sync-dialog" class="editorial-dialog" closedby="any" aria-labelledby="sync-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="sync-dialog-title" class="text-lg font-bold text-zinc-900">同步删除至仓库 JSON 数据库</h1>
+        <p class="text-xs text-zinc-500">将前端保留/删除状态持久化写入 GitHub 仓库，下周采集将自动跳过黑名单仓库。</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" aria-label="关闭弹窗" class="border border-zinc-300 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-700 hover:border-zinc-900 hover:text-zinc-900 cursor-pointer">
+          关闭 ✕
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body space-y-5">
+      <div class="border border-zinc-200 bg-white p-3.5 text-sm">
+        <div class="font-semibold text-zinc-900">当前待同步状态摘要</div>
+        <div id="sync-summary-text" class="mt-1 text-xs text-zinc-600"></div>
+      </div>
+
+      <!-- 方式一：GitHub Contents API 一键直写 -->
+      <section class="border border-zinc-300 bg-white p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-zinc-900">方式一（推荐）：GitHub API 一键直写仓库</h2>
+          <span class="font-mono-tech bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+            Contents API PUT
+          </span>
+        </div>
+        <p class="text-xs text-zinc-600">
+          Token 仅保存在当前浏览器 <code class="font-mono-tech bg-stone-100 px-1">localStorage</code> 中，直接从浏览器请求 GitHub API 更新
+          <code class="font-mono-tech bg-stone-100 px-1">docs/data/archive.json</code>、<code class="font-mono-tech bg-stone-100 px-1">deleted_repos.json</code> 与 <code class="font-mono-tech bg-stone-100 px-1">latest.json</code>。
+        </p>
+
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="sm:col-span-2">
+            <label for="gh-repo-input" class="block text-xs font-semibold text-zinc-700">GitHub 仓库名 (owner/repo)</label>
+            <input
+              id="gh-repo-input"
+              type="text"
+              placeholder="例如: yourname/github-radar"
+              class="font-mono-tech mt-1 w-full border border-zinc-300 bg-stone-50 px-3 py-1.5 text-xs focus:border-zinc-900 focus:bg-white focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="gh-branch-input" class="block text-xs font-semibold text-zinc-700">目标分支</label>
+            <input
+              id="gh-branch-input"
+              type="text"
+              value="main"
+              placeholder="main"
+              class="font-mono-tech mt-1 w-full border border-zinc-300 bg-stone-50 px-3 py-1.5 text-xs focus:border-zinc-900 focus:bg-white focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="gh-token-input" class="block text-xs font-semibold text-zinc-700">
+            GitHub Personal Access Token（需具备 <code class="font-mono-tech">repo</code> / Contents 读写权限）
+          </label>
+          <div class="mt-1 flex gap-2">
+            <input
+              id="gh-token-input"
+              type="password"
+              autocomplete="off"
+              placeholder="ghp_... 或 github_pat_..."
+              class="font-mono-tech w-full border border-zinc-300 bg-stone-50 px-3 py-1.5 text-xs focus:border-zinc-900 focus:bg-white focus:outline-none"
+            />
+            <button
+              id="btn-clear-token"
+              type="button"
+              class="shrink-0 border border-zinc-300 bg-stone-50 px-2.5 py-1.5 text-xs text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 cursor-pointer"
+            >
+              清除缓存
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button
+            id="btn-sync-github"
+            type="button"
+            class="border border-zinc-900 bg-zinc-900 px-4 py-2 text-xs font-semibold text-stone-50 hover:bg-zinc-800 cursor-pointer"
+          >
+            🚀 立即更新仓库 JSON 数据库
+          </button>
+          <span id="sync-status-msg" class="font-mono-tech text-xs text-zinc-600"></span>
+        </div>
+      </section>
+
+      <!-- 方式二：免 Token 导出覆盖 -->
+      <section class="border border-zinc-200 bg-white p-4 space-y-3">
+        <h2 class="text-sm font-bold text-zinc-900">方式二：免 Token 导出过滤后的 JSON 文件</h2>
+        <p class="text-xs text-zinc-600">
+          下载精简后的文件并直接覆盖本地仓库的 <code class="font-mono-tech bg-stone-100 px-1">docs/data/</code> 目录后 <code class="font-mono-tech bg-stone-100 px-1">git push</code>。
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button
+            id="btn-download-archive"
+            type="button"
+            class="border border-zinc-300 bg-stone-50 px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:border-zinc-900 cursor-pointer"
+          >
+            ⬇ 导出精简版 archive.json
+          </button>
+          <button
+            id="btn-download-deleted"
+            type="button"
+            class="border border-zinc-300 bg-stone-50 px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:border-zinc-900 cursor-pointer"
+          >
+            ⬇ 导出黑名单 deleted_repos.json
+          </button>
+          <button
+            id="btn-download-latest"
+            type="button"
+            class="border border-zinc-300 bg-stone-50 px-3 py-1.5 text-xs font-semibold text-zinc-800 hover:border-zinc-900 cursor-pointer"
+          >
+            ⬇ 导出更新后 latest.json
+          </button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- 3. 已删除回收区 / 撤销恢复弹窗 -->
+  <dialog id="trash-dialog" class="editorial-dialog dialog-narrow" closedby="any" aria-labelledby="trash-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="trash-dialog-title" class="text-lg font-bold text-zinc-900">已删除回收区 &amp; 黑名单</h1>
+        <p class="text-xs text-zinc-500">支持随时撤销恢复；同步到仓库后将永久写入黑名单。</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" aria-label="关闭弹窗" class="border border-zinc-300 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-700 hover:border-zinc-900 hover:text-zinc-900 cursor-pointer">
+          关闭 ✕
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body space-y-3">
+      <div id="trash-list" class="space-y-2"></div>
+    </div>
+  </dialog>
+
+  <!-- 4. 3:4 小红书卡片截图预览弹窗 -->
+  <dialog id="xhs-card-dialog" class="editorial-dialog dialog-wide" closedby="any" aria-labelledby="xhs-card-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="xhs-card-dialog-title" class="text-lg font-bold text-zinc-900">3:4 小红书内页卡片截图预览</h1>
+        <p class="text-xs text-zinc-500">可切换纸张主题后直接截图，作为小红书轮播图单页配图。</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" aria-label="关闭弹窗" class="border border-zinc-300 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-700 hover:border-zinc-900 hover:text-zinc-900 cursor-pointer">
+          关闭 ✕
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body space-y-4">
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <span class="text-xs font-medium text-zinc-600">卡片风格：</span>
+        <button type="button" data-card-theme="paper" class="card-theme-btn filter-pill" aria-pressed="true">米白手账</button>
+        <button type="button" data-card-theme="dark" class="card-theme-btn filter-pill" aria-pressed="false">极客暗黑</button>
+        <button type="button" data-card-theme="blueprint" class="card-theme-btn filter-pill" aria-pressed="false">网格蓝图</button>
+      </div>
+      <div id="xhs-card-mount"></div>
+    </div>
+  </dialog>
+
+  <!-- 5. Mermaid 流程图放大查看弹窗 -->
+  <dialog id="mermaid-dialog" class="editorial-dialog dialog-wide" closedby="any" aria-labelledby="mermaid-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="mermaid-dialog-title" class="text-lg font-bold text-zinc-900">架构流程图放大视图</h1>
+        <p id="mermaid-dialog-repo" class="font-mono-tech text-xs text-zinc-500"></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" aria-label="关闭弹窗" class="border border-zinc-300 bg-white px-2.5 py-1 text-xs font-semibold text-zinc-700 hover:border-zinc-900 hover:text-zinc-900 cursor-pointer">
+          关闭 ✕
+        </button>
+      </form>
+    </div>
+    <div class="dialog-body space-y-4">
+      <div id="mermaid-lightbox-svg" class="overflow-x-auto border border-zinc-200 bg-white p-4"></div>
+      <details class="border border-zinc-200 bg-white p-3">
+        <summary class="cursor-pointer font-mono-tech text-xs font-semibold text-zinc-700">查看 Mermaid 源码</summary>
+        <pre id="mermaid-lightbox-code" class="font-mono-tech mt-2 overflow-x-auto bg-stone-50 p-3 text-xs text-zinc-800"></pre>
+      </details>
+    </div>
+  </dialog>
+
+  <!-- 轻量撤销提示 Toast -->
+  <div id="undo-toast" class="toast-banner" hidden role="status" aria-live="polite">
+    <span id="undo-toast-text">已移出保留列表</span>
+    <button id="btn-undo-toast" type="button" class="border border-stone-400 px-2 py-0.5 text-xs font-semibold text-stone-100 hover:bg-stone-800 cursor-pointer">
+      撤销
+    </button>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+[
+  {
+    "full_name": "wrong-nebula/forma",
+    "name": "forma",
+    "owner": "wrong-nebula",
+    "html_url": "https://github.com/wrong-nebula/forma",
+    "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+    "language": "Rust",
+    "topics": [
+      "3d",
+      "3mf",
+      "ai-agents",
+      "cad",
+      "gltf",
+      "mcp",
+      "rust",
+      "step"
+    ],
+    "stars": 10629,
+    "forks": 837,
+    "created_at": "2026-12-02T18:09:07Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Rust"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "mxhm11cr/WSM",
+    "name": "WSM",
+    "owner": "mxhm11cr",
+    "html_url": "https://github.com/mxhm11cr/WSM",
+    "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+    "language": "C++",
+    "topics": [],
+    "stars": 4021,
+    "forks": 251,
+    "created_at": "2026-12-02T08:36:55Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "C++"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "gamingwithhomie/larp",
+    "name": "larp",
+    "owner": "gamingwithhomie",
+    "html_url": "https://github.com/gamingwithhomie/larp",
+    "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+    "language": "HLSL",
+    "topics": [],
+    "stars": 3772,
+    "forks": 680,
+    "created_at": "2026-12-05T11:09:19Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "HLSL"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "openai/mcpfs",
+    "name": "mcpfs",
+    "owner": "openai",
+    "html_url": "https://github.com/openai/mcpfs",
+    "description": "MCP Filesystem Tools",
+    "language": "Rust",
+    "topics": [],
+    "stars": 2176,
+    "forks": 116,
+    "created_at": "2026-12-01T22:52:12Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "MCP Filesystem Tools",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Rust"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "luka0x12/Lyra",
+    "name": "Lyra",
+    "owner": "luka0x12",
+    "html_url": "https://github.com/luka0x12/Lyra",
+    "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
+    "language": "Python",
+    "topics": [],
+    "stars": 1681,
+    "forks": 191,
+    "created_at": "2026-12-02T20:52:39Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Python"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "rinbayconra1977/mit-institute-free-ai-api",
+    "name": "mit-institute-free-ai-api",
+    "owner": "rinbayconra1977",
+    "html_url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
+    "description": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever.",
+    "language": "Multi-language",
+    "topics": [
+      "ai-api",
+      "ai-models",
+      "api-gateway",
+      "artificial-intelligence",
+      "chatbot",
+      "claude",
+      "developer-tools",
+      "free-ai",
+      "free-api",
+      "free-llm",
+      "glm",
+      "gpt",
+      "institute",
+      "institute-of-technology",
+      "llm",
+      "llm-api",
+      "massachusetts-institute-of-technology",
+      "mit",
+      "openai-compatible",
+      "opencode"
+    ],
+    "stars": 1347,
+    "forks": 30,
+    "created_at": "2026-12-04T15:01:52Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever.",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Multi-language"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "okimesem1983/blender-ai-mcp-addon",
+    "name": "blender-ai-mcp-addon",
+    "owner": "okimesem1983",
+    "html_url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+    "description": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+    "language": "Multi-language",
+    "topics": [
+      "ai-agents",
+      "ai-assistant",
+      "blender",
+      "blender-addon",
+      "blender-ai",
+      "blender-automation",
+      "blender-mcp",
+      "blender-plugin",
+      "blender-scripting",
+      "bpy",
+      "chatgpt",
+      "claude",
+      "gemini",
+      "llm",
+      "mcp",
+      "mcp-for-blender",
+      "mcp-server",
+      "model-context-protocol",
+      "ollama",
+      "opencode"
+    ],
+    "stars": 1325,
+    "forks": 4,
+    "created_at": "2026-12-04T15:18:15Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Multi-language"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "paipiange/uncensored-nsfw-ai-zh",
+    "name": "uncensored-nsfw-ai-zh",
+    "owner": "paipiange",
+    "html_url": "https://github.com/paipiange/uncensored-nsfw-ai-zh",
+    "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
+    "language": "HTML",
+    "topics": [],
+    "stars": 1276,
+    "forks": 263,
+    "created_at": "2026-12-01T11:45:03Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "HTML"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "Futureppo/fuck_baidunetdisk",
+    "name": "fuck_baidunetdisk",
+    "owner": "Futureppo",
+    "html_url": "https://github.com/Futureppo/fuck_baidunetdisk",
+    "description": "去你妈的限速，百度网盘不限速下载！",
+    "language": "Go",
+    "topics": [
+      "baidu",
+      "baidu-api",
+      "baidu-netdisk",
+      "baidu-pan",
+      "baidunetdisk",
+      "baidupan"
+    ],
+    "stars": 1230,
+    "forks": 320,
+    "created_at": "2026-11-30T11:52:19Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "去你妈的限速，百度网盘不限速下载！",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Go"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "EchoStretch/kstuff-ng",
+    "name": "kstuff-ng",
+    "owner": "EchoStretch",
+    "html_url": "https://github.com/EchoStretch/kstuff-ng",
+    "description": "",
+    "language": "C",
+    "topics": [],
+    "stars": 1198,
+    "forks": 44,
+    "created_at": "2026-11-30T01:52:39Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "EchoStretch/kstuff-ng",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "C"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "Wangdev0/ebti",
+    "name": "ebti",
+    "owner": "Wangdev0",
+    "html_url": "https://github.com/Wangdev0/ebti",
+    "description": "Open-source market event engine. Solana, Robinhood Chain, and file imports become one record: who, action, asset, time, and a proof you can recompute.",
+    "language": "TypeScript",
+    "topics": [
+      "blockchain",
+      "cli",
+      "cryptocurrency",
+      "defi",
+      "ethereum",
+      "market-data",
+      "open-source",
+      "solana",
+      "trading",
+      "typescript"
+    ],
+    "stars": 1162,
+    "forks": 132,
+    "created_at": "2026-11-30T16:12:36Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "Open-source market event engine. Solana, Robinhood Chain, and file imports become one record: who, action, asset, time, and a proof you can recompute.",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "TypeScript"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "seeARMS/keystone",
+    "name": "keystone",
+    "owner": "seeARMS",
+    "html_url": "https://github.com/seeARMS/keystone",
+    "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
+    "language": "Python",
+    "topics": [
+      "ai-key",
+      "computer-vision",
+      "home-assistant",
+      "homelab",
+      "local-ai",
+      "nvr",
+      "ollama",
+      "onvif",
+      "pgvector",
+      "proxmox",
+      "security-camera",
+      "self-hosted",
+      "ubiquiti",
+      "unifi",
+      "unifi-protect",
+      "unraid"
+    ],
+    "stars": 1134,
+    "forks": 128,
+    "created_at": "2026-12-01T19:40:17Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Python"
+    ],
+    "category": "开发效率优化工具"
+  }
+]
