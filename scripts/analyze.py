@@ -33,7 +33,7 @@ REPO_ANALYSIS_SCHEMA = {
         "usage_examples": {
             "type": "array",
             "items": {"type": "string"},
-            "description": "2-3个具体的日常使用例子，说明拿到手后常见会拿来做什么（如：当你……时，可以用它……）",
+            "description": "1个具体的日常使用例子，说明拿到手后常见会拿来做什么（如：当你……时，可以用它……）",
         },
         "applicable_scenarios": {
             "type": "string",
@@ -71,7 +71,7 @@ SINGLE_REPO_PROMPT = """你是一位擅长把硬核开源项目讲清楚的技�
 【硬性要求】
 1. 严禁出现“一句话人话”、“人话总结”、“大白话翻译”等任何营销号词汇或标题。
 2. 表达要尽量面向刚入门的新手开发者：先说清“它是干嘛的、能帮你省什么事”，遇到专业名词时顺带用括号或半句话解释一下（例如把“确定性回放”解释成“把 AI 调工具的过程录下来反复重播排错”）。
-3. 必须补充 2-3 个具体的【常用使用例子】（usage_examples），用“比如你想……时，可以用它……”的方式写出真实可感的画面。
+3. 必须补充 1 个具体的【常用使用例子】（usage_examples），用“比如你想……时，可以用它……”的方式写出真实可感的画面。
 4. 必须从 README 中提炼出该项目的【适用场景】以及【所需的环境/平台/外部资源依赖】（如 Python/Node 版本、是否需要特定 API Key、是否依赖 Docker、浏览器登录态、特定操作系统等）。
 5. category 必须严格从以下 6 项中单选：
    ["AI Agent", "开发效率优化工具", "自动化工作流", "前端与UI", "数据与爬虫", "模型与推理"]
@@ -91,7 +91,7 @@ README 节选:
   "summary": "通俗易懂的功能定位说明（35-60字，不堆砌黑话）",
   "pain_point": "解决的具体麻烦（1-2句话，说明以前哪里痛、现在怎么解决）",
   "core_features": ["亮点1", "亮点2", "亮点3"],
-  "usage_examples": ["比如你想……时，用它可以……", "比如团队在……时，用它能……"],
+  "usage_examples": ["比如你想……时，用它可以……"],
   "applicable_scenarios": "适合谁用、什么场景用最合适",
   "platform_dependencies": ["依赖1（如 Python 3.12+）", "依赖2（如 Gemini/OpenAI API Key）", "依赖3（如 Docker / macOS）"],
   "category": "上述6个分类之一",
@@ -200,7 +200,7 @@ def analyze_single_repo(repo: dict) -> dict:
     ]
     repo["usage_examples"] = [
         _sanitize_text(str(item))
-        for item in (parsed.get("usage_examples") or [])[:3]
+        for item in (parsed.get("usage_examples") or [])[:1]
         if str(item).strip()
     ]
     repo["applicable_scenarios"] = _sanitize_text(parsed.get("applicable_scenarios", ""))
@@ -253,18 +253,7 @@ def build_weekly_xhs_digest(repos: list[dict], period_label: str) -> str:
         icon = category_icons.get(cat, "📌")
         lines.append(f"━━━ {icon} {cat} ━━━")
         for idx, item in enumerate(items, 1):
-            deps = " / ".join(item.get("platform_dependencies", [])[:3]) or item.get(
-                "language", "开源"
-            )
-            examples = item.get("usage_examples") or []
-            lines.append(f"{idx}. 【{item['name']}】⭐ {item['stars']}")
-            lines.append(f"   ▸ 定位：{item.get('summary', '')}")
-            if examples:
-                lines.append(f"   ▸ 常用例子：{examples[0]}")
-            lines.append(f"   ▸ 适用：{item.get('applicable_scenarios', '')}")
-            lines.append(f"   ▸ 依赖/环境：{deps}")
-            lines.append(f"   ▸ 仓库：{item['full_name']}")
-            lines.append("")
+            lines.append(f"{idx}. 【{item['name']}】⭐ {item['stars']} — {item.get('summary', '')}")
 
     lines.extend(
         [

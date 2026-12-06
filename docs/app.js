@@ -234,20 +234,7 @@ function buildWeeklyXhsDigest(repos, periodLabel) {
     const icon = CATEGORY_ICONS[cat] || "📌";
     lines.push(`━━━ ${icon} ${cat} ━━━`);
     items.forEach((item, idx) => {
-      const deps =
-        (item.platform_dependencies || []).slice(0, 3).join(" / ") ||
-        item.language ||
-        "开源";
-      const examples = item.usage_examples || [];
-      lines.push(`${idx + 1}. 【${item.name}】⭐ ${item.stars}`);
-      lines.push(`   ▸ 定位：${item.summary || ""}`);
-      if (examples.length) {
-        lines.push(`   ▸ 常用例子：${examples[0]}`);
-      }
-      lines.push(`   ▸ 适用：${item.applicable_scenarios || ""}`);
-      lines.push(`   ▸ 依赖/环境：${deps}`);
-      lines.push(`   ▸ 仓库：${item.full_name}`);
-      lines.push("");
+      lines.push(`${idx + 1}. 【${item.name}】⭐ ${item.stars} — ${item.summary || ""}`);
     });
   }
 
@@ -360,10 +347,8 @@ function createCardHtml(repo, idx) {
     .map((f) => `<li class="text-sm text-zinc-700">${escapeHtml(f)}</li>`)
     .join("");
   const examplesHtml = (repo.usage_examples || [])
+    .slice(0, 1)
     .map((ex) => `<li class="text-xs leading-relaxed text-zinc-700">${escapeHtml(ex)}</li>`)
-    .join("");
-  const depsHtml = (repo.platform_dependencies || [])
-    .map((d) => `<span class="dep-pill">${escapeHtml(d)}</span>`)
     .join("");
 
   const hnBadge =
@@ -446,12 +431,16 @@ function createCardHtml(repo, idx) {
       </header>
 
       <div class="space-y-3">
-        <div class="space-y-1.5">
-          <p class="text-sm font-semibold leading-relaxed text-zinc-900">
-            ${escapeHtml(repo.summary || repo.description || "")}
-          </p>
+        <p class="text-sm font-semibold leading-relaxed text-zinc-900">
+          ${escapeHtml(repo.summary || repo.description || "")}
+        </p>
+
+        <div class="border-l-2 border-zinc-900 bg-stone-50 px-3 py-2 space-y-1.5">
+          <div class="text-xs leading-relaxed text-zinc-800">
+            <span class="font-semibold">🎯 适用场景：</span>${escapeHtml(repo.applicable_scenarios || "通用开发场景")}
+          </div>
           <p class="text-xs leading-relaxed text-zinc-600">
-            <span class="font-semibold text-zinc-800">解决痛点：</span>${escapeHtml(repo.pain_point || "")}
+            <span class="font-semibold text-zinc-800">🔥 解决痛点：</span>${escapeHtml(repo.pain_point || "")}
           </p>
         </div>
 
@@ -472,16 +461,6 @@ function createCardHtml(repo, idx) {
               </div>`
             : ""
         }
-
-        <div class="scenario-deps-box">
-          <div class="text-xs leading-relaxed text-zinc-800">
-            <span class="font-semibold">🎯 适用场景：</span>${escapeHtml(repo.applicable_scenarios || "通用开发场景")}
-          </div>
-          <div class="space-y-1.5">
-            <div class="text-xs font-semibold text-zinc-800">⚙️ 环境与外部资源依赖：</div>
-            <div class="flex flex-wrap gap-1.5">${depsHtml}</div>
-          </div>
-        </div>
 
         ${mermaidSection}
       </div>
@@ -680,7 +659,6 @@ async function renderXhsCardPreview() {
 
   const features = (repo.core_features || []).slice(0, 3);
   const firstExample = (repo.usage_examples || [])[0] || "";
-  const deps = (repo.platform_dependencies || []).slice(0, 4);
 
   dom.xhsCardMount.innerHTML = `
     <div class="xhs-card-frame" data-theme="${escapeHtml(state.cardTheme)}">
@@ -701,16 +679,18 @@ async function renderXhsCardPreview() {
           ${escapeHtml(repo.summary || "")}
         </p>
 
-        ${
-          repo.pain_point
-            ? `<div class="border p-2.5 ${boxStyle}">
-                <div class="text-[11px] font-bold">🔥 解决什么麻烦</div>
-                <p class="mt-0.5 text-[11px] leading-snug ${mutedText}">${escapeHtml(
+        <div class="border p-2.5 space-y-1 ${boxStyle}">
+          <div class="text-[11px] leading-snug">
+            <span class="font-bold">🎯 适用：</span>${escapeHtml(repo.applicable_scenarios || "")}
+          </div>
+          ${
+            repo.pain_point
+              ? `<p class="text-[11px] leading-snug ${mutedText}"><span class="font-bold text-zinc-900 dark:text-stone-50">🔥 解决痛点：</span>${escapeHtml(
                   repo.pain_point
-                )}</p>
-              </div>`
-            : ""
-        }
+                )}</p>`
+              : ""
+          }
+        </div>
 
         <div class="border p-2.5 space-y-1 ${boxStyle}">
           <div class="text-[11px] font-bold">✨ 核心亮点</div>
@@ -729,20 +709,6 @@ async function renderXhsCardPreview() {
               </div>`
             : ""
         }
-
-        <div class="space-y-1">
-          <div class="text-[11px] font-bold leading-snug">🎯 适用：${escapeHtml(repo.applicable_scenarios || "")}</div>
-          <div class="flex flex-wrap gap-1 pt-0.5">
-            ${deps
-              .map(
-                (d) =>
-                  `<span class="font-mono-tech border px-1.5 py-0.5 text-[10px] ${pillStyle}">${escapeHtml(
-                    d
-                  )}</span>`
-              )
-              .join("")}
-          </div>
-        </div>
       </div>
 
       <div class="flex items-center justify-between border-t pt-2 shrink-0 font-mono-tech text-[10px] ${mutedText}" style="border-color: currentColor; opacity: 0.78;">
