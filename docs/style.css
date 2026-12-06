@@ -300,6 +300,13 @@ dialog.editorial-dialog::backdrop {
   z-index: -1;
 }
 
+/* 预览图：显式开启长按保存（iOS 长按 → 存储到“照片”） */
+#xhs-card-preview {
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
 .xhs-card-frame[data-theme="paper"] {
   background: #faf9f6;
   color: #18181b;

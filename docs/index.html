@@ -343,9 +343,13 @@
         <button type="button" data-card-theme="dark" class="card-theme-btn filter-pill" aria-pressed="false">极客暗黑</button>
         <button type="button" data-card-theme="blueprint" class="card-theme-btn filter-pill" aria-pressed="false">网格蓝图</button>
       </div>
-      <div class="flex justify-center">
+      <div class="flex flex-col items-center gap-2">
         <img id="xhs-card-preview" class="max-w-full rounded shadow-md" alt="小红书卡片预览" hidden />
         <div id="xhs-card-loading" class="text-xs text-zinc-500">正在生成卡片图片…</div>
+        <p id="xhs-card-hint" hidden class="text-center text-xs leading-relaxed text-zinc-500">
+          📱 iPhone：长按上方图片 → 选择「存储到“照片”」即可保存<br />
+          💻 电脑：点击下方按钮下载高清 PNG
+        </p>
       </div>
       <div class="flex justify-center">
         <button

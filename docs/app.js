@@ -35,6 +35,7 @@ const state = {
   searchQuery: "",
   cardTheme: "paper",
   activeXhsRepo: null,
+  xhsCardBlobUrl: null,
   lastDeletedKey: null,
   toastTimer: null,
   mermaidReady: false,
@@ -90,6 +91,7 @@ const dom = {
   xhsCardMount: document.getElementById("xhs-card-mount"),
   xhsCardPreview: document.getElementById("xhs-card-preview"),
   xhsCardLoading: document.getElementById("xhs-card-loading"),
+  xhsCardHint: document.getElementById("xhs-card-hint"),
   btnDownloadXhs: document.getElementById("btn-download-xhs"),
 
   mermaidDialog: document.getElementById("mermaid-dialog"),
@@ -644,6 +646,7 @@ function renderTrashList() {
 async function openXhsCardModal(repo) {
   state.activeXhsRepo = repo;
   dom.xhsCardPreview.hidden = true;
+  dom.xhsCardHint.hidden = true;
   dom.xhsCardLoading.hidden = false;
   dom.xhsCardLoading.textContent = "正在生成卡片图片…";
   dom.btnDownloadXhs.disabled = true;
@@ -740,14 +743,22 @@ async function renderXhsCardPreview() {
       useCORS: true,
       logging: false,
     });
-    const dataUrl = canvas.toDataURL("image/png");
-    dom.xhsCardPreview.src = dataUrl;
+    // 用 blob URL 而非 data URL：移动端（尤其 iOS）不认 data URL 下载，
+    // blob URL 才能被识别为可下载/可长按保存的资源。
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("canvas.toBlob 返回空");
+    if (state.xhsCardBlobUrl) URL.revokeObjectURL(state.xhsCardBlobUrl);
+    const url = URL.createObjectURL(blob);
+    state.xhsCardBlobUrl = url;
+    dom.xhsCardPreview.src = url;
     dom.xhsCardPreview.hidden = false;
     dom.xhsCardLoading.hidden = true;
+    dom.xhsCardHint.hidden = false;
     dom.btnDownloadXhs.disabled = false;
-    dom.btnDownloadXhs.dataset.href = dataUrl;
+    dom.btnDownloadXhs.dataset.href = url;
   } catch (err) {
     console.warn("小红书卡片渲染失败：", err);
+    dom.xhsCardLoading.hidden = false;
     dom.xhsCardLoading.textContent = "卡片图片生成失败，请重试";
   }
 }
@@ -1091,6 +1102,7 @@ function bindEvents() {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
       dom.xhsCardPreview.hidden = true;
+      dom.xhsCardHint.hidden = true;
       dom.xhsCardLoading.hidden = false;
       dom.xhsCardLoading.textContent = "正在生成卡片图片…";
       dom.btnDownloadXhs.disabled = true;
@@ -1104,6 +1116,9 @@ function bindEvents() {
     const a = document.createElement("a");
     a.href = href;
     a.download = `${state.activeXhsRepo?.name || "xhs-card"}-3x4.png`;
+    // 新标签打开：iOS 忽略 download 属性时会跳到图片查看器，用户可长按保存，不会丢失当前页面
+    a.target = "_blank";
+    a.rel = "noopener";
     document.body.appendChild(a);
     a.click();
     a.remove();
