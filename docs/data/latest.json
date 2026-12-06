@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T13:13:37Z",
+  "generated_at": "2026-12-06T13:38:09Z",
   "period_label": "2026-11-29 ~ 2026-12-06",
   "total_count": 12,
   "repos": [
@@ -20,8 +20,8 @@
         "rust",
         "step"
       ],
-      "stars": 10699,
-      "forks": 841,
+      "stars": 10726,
+      "forks": 844,
       "created_at": "2026-12-02T18:09:07Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -55,8 +55,8 @@
       "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
       "language": "C++",
       "topics": [],
-      "stars": 4075,
-      "forks": 252,
+      "stars": 4088,
+      "forks": 255,
       "created_at": "2026-12-02T08:36:55Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -93,8 +93,8 @@
       "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
       "language": "HLSL",
       "topics": [],
-      "stars": 3984,
-      "forks": 720,
+      "stars": 4046,
+      "forks": 733,
       "created_at": "2026-12-05T11:09:19Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -131,8 +131,8 @@
       "description": "MCP Filesystem Tools",
       "language": "Rust",
       "topics": [],
-      "stars": 2225,
-      "forks": 117,
+      "stars": 2253,
+      "forks": 119,
       "created_at": "2026-12-01T22:52:12Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -170,7 +170,7 @@
       "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
       "language": "Python",
       "topics": [],
-      "stars": 1685,
+      "stars": 1687,
       "forks": 192,
       "created_at": "2026-12-02T20:52:39Z",
       "discovered_date": "2026-12-06",
@@ -227,8 +227,8 @@
         "openai-compatible",
         "opencode"
       ],
-      "stars": 1387,
-      "forks": 30,
+      "stars": 1402,
+      "forks": 31,
       "created_at": "2026-12-04T15:01:52Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -285,7 +285,7 @@
         "ollama",
         "opencode"
       ],
-      "stars": 1368,
+      "stars": 1376,
       "forks": 4,
       "created_at": "2026-12-04T15:18:15Z",
       "discovered_date": "2026-12-06",
@@ -323,7 +323,7 @@
       "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
       "language": "HTML",
       "topics": [],
-      "stars": 1279,
+      "stars": 1280,
       "forks": 263,
       "created_at": "2026-12-01T11:45:03Z",
       "discovered_date": "2026-12-06",
@@ -365,8 +365,8 @@
         "baidunetdisk",
         "baidupan"
       ],
-      "stars": 1238,
-      "forks": 320,
+      "stars": 1239,
+      "forks": 322,
       "created_at": "2026-11-30T11:52:19Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -447,7 +447,7 @@
         "trading",
         "typescript"
       ],
-      "stars": 1152,
+      "stars": 1151,
       "forks": 132,
       "created_at": "2026-11-30T16:12:36Z",
       "discovered_date": "2026-12-06",
@@ -499,7 +499,7 @@
         "unifi-protect",
         "unraid"
       ],
-      "stars": 1138,
+      "stars": 1141,
       "forks": 129,
       "created_at": "2026-12-01T19:40:17Z",
       "discovered_date": "2026-12-06",
@@ -532,5 +532,5 @@
       "category": "AI Agent"
     }
   ],
-  "weekly_xhs_digest": "🔥 GitHub 每周前沿开源精选（2026-11-29 ~ 2026-12-06）｜这 12 个新项目值得关注！\n\n整理了最近 7 天 GitHub 上增速最快的 12 个硬核新项目，按应用场景分好类了，建议先马住再看 👇\n\n━━━ 🤖 AI Agent ━━━\n1. 【forma】⭐ 10699 — 一个用纯 Rust 重写的轻量级无头 3D 建模引擎，专为 AI Agent 设计，提供 CLI、WASM 和 MCP 服务，能快速生成和导出 3D 模型。\n2. 【mit-institute-free-ai-api】⭐ 1387 — 一个号称由麻省理工学院提供的免费 AI 接口，把 Claude、GPT、GLM 等 13 个模型统一成 OpenAI 兼容格式，只需一个地址和一个固定密钥即可调用。\n3. 【blender-ai-mcp-addon】⭐ 1368 — 把 AI 助手装进 Blender 的插件，能看懂场景、建模型、改材质、找素材，还内置 MCP 服务器让外部 AI 客户端也能操作 Blender。\n4. 【uncensored-nsfw-ai-zh】⭐ 1279 — 一个纯静态的中文导航站，把 64 款无审查 AI 图像、视频与大模型工具和 8 款开源模型的显存参数、教程集中整理，方便成年创作者按需查找和本地部署。\n5. 【keystone】⭐ 1138 — 在自有电脑上为 UniFi Protect 提供虚拟 AI Key 与 AI Port，用本地开源模型实现自然语言搜索、事件描述、人脸车牌识别和第三方摄像头智能检测。\n━━━ ⚡ 开发效率优化工具 ━━━\n1. 【WSM】⭐ 4075 — WSM 让 Windows 电脑能直接运行 macOS 应用，每个应用像普通 Windows 窗口一样出现在任务栏和桌面上，后台自动管理一个 macOS 运行环境。\n2. 【mcpfs】⭐ 2225 — 把 MCP 服务器挂载成只读文件系统，用普通 Unix 命令浏览资源、技能并执行工具。\n3. 【fuck_baidunetdisk】⭐ 1238 — 一个用 Go 写的百度网盘客户端加速下载工具，通过本地代理和证书拦截改写请求，让非会员也能获得不限速、不限时的下载体验。\n━━━ 🔄 自动化工作流 ━━━\n1. 【kstuff-ng】⭐ 1203 — 一个用 C 语言编写的开源项目，提供可扩展的脚本与自动化能力，帮助开发者在本地环境中组织任务流程、减少重复操作。\n━━━ 🕸️ 数据与爬虫 ━━━\n1. 【ebti】⭐ 1152 — 把 Solana、Robinhood Chain 和 CSV 文件里的交易统一成带哈希证明的 JSON 记录，能读成人话、能校验没被改过。\n━━━ 🧠 模型与推理 ━━━\n1. 【larp】⭐ 3984 — 一个把 Xbox Series 版游戏在 Windows 上原生跑起来的兼容层（把主机版可执行文件与资源转译到 PC 的 D3D12 图形接口），用户需自备游戏文件。\n2. 【Lyra】⭐ 1685 — 一个从零训练的小型语言模型项目，包含预训练、指令微调、推理聊天全流程，让普通显卡也能跑起自己的对话模型。\n💡 你们这周最想先折腾哪一个？评论区告诉我，下期继续帮大家扒前沿开源工具！\n\n#GitHub #开源项目 #AIAgent #开发效率 #程序员工具 #效率神器 #自动化工作流"
+  "weekly_xhs_digest": "🔥 GitHub 每周前沿开源精选（2026-11-29 ~ 2026-12-06）｜这 12 个新项目值得关注！\n\n整理了最近 7 天 GitHub 上增速最快的 12 个硬核新项目，按应用场景分好类了，建议先马住再看 👇\n\n━━━ 🤖 AI Agent ━━━\n1. 【forma】⭐ 10726 — 一个用纯 Rust 重写的轻量级无头 3D 建模引擎，专为 AI Agent 设计，提供 CLI、WASM 和 MCP 服务，能快速生成和导出 3D 模型。\n2. 【mit-institute-free-ai-api】⭐ 1402 — 一个号称由麻省理工学院提供的免费 AI 接口，把 Claude、GPT、GLM 等 13 个模型统一成 OpenAI 兼容格式，只需一个地址和一个固定密钥即可调用。\n3. 【blender-ai-mcp-addon】⭐ 1376 — 把 AI 助手装进 Blender 的插件，能看懂场景、建模型、改材质、找素材，还内置 MCP 服务器让外部 AI 客户端也能操作 Blender。\n4. 【uncensored-nsfw-ai-zh】⭐ 1280 — 一个纯静态的中文导航站，把 64 款无审查 AI 图像、视频与大模型工具和 8 款开源模型的显存参数、教程集中整理，方便成年创作者按需查找和本地部署。\n5. 【keystone】⭐ 1141 — 在自有电脑上为 UniFi Protect 提供虚拟 AI Key 与 AI Port，用本地开源模型实现自然语言搜索、事件描述、人脸车牌识别和第三方摄像头智能检测。\n━━━ ⚡ 开发效率优化工具 ━━━\n1. 【WSM】⭐ 4088 — WSM 让 Windows 电脑能直接运行 macOS 应用，每个应用像普通 Windows 窗口一样出现在任务栏和桌面上，后台自动管理一个 macOS 运行环境。\n2. 【mcpfs】⭐ 2253 — 把 MCP 服务器挂载成只读文件系统，用普通 Unix 命令浏览资源、技能并执行工具。\n3. 【fuck_baidunetdisk】⭐ 1239 — 一个用 Go 写的百度网盘客户端加速下载工具，通过本地代理和证书拦截改写请求，让非会员也能获得不限速、不限时的下载体验。\n━━━ 🔄 自动化工作流 ━━━\n1. 【kstuff-ng】⭐ 1203 — 一个用 C 语言编写的开源项目，提供可扩展的脚本与自动化能力，帮助开发者在本地环境中组织任务流程、减少重复操作。\n━━━ 🕸️ 数据与爬虫 ━━━\n1. 【ebti】⭐ 1151 — 把 Solana、Robinhood Chain 和 CSV 文件里的交易统一成带哈希证明的 JSON 记录，能读成人话、能校验没被改过。\n━━━ 🧠 模型与推理 ━━━\n1. 【larp】⭐ 4046 — 一个把 Xbox Series 版游戏在 Windows 上原生跑起来的兼容层（把主机版可执行文件与资源转译到 PC 的 D3D12 图形接口），用户需自备游戏文件。\n2. 【Lyra】⭐ 1687 — 一个从零训练的小型语言模型项目，包含预训练、指令微调、推理聊天全流程，让普通显卡也能跑起自己的对话模型。\n💡 你们这周最想先折腾哪一个？评论区告诉我，下期继续帮大家扒前沿开源工具！\n\n#GitHub #开源项目 #AIAgent #开发效率 #程序员工具 #效率神器 #自动化工作流"
 }
