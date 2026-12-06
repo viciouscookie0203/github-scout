@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T12:58:23Z",
+  "generated_at": "2026-12-06T13:13:37Z",
   "period_label": "2026-11-29 ~ 2026-12-06",
   "total_count": 12,
   "repos": [
@@ -20,7 +20,7 @@
         "rust",
         "step"
       ],
-      "stars": 10677,
+      "stars": 10699,
       "forks": 841,
       "created_at": "2026-12-02T18:09:07Z",
       "discovered_date": "2026-12-06",
@@ -55,8 +55,8 @@
       "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
       "language": "C++",
       "topics": [],
-      "stars": 4065,
-      "forks": 251,
+      "stars": 4075,
+      "forks": 252,
       "created_at": "2026-12-02T08:36:55Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -93,8 +93,8 @@
       "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
       "language": "HLSL",
       "topics": [],
-      "stars": 3941,
-      "forks": 712,
+      "stars": 3984,
+      "forks": 720,
       "created_at": "2026-12-05T11:09:19Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -131,7 +131,7 @@
       "description": "MCP Filesystem Tools",
       "language": "Rust",
       "topics": [],
-      "stars": 2218,
+      "stars": 2225,
       "forks": 117,
       "created_at": "2026-12-01T22:52:12Z",
       "discovered_date": "2026-12-06",
@@ -170,7 +170,7 @@
       "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
       "language": "Python",
       "topics": [],
-      "stars": 1684,
+      "stars": 1685,
       "forks": 192,
       "created_at": "2026-12-02T20:52:39Z",
       "discovered_date": "2026-12-06",
@@ -227,7 +227,7 @@
         "openai-compatible",
         "opencode"
       ],
-      "stars": 1382,
+      "stars": 1387,
       "forks": 30,
       "created_at": "2026-12-04T15:01:52Z",
       "discovered_date": "2026-12-06",
@@ -285,7 +285,7 @@
         "ollama",
         "opencode"
       ],
-      "stars": 1360,
+      "stars": 1368,
       "forks": 4,
       "created_at": "2026-12-04T15:18:15Z",
       "discovered_date": "2026-12-06",
@@ -323,7 +323,7 @@
       "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
       "language": "HTML",
       "topics": [],
-      "stars": 1276,
+      "stars": 1279,
       "forks": 263,
       "created_at": "2026-12-01T11:45:03Z",
       "discovered_date": "2026-12-06",
@@ -365,7 +365,7 @@
         "baidunetdisk",
         "baidupan"
       ],
-      "stars": 1237,
+      "stars": 1238,
       "forks": 320,
       "created_at": "2026-11-30T11:52:19Z",
       "discovered_date": "2026-12-06",
@@ -401,7 +401,7 @@
       "description": "",
       "language": "C",
       "topics": [],
-      "stars": 1201,
+      "stars": 1203,
       "forks": 44,
       "created_at": "2026-11-30T01:52:39Z",
       "discovered_date": "2026-12-06",
@@ -447,7 +447,7 @@
         "trading",
         "typescript"
       ],
-      "stars": 1162,
+      "stars": 1152,
       "forks": 132,
       "created_at": "2026-11-30T16:12:36Z",
       "discovered_date": "2026-12-06",
@@ -532,5 +532,5 @@
       "category": "AI Agent"
     }
   ],
-  "weekly_xhs_digest": "🔥 GitHub 每周前沿开源精选（2026-11-29 ~ 2026-12-06）｜这 12 个新项目值得关注！\n\n整理了最近 7 天 GitHub 上增速最快的 12 个硬核新项目，按应用场景分好类了，建议先马住再看 👇\n\n━━━ 🤖 AI Agent ━━━\n1. 【forma】⭐ 10677\n   ▸ 定位：一个用纯 Rust 重写的轻量级无头 3D 建模引擎，专为 AI Agent 设计，提供 CLI、WASM 和 MCP 服务，能快速生成和导出 3D 模型。\n   ▸ 常用例子：比如你想快速生成一个带孔的法兰盘模型并导出 GLB 和预览图时，可以用它运行一行命令，几毫秒内得到结果。\n   ▸ 适用：适合 AI Agent 开发者、需要轻量级无头 3D 建模的工程师、以及希望在前端或边缘设备运行 3D 建模逻辑的团队；尤其适合快速原型设计、自动化零件生成和工艺检查场景。\n   ▸ 依赖/环境：Rust 工具链（如需从源码构建原生二进制） / Node.js/npm（如需使用 WASM 版本零安装运行） / 可选：Blender（如需导出 .blend 格式，通过可选桥接）\n   ▸ 仓库：wrong-nebula/forma\n\n2. 【mit-institute-free-ai-api】⭐ 1382\n   ▸ 定位：一个号称由麻省理工学院提供的免费 AI 接口，把 Claude、GPT、GLM 等 13 个模型统一成 OpenAI 兼容格式，只需一个地址和一个固定密钥即可调用。\n   ▸ 常用例子：比如你想在本地脚本里快速对比 Claude 和 GPT 对同一段代码的改写效果时，可以用它把 baseURL 指向 aimitlab.tech/v1、密钥填 aimitlab，循环切换 model 字段就能跑完一轮对比，不用开多个账号。\n   ▸ 适用：适合想低成本试用多家主流大模型的学生、独立开发者和研究者；适合需要给 OpenCode 等 OpenAI 兼容工具快速配一个可用后端的场景；也适合做模型横向对比评测、教学演示和原型验证。不建议用于对稳定性、数据隐私和合规性有严格要求的生产业务。\n   ▸ 依赖/环境：Windows PowerShell（一键脚本 irm ... | iex 为 PowerShell 语法；其他系统需手动写配置） / 任意支持 OpenAI 兼容协议的客户端或 SDK（如 openai-python、OpenCode） / 无需自备 API Key，使用固定密钥 aimitlab；首次请求需回复 Yes 同意使用协议\n   ▸ 仓库：rinbayconra1977/mit-institute-free-ai-api\n\n3. 【blender-ai-mcp-addon】⭐ 1360\n   ▸ 定位：把 AI 助手装进 Blender 的插件，能看懂场景、建模型、改材质、找素材，还内置 MCP 服务器让外部 AI 客户端也能操作 Blender。\n   ▸ 常用例子：比如你想快速搭一个产品展示场景时，用它可以对助手说“建一个带底座、相机和三盏灯的场景，底座用哑光蓝材质”，它会先检查场景再逐步创建。\n   ▸ 适用：适合 Blender 艺术家加快迭代、技术美术自动化重复工作，以及想把 AI 工具接到 Blender 的开发者；也适合需要多智能体分工完成复杂场景任务的团队。\n   ▸ 依赖/环境：Windows x64 操作系统（发布包目标平台） / Blender 4.2 或更高版本 / 至少一个 AI 提供商的 API Key 或本地 Ollama 服务（如 OpenAI、Anthropic Claude、Google Gemini、OpenRouter、OpenCode Zen、Ollama 或自定义端点）\n   ▸ 仓库：okimesem1983/blender-ai-mcp-addon\n\n4. 【uncensored-nsfw-ai-zh】⭐ 1276\n   ▸ 定位：一个纯静态的中文导航站，把 64 款无审查 AI 图像、视频与大模型工具和 8 款开源模型的显存参数、教程集中整理，方便成年创作者按需查找和本地部署。\n   ▸ 常用例子：比如你想在只有 8 GB 显存的笔记本上跑写实人像模型时，可以用它的显存速查表直接锁定 Pony Realism 或 CyberRealistic Pony，并照着教程填采样器和 CFG 参数。\n   ▸ 适用：适合成年 AI 创作者、本地部署玩家和需要给多语言团队做工具选型的人；最常用于按显存和免费程度筛选图像/视频生成工具、查找无审查大模型量化版本，以及作为离线可用的工具导航页自部署。\n   ▸ 依赖/环境：纯静态 HTML/JS/CSS，无需 Node.js、Python 或打包构建 / 部署到 GitHub Pages 或 Cloudflare Pages 即可，也可本地直接打开或任意静态服务器托管 / 本地运行模型需自备对应前端（如 ComfyUI / Forge Neo）和足够显存的 GPU；在线工具需自行注册对应平台账号\n   ▸ 仓库：paipiange/uncensored-nsfw-ai-zh\n\n5. 【keystone】⭐ 1138\n   ▸ 定位：在自有电脑上为 UniFi Protect 提供虚拟 AI Key 与 AI Port，用本地开源模型实现自然语言搜索、事件描述、人脸车牌识别和第三方摄像头智能检测。\n   ▸ 常用例子：比如你想在 Protect 里快速找到“今天下午穿红衣服的人”时，可以直接在搜索栏输入自然语言，Keystone 会调用本地模型返回匹配片段。\n   ▸ 适用：适合拥有 UniFi Protect 系统、希望低成本获得 AI 搜索/描述/人脸车牌识别能力的家庭实验室用户；也适合混用 UniFi 与第三方 ONVIF 摄像头、想统一在 Protect 中管理智能检测的 DIY 安防爱好者。\n   ▸ 依赖/环境：Python 3.x（项目主要语言为 Python） / UniFi Protect 7.3.74 / 7.4.112 / 7.4.114（已在上述版本测试） / 本地视觉模型：Ollama 或兼容 API（用于事件描述、人脸/车牌识别等）\n   ▸ 仓库：seeARMS/keystone\n\n━━━ ⚡ 开发效率优化工具 ━━━\n1. 【WSM】⭐ 4065\n   ▸ 定位：WSM 让 Windows 电脑能直接运行 macOS 应用，每个应用像普通 Windows 窗口一样出现在任务栏和桌面上，后台自动管理一个 macOS 运行环境。\n   ▸ 常用例子：比如你想在 Windows 笔记本上临时用 Xcode 编译一个 iOS 项目时，可以用 WSM 打开 Xcode，首次启动会自动处理组件安装和许可协议，编译窗口和 Windows 其他程序并排显示。\n   ▸ 适用：适合需要在 Windows 电脑上偶尔或轻度使用 macOS 专属软件（如 Xcode、Safari、GarageBand、Logic Pro 等）的开发者、测试人员和普通用户；不适合要求 100% 稳定、高性能或长期重度运行 macOS 应用的场景，因为项目仍处于开发阶段，存在兼容性和延迟问题。\n   ▸ 依赖/环境：Windows 10 21H2 或更新版本 / Windows 11，仅限 x64 架构 / 硬件虚拟化已开启，且 Windows Hypervisor Platform 可用 / 至少 6 GB 内存（多任务建议更多），推荐 SSD 和足够磁盘空间\n   ▸ 仓库：mxhm11cr/WSM\n\n2. 【mcpfs】⭐ 2218\n   ▸ 定位：把 MCP 服务器挂载成只读文件系统，用普通 Unix 命令浏览资源、技能并执行工具。\n   ▸ 常用例子：比如你想快速查看某个 MCP 服务器提供了哪些 API 端点时，可以用它挂载后执行 ls /tmp/mcp/tools 和 ./list_api_endpoints --help 直接浏览。\n   ▸ 适用：适合需要快速探索、调试或集成 MCP 服务器的开发者；也适合在 Linux 桌面或虚拟机环境中，希望用标准 Unix 工具链操作 MCP 资源与工具的场景。\n   ▸ 依赖/环境：Linux 操作系统（FUSE 挂载需要 /dev/fuse 和 fusermount3） / Rust 与 Cargo 构建工具链 / C 编译器、pkg-config 和 OpenSSL 开发头文件（TLS 后端依赖）\n   ▸ 仓库：openai/mcpfs\n\n3. 【fuck_baidunetdisk】⭐ 1237\n   ▸ 定位：一个用 Go 写的百度网盘客户端加速下载工具，通过本地代理和证书拦截改写请求，让非会员也能获得不限速、不限时的下载体验。\n   ▸ 常用例子：比如你想从百度网盘下载一个十几 GB 的游戏安装包，但非会员速度只有几十 KB/s 时，可以用它启动本地代理，让客户端下载速度提升到接近带宽上限。\n   ▸ 适用：适合个人学习、研究和技术交流场景下，需要从百度网盘下载较大文件但不想购买会员的用户；不适合商业用途、转售或任何违反百度网盘服务条款的场景。\n   ▸ 依赖/环境：Go 语言运行环境（项目主要语言为 Go，发布版通常提供编译好的二进制文件） / 百度网盘官方客户端（需要安装并登录账号，工具会终止/重启该客户端进程） / 本地管理员/root 权限（需要安装本地 CA 证书、修改客户端代理或系统 hosts、监听本地端口）\n   ▸ 仓库：Futureppo/fuck_baidunetdisk\n\n━━━ 🔄 自动化工作流 ━━━\n1. 【kstuff-ng】⭐ 1201\n   ▸ 定位：一个用 C 语言编写的开源项目，提供可扩展的脚本与自动化能力，帮助开发者在本地环境中组织任务流程、减少重复操作。\n   ▸ 常用例子：比如你想在本地把一批文件按规则重命名并归档时，可以用它编写一个小流程，自动完成遍历、改名和移动操作\n   ▸ 适用：适合刚入门、想了解 C 语言项目结构的新手开发者，也适合需要在本地或轻量环境中组织小型自动化流程、又不想引入重型框架的个人或小团队。\n   ▸ 依赖/环境：C 编译器（如 GCC 或 Clang） / 类 Unix 环境（Linux / macOS 等，具体以项目构建说明为准） / 可能依赖 make 等常见构建工具\n   ▸ 仓库：EchoStretch/kstuff-ng\n\n━━━ 🕸️ 数据与爬虫 ━━━\n1. 【ebti】⭐ 1162\n   ▸ 定位：把 Solana、Robinhood Chain 和 CSV 文件里的交易统一成带哈希证明的 JSON 记录，能读成人话、能校验没被改过。\n   ▸ 常用例子：比如你想把 Solana 钱包和 Robinhood Chain 上的交易合并成一份可读日志时，可以用 `npx ebti build --solana fixtures/solana.json --robinhood fixtures/robinhood.json --out out/events.jsonl` 生成统一记录，再用 `npx ebti show` 看成人话。\n   ▸ 适用：适合需要把多链交易和文件导入统一成可审计记录的开发者、数据分析师或交易复盘人员；尤其适合做跨源对账、生成可读交易日志、验证记录完整性的场景。\n   ▸ 依赖/环境：Node.js 22 或更高版本 / npm（用于安装依赖和运行 npx ebti 命令） / 无需 API Key；Solana 和 Robinhood Chain 数据以本地 JSON 文件形式提供，不直接连接节点\n   ▸ 仓库：Wangdev0/ebti\n\n━━━ 🧠 模型与推理 ━━━\n1. 【larp】⭐ 3941\n   ▸ 定位：一个把 Xbox Series 版游戏在 Windows 上原生跑起来的兼容层（把主机版可执行文件与资源转译到 PC 的 D3D12 图形接口），用户需自备游戏文件。\n   ▸ 常用例子：比如你想在自己的 Windows PC 上运行已购买的 Xbox Series 版游戏时，可以用它解压 FULL 包、运行 configure.cmd 指向游戏目录，再执行 series-x.cmd 启动。\n   ▸ 适用：适合拥有正版 Xbox Series 游戏文件、希望在 Windows PC 上原生运行该游戏并调整画质/输入/存档的玩家；也适合愿意按文档排查崩溃、参与兼容层测试与贡献的进阶用户。\n   ▸ 依赖/环境：Windows 操作系统（发布包含 windows-nvidia 与 linux-proton 渠道，AMD 用户需用 -amd 预发布包） / 用户自备的游戏文件（需包含 game_scarlett_master.exe 与 .rpf 资源文件），仓库本身不含任何游戏文件、代码或素材 / NVIDIA 显卡需执行 nv-profile 设置着色器堆（8GB 显存用 --mb 1024，更大显存可用 --mb 2048）\n   ▸ 仓库：gamingwithhomie/larp\n\n2. 【Lyra】⭐ 1684\n   ▸ 定位：一个从零训练的小型语言模型项目，包含预训练、指令微调、推理聊天全流程，让普通显卡也能跑起自己的对话模型。\n   ▸ 常用例子：比如你想在自己的电脑上跑一个能对话的小模型，又不想依赖云端 API 时，可以下载 Lyra-326M-Instruct 权重，运行 python chat.py 直接开始聊天。\n   ▸ 适用：适合个人开发者、学生、小型研究团队，用于学习语言模型从零训练的全流程、在有限硬件上复现小模型、或基于公开权重做非商业的对话实验。\n   ▸ 依赖/环境：Python 3.x（需安装 torch、sentencepiece、safetensors、numpy） / NVIDIA GPU（训练推荐 RTX 3060 Ti 8GB 显存；推理可用 CPU 但速度较慢） / Hugging Face 模型权重（需从 luka0x12/Lyra-326M-Instruct 下载）\n   ▸ 仓库：luka0x12/Lyra\n\n💡 你们这周最想先折腾哪一个？评论区告诉我，下期继续帮大家扒前沿开源工具！\n\n#GitHub #开源项目 #AIAgent #开发效率 #程序员工具 #效率神器 #自动化工作流"
+  "weekly_xhs_digest": "🔥 GitHub 每周前沿开源精选（2026-11-29 ~ 2026-12-06）｜这 12 个新项目值得关注！\n\n整理了最近 7 天 GitHub 上增速最快的 12 个硬核新项目，按应用场景分好类了，建议先马住再看 👇\n\n━━━ 🤖 AI Agent ━━━\n1. 【forma】⭐ 10699 — 一个用纯 Rust 重写的轻量级无头 3D 建模引擎，专为 AI Agent 设计，提供 CLI、WASM 和 MCP 服务，能快速生成和导出 3D 模型。\n2. 【mit-institute-free-ai-api】⭐ 1387 — 一个号称由麻省理工学院提供的免费 AI 接口，把 Claude、GPT、GLM 等 13 个模型统一成 OpenAI 兼容格式，只需一个地址和一个固定密钥即可调用。\n3. 【blender-ai-mcp-addon】⭐ 1368 — 把 AI 助手装进 Blender 的插件，能看懂场景、建模型、改材质、找素材，还内置 MCP 服务器让外部 AI 客户端也能操作 Blender。\n4. 【uncensored-nsfw-ai-zh】⭐ 1279 — 一个纯静态的中文导航站，把 64 款无审查 AI 图像、视频与大模型工具和 8 款开源模型的显存参数、教程集中整理，方便成年创作者按需查找和本地部署。\n5. 【keystone】⭐ 1138 — 在自有电脑上为 UniFi Protect 提供虚拟 AI Key 与 AI Port，用本地开源模型实现自然语言搜索、事件描述、人脸车牌识别和第三方摄像头智能检测。\n━━━ ⚡ 开发效率优化工具 ━━━\n1. 【WSM】⭐ 4075 — WSM 让 Windows 电脑能直接运行 macOS 应用，每个应用像普通 Windows 窗口一样出现在任务栏和桌面上，后台自动管理一个 macOS 运行环境。\n2. 【mcpfs】⭐ 2225 — 把 MCP 服务器挂载成只读文件系统，用普通 Unix 命令浏览资源、技能并执行工具。\n3. 【fuck_baidunetdisk】⭐ 1238 — 一个用 Go 写的百度网盘客户端加速下载工具，通过本地代理和证书拦截改写请求，让非会员也能获得不限速、不限时的下载体验。\n━━━ 🔄 自动化工作流 ━━━\n1. 【kstuff-ng】⭐ 1203 — 一个用 C 语言编写的开源项目，提供可扩展的脚本与自动化能力，帮助开发者在本地环境中组织任务流程、减少重复操作。\n━━━ 🕸️ 数据与爬虫 ━━━\n1. 【ebti】⭐ 1152 — 把 Solana、Robinhood Chain 和 CSV 文件里的交易统一成带哈希证明的 JSON 记录，能读成人话、能校验没被改过。\n━━━ 🧠 模型与推理 ━━━\n1. 【larp】⭐ 3984 — 一个把 Xbox Series 版游戏在 Windows 上原生跑起来的兼容层（把主机版可执行文件与资源转译到 PC 的 D3D12 图形接口），用户需自备游戏文件。\n2. 【Lyra】⭐ 1685 — 一个从零训练的小型语言模型项目，包含预训练、指令微调、推理聊天全流程，让普通显卡也能跑起自己的对话模型。\n💡 你们这周最想先折腾哪一个？评论区告诉我，下期继续帮大家扒前沿开源工具！\n\n#GitHub #开源项目 #AIAgent #开发效率 #程序员工具 #效率神器 #自动化工作流"
 }
