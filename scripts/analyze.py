@@ -145,7 +145,10 @@ def _call_llm_json(prompt: str) -> dict:
         from openai import OpenAI
 
         env_base = os.getenv("OPENAI_BASE_URL", "").strip()
-        if deepseek_key and not os.getenv("OPENAI_API_KEY", "").strip():
+        # 只要提供了 DeepSeek Key，或 base_url 指向 DeepSeek，就按 DeepSeek 处理，
+        # 避免请求打到 DeepSeek 却带着 gpt-4o-mini 这类模型名导致 400 Model Not Exist。
+        is_deepseek = bool(deepseek_key) or "deepseek" in env_base.lower()
+        if is_deepseek:
             base_url = (
                 env_base
                 if env_base and "api.openai.com" not in env_base

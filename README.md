@@ -48,10 +48,11 @@
 
 | Secret 名称 | 是否必填 | 说明 |
 | --- | --- | --- |
-| `GEMINI_API_KEY` | 推荐必填 | Google AI Studio 申请的 Gemini API Key（默认使用 `gemini-3.8-flash`） |
-| `OPENAI_API_KEY` | 可选备用 | 未配置 `GEMINI_API_KEY` 时回退至 OpenAI 兼容接口 |
+| `GEMINI_API_KEY` | 可选 | Google AI Studio 申请的 Gemini API Key（默认使用 `gemini-3.8-flash`）；**只要填写就会优先走 Gemini** |
+| `DEEPSEEK_API_KEY` | 可选 | DeepSeek API Key（脚本自动切到 `https://api.deepseek.com` + `deepseek-chat`）；想用 DeepSeek 时请让 `GEMINI_API_KEY` 留空 |
+| `OPENAI_API_KEY` | 可选备用 | 未配置以上两者时回退至 OpenAI 兼容接口 |
 | `OPENAI_BASE_URL` | 可选 | OpenAI 兼容接口地址，默认 `https://api.openai.com/v1` |
-| `LLM_MODEL` | 可选 | 自定义模型名称（Gemini 默认 `gemini-3.8-flash`，OpenAI 默认 `gpt-4o-mini`） |
+| `LLM_MODEL` | 可选 | 自定义模型名称；留空则按服务商自动选择（Gemini `gemini-3.8-flash` / DeepSeek `deepseek-chat` / OpenAI `gpt-4o-mini`） |
 
 > 说明：`GITHUB_TOKEN` 由 GitHub Actions 自动注入，无需手动创建 Secret；工作流已配置 `permissions: contents: write` 以自动提交更新后的 `docs/data/*.json`。
 
