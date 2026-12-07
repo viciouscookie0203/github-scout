@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T13:38:09Z",
-  "period_label": "2026-11-29 ~ 2026-12-06",
+  "generated_at": "2026-12-07T06:58:50Z",
+  "period_label": "2026-11-30 ~ 2026-12-07",
   "total_count": 12,
   "repos": [
     {
@@ -20,8 +20,8 @@
         "rust",
         "step"
       ],
-      "stars": 10726,
-      "forks": 844,
+      "stars": 11701,
+      "forks": 951,
       "created_at": "2026-12-02T18:09:07Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -48,6 +48,42 @@
       "category": "AI Agent"
     },
     {
+      "full_name": "larpcity/larp",
+      "name": "larp",
+      "owner": "larpcity",
+      "html_url": "https://github.com/larpcity/larp",
+      "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+      "language": "HLSL",
+      "topics": [],
+      "stars": 6750,
+      "forks": 1225,
+      "created_at": "2026-12-05T11:09:19Z",
+      "discovered_date": "2026-12-07",
+      "hn_points": 0,
+      "hn_url": "",
+      "mermaid_diagram": "flowchart LR\n  A[\"用户自备游戏文件\"] --> B[\"configure.cmd 配置路径\"]\n  B --> C[\"选择 series-s 或 series-x 预设\"]\n  C --> D[\"larp.exe 加载兼容层\"]\n  D --> E[\"图形调用转译为 D3D12\"]\n  E --> F[\"游戏在 Windows 上运行\"]",
+      "summary": "把 Xbox Series 版游戏在 Windows 上原生跑起来的兼容层，用户自备游戏文件，项目只提供转换与运行环境。",
+      "pain_point": "以前想在 PC 上玩某些 Xbox Series 独占游戏，只能等官方移植或折腾模拟器，兼容性和性能都不稳定；现在用这个兼容层，配合自己的游戏文件就能在 Windows 上直接运行。",
+      "core_features": [
+        "将 Xbox Series 的图形调用转译成 Windows 的 D3D12（Direct3D 12，Windows 上的图形接口），让游戏能调用 PC 显卡渲染",
+        "提供 FULL 完整包和 UPDATE 增量包两种发布形式，更新时不用重新编译着色器缓存",
+        "内置配置文件与启动脚本（configure.cmd、series-s.cmd、series-x.cmd），按主机型号选择显存预设",
+        "支持 NVIDIA 与 AMD 显卡的独立发布通道，并附带 DLSS/FSR 等超分辨率相关组件"
+      ],
+      "usage_examples": [
+        "比如你想在 Windows 电脑上运行自己已购买的 Xbox Series 游戏时，可以下载 FULL 完整包，解压后运行 configure.cmd 指向你的游戏文件夹，再根据显卡选择 series-x.cmd 或 series-s.cmd 启动。"
+      ],
+      "applicable_scenarios": "适合拥有正版 Xbox Series 游戏文件、想在 Windows PC 上原生运行该游戏的玩家；也适合愿意按文档排查兼容性问题、提交日志反馈的技术型用户。",
+      "platform_dependencies": [
+        "Windows 操作系统（发布包包含 windows-nvidia 与 linux-proton 渠道，主力为 Windows）",
+        "用户自备的 Xbox Series 游戏文件（仓库不包含任何游戏文件、代码或资产）",
+        "NVIDIA 或 AMD 独立显卡（AMD 用户需使用 -amd 预发布包）",
+        "需要运行 configure.cmd 完成初始配置，并保证 Larp\\ 文件夹结构完整",
+        "可选：DLSS/FSR 相关组件、Mods 加载器、DualSense 手柄驱动"
+      ],
+      "category": "模型与推理"
+    },
+    {
       "full_name": "mxhm11cr/WSM",
       "name": "WSM",
       "owner": "mxhm11cr",
@@ -55,8 +91,8 @@
       "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
       "language": "C++",
       "topics": [],
-      "stars": 4088,
-      "forks": 255,
+      "stars": 4616,
+      "forks": 291,
       "created_at": "2026-12-02T08:36:55Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -86,44 +122,6 @@
       "category": "开发效率优化工具"
     },
     {
-      "full_name": "gamingwithhomie/larp",
-      "name": "larp",
-      "owner": "gamingwithhomie",
-      "html_url": "https://github.com/gamingwithhomie/larp",
-      "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
-      "language": "HLSL",
-      "topics": [],
-      "stars": 4046,
-      "forks": 733,
-      "created_at": "2026-12-05T11:09:19Z",
-      "discovered_date": "2026-12-06",
-      "hn_points": 0,
-      "hn_url": "",
-      "mermaid_diagram": "flowchart LR\n  A[\"用户自备游戏文件\"] --> B[\"configure.cmd 指向游戏目录\"]\n  B --> C[\"选择 series-s / series-x 预设\"]\n  C --> D[\"larp.exe 兼容层\"]\n  D --> E[\"D3D12 图形转译\"]\n  D --> F[\"HLSL 着色器替换\"]\n  D --> G[\"输入与 mods 加载\"]\n  E --> H[\"Windows 上运行游戏\"]\n  F --> H\n  G --> H",
-      "summary": "一个把 Xbox Series 版游戏在 Windows 上原生跑起来的兼容层（把主机版可执行文件与资源转译到 PC 的 D3D12 图形接口），用户需自备游戏文件。",
-      "pain_point": "以前想在 PC 上玩 Xbox Series 主机版游戏，要么等官方移植，要么折腾模拟器且兼容性差；现在用这个兼容层，配合自己的游戏文件就能在 Windows 上直接启动并运行。",
-      "core_features": [
-        "提供 Xbox Series 到 Windows D3D12 的图形兼容层，并附带 HLSL 着色器转译与替换机制",
-        "内置 series-s / series-x 两档 VRAM 预设与 nv-profile 命令，方便按显卡显存调整着色器堆大小",
-        "提供 FULL 与 UPDATE 两种发布包，支持不重新编译着色器即可更新，并附带 SHA-256 校验说明",
-        "支持 Raw Input 鼠标捕获、键鼠与 DualSense 手柄、mods 加载器，以及存档迁移"
-      ],
-      "usage_examples": [
-        "比如你想在自己的 Windows PC 上运行已购买的 Xbox Series 版游戏时，可以用它解压 FULL 包、运行 configure.cmd 指向游戏目录，再执行 series-x.cmd 启动。",
-        "比如你用的是 8GB 显存的 NVIDIA 显卡，想避免着色器堆不足导致崩溃时，可以用它执行 larp.exe nv-profile --mb 1024 来调低着色器堆大小。",
-        "比如你想把主机上的存档迁移到 PC 继续玩，或者想加载社区 mod 时，可以用它按文档完成存档转移并把 mod 放进 mods 目录。"
-      ],
-      "applicable_scenarios": "适合拥有正版 Xbox Series 游戏文件、希望在 Windows PC 上原生运行该游戏并调整画质/输入/存档的玩家；也适合愿意按文档排查崩溃、参与兼容层测试与贡献的进阶用户。",
-      "platform_dependencies": [
-        "Windows 操作系统（发布包含 windows-nvidia 与 linux-proton 渠道，AMD 用户需用 -amd 预发布包）",
-        "用户自备的游戏文件（需包含 game_scarlett_master.exe 与 .rpf 资源文件），仓库本身不含任何游戏文件、代码或素材",
-        "NVIDIA 显卡需执行 nv-profile 设置着色器堆（8GB 显存用 --mb 1024，更大显存可用 --mb 2048）",
-        "需要 Direct3D 12 支持的显卡与驱动；AMD 显卡有单独的兼容性说明与退出码排查",
-        "可选：DualSense 手柄（USB/蓝牙）、mods 目录、controls.example.ini 自定义按键配置"
-      ],
-      "category": "模型与推理"
-    },
-    {
       "full_name": "openai/mcpfs",
       "name": "mcpfs",
       "owner": "openai",
@@ -131,8 +129,8 @@
       "description": "MCP Filesystem Tools",
       "language": "Rust",
       "topics": [],
-      "stars": 2253,
-      "forks": 119,
+      "stars": 2676,
+      "forks": 147,
       "created_at": "2026-12-01T22:52:12Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -170,8 +168,8 @@
       "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
       "language": "Python",
       "topics": [],
-      "stars": 1687,
-      "forks": 192,
+      "stars": 1745,
+      "forks": 199,
       "created_at": "2026-12-02T20:52:39Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -197,64 +195,6 @@
         "约 32GB 系统内存（训练时）"
       ],
       "category": "模型与推理"
-    },
-    {
-      "full_name": "rinbayconra1977/mit-institute-free-ai-api",
-      "name": "mit-institute-free-ai-api",
-      "owner": "rinbayconra1977",
-      "html_url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
-      "description": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever.",
-      "language": "Multi-language",
-      "topics": [
-        "ai-api",
-        "ai-models",
-        "api-gateway",
-        "artificial-intelligence",
-        "chatbot",
-        "claude",
-        "developer-tools",
-        "free-ai",
-        "free-api",
-        "free-llm",
-        "glm",
-        "gpt",
-        "institute",
-        "institute-of-technology",
-        "llm",
-        "llm-api",
-        "massachusetts-institute-of-technology",
-        "mit",
-        "openai-compatible",
-        "opencode"
-      ],
-      "stars": 1402,
-      "forks": 31,
-      "created_at": "2026-12-04T15:01:52Z",
-      "discovered_date": "2026-12-06",
-      "hn_points": 0,
-      "hn_url": "",
-      "mermaid_diagram": "flowchart LR\n  A[\"客户端/OpenCode\"] --> B[\"首次请求\"]\n  B --> C[\"使用协议确认\"]\n  C -->|回复 Yes| D[\"OpenAI 兼容端点 /v1\"]\n  D --> E[\"模型路由\"]\n  E --> F[\"Claude 系列\"]\n  E --> G[\"GPT 系列\"]\n  E --> H[\"GLM 系列\"]\n  F --> I[\"返回结果\"]\n  G --> I\n  H --> I",
-      "summary": "一个号称由麻省理工学院提供的免费 AI 接口，把 Claude、GPT、GLM 等 13 个模型统一成 OpenAI 兼容格式，只需一个地址和一个固定密钥即可调用。",
-      "pain_point": "以前想同时试用 Claude、GPT、GLM 等不同厂商的模型，要分别注册账号、绑定信用卡、对接多套 SDK 和鉴权方式；现在只要把请求地址指向同一个 OpenAI 兼容端点，用统一密钥就能切换全部模型。",
-      "core_features": [
-        "OpenAI 兼容端点（baseURL 为 https://aimitlab.tech/v1，apiKey 固定为 aimitlab），现有 OpenAI SDK 或工具改两行配置即可接入",
-        "提供 13 个模型 ID（Claude Fable/Opus/Sonnet/Haiku、GPT-6 系列、GLM 5.x 系列），可通过 GET /v1/models 拉取完整清单",
-        "附带一键 PowerShell 脚本，可选在终端里直接对话，或自动安装并配置 OpenCode 编码代理",
-        "首次请求前弹出简短使用协议，回复 Yes 后 24 小时内免验证，无需注册和信用卡"
-      ],
-      "usage_examples": [
-        "比如你想在本地脚本里快速对比 Claude 和 GPT 对同一段代码的改写效果时，可以用它把 baseURL 指向 aimitlab.tech/v1、密钥填 aimitlab，循环切换 model 字段就能跑完一轮对比，不用开多个账号。",
-        "比如团队在给 OpenCode 这类开源编码代理做演示时，用它能一键写入 opencode.json 配置，让代理直接调用 13 个模型，省去逐个申请 API Key 的环节。",
-        "比如学生做课程项目、需要临时调用大模型生成测试数据时，用它在 PowerShell 里执行一条 irm 命令，就能在终端窗口直接和模型对话，不必先搭环境。"
-      ],
-      "applicable_scenarios": "适合想低成本试用多家主流大模型的学生、独立开发者和研究者；适合需要给 OpenCode 等 OpenAI 兼容工具快速配一个可用后端的场景；也适合做模型横向对比评测、教学演示和原型验证。不建议用于对稳定性、数据隐私和合规性有严格要求的生产业务。",
-      "platform_dependencies": [
-        "Windows PowerShell（一键脚本 irm ... | iex 为 PowerShell 语法；其他系统需手动写配置）",
-        "任意支持 OpenAI 兼容协议的客户端或 SDK（如 openai-python、OpenCode）",
-        "无需自备 API Key，使用固定密钥 aimitlab；首次请求需回复 Yes 同意使用协议",
-        "需要能访问 https://aimitlab.tech 的网络环境"
-      ],
-      "category": "AI Agent"
     },
     {
       "full_name": "okimesem1983/blender-ai-mcp-addon",
@@ -285,8 +225,8 @@
         "ollama",
         "opencode"
       ],
-      "stars": 1376,
-      "forks": 4,
+      "stars": 1580,
+      "forks": 5,
       "created_at": "2026-12-04T15:18:15Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -323,8 +263,8 @@
       "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
       "language": "HTML",
       "topics": [],
-      "stars": 1280,
-      "forks": 263,
+      "stars": 1300,
+      "forks": 265,
       "created_at": "2026-12-01T11:45:03Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -351,130 +291,6 @@
       "category": "AI Agent"
     },
     {
-      "full_name": "Futureppo/fuck_baidunetdisk",
-      "name": "fuck_baidunetdisk",
-      "owner": "Futureppo",
-      "html_url": "https://github.com/Futureppo/fuck_baidunetdisk",
-      "description": "去你妈的限速，百度网盘不限速下载！",
-      "language": "Go",
-      "topics": [
-        "baidu",
-        "baidu-api",
-        "baidu-netdisk",
-        "baidu-pan",
-        "baidunetdisk",
-        "baidupan"
-      ],
-      "stars": 1239,
-      "forks": 322,
-      "created_at": "2026-11-30T11:52:19Z",
-      "discovered_date": "2026-12-06",
-      "hn_points": 0,
-      "hn_url": "",
-      "mermaid_diagram": "flowchart LR\n  A[\"启动工具\"] --> B[\"展示免责声明并确认\"]\n  B --> C[\"安装本地 CA 证书\"]\n  C --> D[\"修改客户端代理或 hosts\"]\n  D --> E[\"监听本地端口\"]\n  E --> F[\"拦截百度网盘下载请求\"]\n  F --> G[\"改写请求绕过限速\"]\n  G --> H[\"客户端高速下载\"]\n  H --> I{\"会话超过 300 秒?\"}\n  I -- 是 --> J[\"自动换新加速票据\"]\n  J --> F\n  I -- 否 --> H\n  H --> K[\"执行 -uninstall 清理\"]",
-      "summary": "一个用 Go 写的百度网盘客户端加速下载工具，通过本地代理和证书拦截改写请求，让非会员也能获得不限速、不限时的下载体验。",
-      "pain_point": "以前百度网盘非会员下载被限速到几十 KB/s，开会员又贵；现在它用本地代理和 HTTPS 中间人证书改写请求，把加速票据的限速窗口绕过去，实现持续高速下载。",
-      "core_features": [
-        "本地 HTTPS 中间人代理：安装本地 CA 证书并监听本地端口，拦截百度网盘客户端的下载请求并改写响应，从而绕过限速逻辑。",
-        "加速票据自动续期：官方加速票据约 5 分钟后就降速，工具通过改写请求让每个下载会话保持在 300 秒以内并自动换新票据，实现“不限时”加速。",
-        "一键安装与清理：启动时展示免责声明并要求输入“同意”或“y”确认，提供 -uninstall 参数恢复代理配置、移除证书信任并删除状态文件，避免残留配置影响后续使用。"
-      ],
-      "usage_examples": [
-        "比如你想从百度网盘下载一个十几 GB 的游戏安装包，但非会员速度只有几十 KB/s 时，可以用它启动本地代理，让客户端下载速度提升到接近带宽上限。",
-        "比如团队在交付项目时需要频繁从百度网盘拉取素材包，又不想给每个成员都买会员时，可以用它在每台机器上做本地加速，减少等待时间。",
-        "比如你只是想临时下载一个几百 MB 的文档压缩包，不想为一次下载开会员时，可以用它快速完成下载，用完再执行 -uninstall 清理证书和代理配置。"
-      ],
-      "applicable_scenarios": "适合个人学习、研究和技术交流场景下，需要从百度网盘下载较大文件但不想购买会员的用户；不适合商业用途、转售或任何违反百度网盘服务条款的场景。",
-      "platform_dependencies": [
-        "Go 语言运行环境（项目主要语言为 Go，发布版通常提供编译好的二进制文件）",
-        "百度网盘官方客户端（需要安装并登录账号，工具会终止/重启该客户端进程）",
-        "本地管理员/root 权限（需要安装本地 CA 证书、修改客户端代理或系统 hosts、监听本地端口）",
-        "支持安装本地 CA 证书并修改代理的操作系统（README 提到按平台区分拦截方式，需参考具体平台支持表）"
-      ],
-      "category": "开发效率优化工具"
-    },
-    {
-      "full_name": "EchoStretch/kstuff-ng",
-      "name": "kstuff-ng",
-      "owner": "EchoStretch",
-      "html_url": "https://github.com/EchoStretch/kstuff-ng",
-      "description": "",
-      "language": "C",
-      "topics": [],
-      "stars": 1203,
-      "forks": 44,
-      "created_at": "2026-11-30T01:52:39Z",
-      "discovered_date": "2026-12-06",
-      "hn_points": 0,
-      "hn_url": "",
-      "mermaid_diagram": "flowchart LR\n  A[\"用户编写任务/脚本\"] --> B[\"kstuff-ng 解析与组织\"]\n  B --> C[\"执行具体操作步骤\"]\n  C --> D[\"输出结果或状态\"]\n  D --> E[\"按需调整与扩展\"]",
-      "summary": "一个用 C 语言编写的开源项目，提供可扩展的脚本与自动化能力，帮助开发者在本地环境中组织任务流程、减少重复操作。",
-      "pain_point": "以前处理重复性任务或搭建小型自动化流程时，往往要写零散脚本、手动串联步骤，维护成本高；现在可以用它统一组织这些操作，降低重复劳动和出错概率。",
-      "core_features": [
-        "基于 C 语言实现，运行轻量、依赖少，适合在资源有限的环境中部署",
-        "提供可扩展的脚本与任务组织方式，方便把多个操作串成流程",
-        "开源可自由修改，适合按自身需求裁剪功能或二次开发"
-      ],
-      "usage_examples": [
-        "比如你想在本地把一批文件按规则重命名并归档时，可以用它编写一个小流程，自动完成遍历、改名和移动操作",
-        "比如团队在搭建内部小工具、需要把几个命令行步骤串起来定时或按条件执行时，用它能统一管理这些步骤，减少手动重复",
-        "比如你想学习 C 语言项目如何组织模块、如何扩展功能时，可以用它作为参考代码，边读边改来理解整体结构"
-      ],
-      "applicable_scenarios": "适合刚入门、想了解 C 语言项目结构的新手开发者，也适合需要在本地或轻量环境中组织小型自动化流程、又不想引入重型框架的个人或小团队。",
-      "platform_dependencies": [
-        "C 编译器（如 GCC 或 Clang）",
-        "类 Unix 环境（Linux / macOS 等，具体以项目构建说明为准）",
-        "可能依赖 make 等常见构建工具"
-      ],
-      "category": "自动化工作流"
-    },
-    {
-      "full_name": "Wangdev0/ebti",
-      "name": "ebti",
-      "owner": "Wangdev0",
-      "html_url": "https://github.com/Wangdev0/ebti",
-      "description": "Open-source market event engine. Solana, Robinhood Chain, and file imports become one record: who, action, asset, time, and a proof you can recompute.",
-      "language": "TypeScript",
-      "topics": [
-        "blockchain",
-        "cli",
-        "cryptocurrency",
-        "defi",
-        "ethereum",
-        "market-data",
-        "open-source",
-        "solana",
-        "trading",
-        "typescript"
-      ],
-      "stars": 1151,
-      "forks": 132,
-      "created_at": "2026-11-30T16:12:36Z",
-      "discovered_date": "2026-12-06",
-      "hn_points": 0,
-      "hn_url": "",
-      "mermaid_diagram": "flowchart LR\n  A[\"Solana JSON\"] --> B[\"ebti build\"]\n  C[\"Robinhood Chain JSON\"] --> B\n  D[\"CSV 文件\"] --> B\n  B --> E[\"events.jsonl 统一记录\"]\n  E --> F[\"ebti show 可读句子\"]\n  E --> G[\"ebti report 计数摘要\"]\n  E --> H[\"ebti verify 哈希校验\"]\n  E --> I[\"ebti query 原始记录\"]",
-      "summary": "把 Solana、Robinhood Chain 和 CSV 文件里的交易统一成带哈希证明的 JSON 记录，能读成人话、能校验没被改过。",
-      "pain_point": "以前链上交易、链上铸造和券商导出的 CSV 格式各不相同，想对账或复盘得分别写脚本解析；现在 Ebti 统一读取并生成带证明的记录，一条命令就能看故事、查明细、验真伪。",
-      "core_features": [
-        "多源统一：Solana 钱包余额变化、Robinhood Chain（chain id 4663）交易、CSV 文件都能转成同一种 JSON 记录，字段固定为谁、做了什么、资产、时间、证明。",
-        "可读输出：show 把记录翻译成自然语言句子（如“某地址在 Solana 用 2 SOL 换了 250 USDC”），report 给出按来源和动作的计数摘要。",
-        "防篡改校验：每条记录的 id 是内容哈希，verify 重新计算哈希并与 proof 中的 contentHash 比对，改过任何字段都会对不上。"
-      ],
-      "usage_examples": [
-        "比如你想把 Solana 钱包和 Robinhood Chain 上的交易合并成一份可读日志时，可以用 `npx ebti build --solana fixtures/solana.json --robinhood fixtures/robinhood.json --out out/events.jsonl` 生成统一记录，再用 `npx ebti show` 看成人话。",
-        "比如团队在核对券商导出的 CSV 与链上记录是否一致时，用 `npx ebti build --file trades.csv --out out/events.jsonl` 导入文件，再 `npx ebti verify` 确认每条记录没被手工改过。",
-        "比如你想快速统计某段时间内 swap 和 mint 各发生几次时，用 `npx ebti report --events out/events.jsonl` 得到按来源和动作分组的计数，再用 `npx ebti query --action swap` 只看 swap 原始记录。"
-      ],
-      "applicable_scenarios": "适合需要把多链交易和文件导入统一成可审计记录的开发者、数据分析师或交易复盘人员；尤其适合做跨源对账、生成可读交易日志、验证记录完整性的场景。",
-      "platform_dependencies": [
-        "Node.js 22 或更高版本",
-        "npm（用于安装依赖和运行 npx ebti 命令）",
-        "无需 API Key；Solana 和 Robinhood Chain 数据以本地 JSON 文件形式提供，不直接连接节点"
-      ],
-      "category": "数据与爬虫"
-    },
-    {
       "full_name": "seeARMS/keystone",
       "name": "keystone",
       "owner": "seeARMS",
@@ -499,8 +315,8 @@
         "unifi-protect",
         "unraid"
       ],
-      "stars": 1141,
-      "forks": 129,
+      "stars": 1227,
+      "forks": 137,
       "created_at": "2026-12-01T19:40:17Z",
       "discovered_date": "2026-12-06",
       "hn_points": 0,
@@ -530,7 +346,157 @@
         "可选：Home Assistant / MQTT / ntfy 用于通知集成"
       ],
       "category": "AI Agent"
+    },
+    {
+      "full_name": "HKUDS/Game-Anything",
+      "name": "Game-Anything",
+      "owner": "HKUDS",
+      "html_url": "https://github.com/HKUDS/Game-Anything",
+      "description": "Game-Anything: Play Games. Learn Anything",
+      "language": "JavaScript",
+      "topics": [
+        "agentic-ai",
+        "ai-agents",
+        "browser-games",
+        "edtech",
+        "game-based-learning",
+        "game-development",
+        "game-generation",
+        "llm",
+        "reinforcement-learning",
+        "rl-environment"
+      ],
+      "stars": 1150,
+      "forks": 118,
+      "created_at": "2026-12-06T05:12:35Z",
+      "discovered_date": "2026-12-07",
+      "hn_points": 0,
+      "hn_url": "",
+      "mermaid_diagram": "flowchart LR\n  A[\"选择学习主题\"] --> B[\"向 AI 助手描述目标\"]\n  B --> C[\"生成浏览器游戏\"]\n  C --> D[\"游玩并做决策\"]\n  D --> E[\"复盘结果\"]\n  E --> F[\"改进策略或修改游戏\"]\n  F --> D\n  C --> G[\"作为 AI Agent 训练环境\"]\n  G --> H[\"AGX 平台观察与迭代\"]",
+      "summary": "把想学的知识变成可玩的浏览器小游戏，让 AI 编程助手按你的学习目标生成规则里藏着知识点的互动游戏，边玩边学。",
+      "pain_point": "以前学抽象概念只能看文档、背定义或做选择题，很难体会每个选择带来的后果；现在把知识点写进游戏规则，通过决策和即时反馈来理解，还能反复重玩调整策略。",
+      "core_features": [
+        "用自然语言向 AI 编程助手描述学习目标，自动生成浏览器游戏，游戏规则直接编码核心概念",
+        "提供 Learn → Build → Play → Reflect → Improve 的循环：选主题、生成游戏、做决策、复盘结果、改进重玩",
+        "同一套游戏环境也能作为 AI Agent 的训练场，在 AGX 平台观察或让 Agent 实验、竞争、迭代策略"
+      ],
+      "usage_examples": [
+        "比如你想搞懂排序算法里最好、最坏和 n log n 复杂度的区别时，可以用它让 AI 助手生成一个“Big-O 仓库”小游戏，你选择不同排序方法并观察比较次数，玩几轮就能直观感受复杂度差异。"
+      ],
+      "applicable_scenarios": "适合刚入门某个学科或技能、希望通过动手决策来理解概念的学生和自学者；也适合老师把抽象知识点做成课堂互动游戏，或 AI Agent 开发者用游戏环境做策略训练和验证。",
+      "platform_dependencies": [
+        "Node.js（README 徽章标注 node-requirement，具体版本未在节选中给出）",
+        "Python（README 徽章标注 python-requirement，具体版本未在节选中给出）",
+        "支持浏览器运行的游戏环境（项目定位为 browser games）",
+        "AI 编程助手（用于根据学习目标生成游戏，具体模型/API Key 要求未在节选中说明）",
+        "AGX 在线平台（agx.cool，用于 agent-native 游戏和 Live Arena 功能）"
+      ],
+      "category": "AI Agent"
+    },
+    {
+      "full_name": "MiniMax-AI/MiniMax-M4",
+      "name": "MiniMax-M4",
+      "owner": "MiniMax-AI",
+      "html_url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "description": "",
+      "language": "Multi-language",
+      "topics": [],
+      "stars": 1134,
+      "forks": 51,
+      "created_at": "2026-12-03T07:05:26Z",
+      "discovered_date": "2026-12-07",
+      "hn_points": 0,
+      "hn_url": "",
+      "mermaid_diagram": "flowchart LR\n  A[\"用户输入长上下文请求\"] --> B[\"MoE 路由激活 66B 参数\"]\n  B --> C[\"MSA2 稀疏注意力计算\"]\n  C --> D[\"MFlashKV 将 KV 缓存卸载到 SSD\"]\n  D --> E[\"生成回答/工具调用\"]\n  E --> F[\"智能体多步任务循环\"]\n  F --> B",
+      "summary": "MiniMax-M4 是一个开放权重、原生多模态的混合专家（MoE）大模型，总参数 2.74 万亿、每 token 激活 66B，支持 100 万 token 超长上下文，主打长程编程与智能体任务。",
+      "pain_point": "以前跑超长上下文或智能体任务时，显存（HBM）容量不够、KV 缓存塞不下，只能缩短上下文或加卡；M4 通过 MSA2 稀疏注意力和 MFlashKV 把运行时 KV 缓存卸载到 SSD，在不明显增加延迟的前提下撑起 1M 上下文。",
+      "core_features": [
+        "原生多模态 MoE 架构：总参数 2.74T、每 token 激活 66B，兼顾模型能力与推理成本",
+        "100 万 token 上下文窗口：适合处理超长代码库、长文档和长程智能体任务",
+        "MSA2 稀疏注意力 + MFlashKV：把运行时 KV 缓存卸载到 SSD，缓解 HBM 容量瓶颈",
+        "软硬件协同设计：在 Ascend 950DT 等加速器上实现高吞吐、低延迟推理"
+      ],
+      "usage_examples": [
+        "比如你想让 AI 通读一个几十万行的老代码仓库并定位跨文件 bug 时，可以用它把整个仓库塞进 1M 上下文里一次性分析，不用反复切片丢上下文。"
+      ],
+      "applicable_scenarios": "适合需要超长上下文和智能体能力的开发者与研究团队，例如长程编程助手、代码库级问答、多步骤工具调用智能体、长文档理解，以及在国产加速器（如 Ascend 950DT）上部署高吞吐推理服务的场景。",
+      "platform_dependencies": [
+        "模型权重尚未发布（README 标注 Release Status: weights soon），需等待官方开放下载",
+        "需要支持大规模 MoE 推理的 GPU/NPU 加速器环境（如 Ascend 950DT 等），普通消费级显卡难以承载 2.74T 参数模型",
+        "需要 SSD 存储用于 KV 缓存卸载（MFlashKV 依赖）",
+        "可能需要 MiniMax 平台 API Key 或官方推理框架（具体以权重发布后的文档为准）"
+      ],
+      "category": "模型与推理"
+    },
+    {
+      "full_name": "xikhar/pixelcore",
+      "name": "pixelcore",
+      "owner": "xikhar",
+      "html_url": "https://github.com/xikhar/pixelcore",
+      "description": "An Agent Skill for making pixel art games and animations",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 1088,
+      "forks": 101,
+      "created_at": "2026-12-04T00:52:37Z",
+      "discovered_date": "2026-12-07",
+      "hn_points": 0,
+      "hn_url": "",
+      "mermaid_diagram": "flowchart LR\n  A[\"用户输入：文字/照片/草图\"] --> B[\"SKILL.md 方法指导\"]\n  B --> C[\"refkit 生成方案与分块草图\"]\n  C --> D[\"WebGL2 引擎合成光照帧\"]\n  D --> E[\"round 检查与调优\"]\n  E --> F[\"shot 截图 / record 录制\"]\n  F --> G[\"输出游戏/循环动画/UI\"]",
+      "summary": "一个给 AI 编程助手用的技能包，让助手按统一方法生成带光照、分层和动画的像素画游戏与循环动画。",
+      "pain_point": "以前做像素动画要手绘精灵图或逐帧拼素材，风格和光照很难统一；现在助手调用内置引擎按图层、光照和运动规则合成每一帧，还能自动检查与录制。",
+      "core_features": [
+        "内置零依赖 WebGL2 引擎，用图层深度、表面形状材质和光照算子实时计算画面，而不是把光画死在像素里",
+        "附带 SKILL.md 与参考文档，教助手从文字、照片、草图等任意输入推导出画面方案、分块草图和区域检查",
+        "提供 Node 脚本工具链：新建项目、参考图解析、本地预览、截图、逐帧录制 MP4/GIF 并检查循环接缝"
+      ],
+      "usage_examples": [
+        "比如你想给自己的小游戏做一段 6 秒无缝循环的像素风篝火场景时，可以用它让助手先根据一句描述生成分层光照画面，再用 record 脚本导出带音效的循环视频并检查首尾是否接得上。"
+      ],
+      "applicable_scenarios": "适合用 Claude Code 等支持 Agent Skill 的助手做像素风游戏、过场动画、角色模型表、UI 界面和海报的独立开发者与美术方向新手；也适合想批量产出风格统一像素素材的小团队。",
+      "platform_dependencies": [
+        "Node.js（用于 npx skills add 安装及 scripts/ 下的命令行工具）",
+        "支持 Agent Skill 机制的 AI 编程助手（如 Claude Code，或手动复制到 .agents/skills/ 目录）",
+        "支持 WebGL2 与 Web Audio 的浏览器环境（用于本地预览和截图）",
+        "录制 MP4/GIF 需要本机具备对应编码能力（脚本提供 --pix-fmt yuv444p 等参数）"
+      ],
+      "category": "AI Agent"
+    },
+    {
+      "full_name": "google-deepmind/formal-papers",
+      "name": "formal-papers",
+      "owner": "google-deepmind",
+      "html_url": "https://github.com/google-deepmind/formal-papers",
+      "description": "Open collection of machine-checked mathematical and computer science formalizations in Lean 4",
+      "language": "Lean",
+      "topics": [],
+      "stars": 1023,
+      "forks": 120,
+      "created_at": "2026-12-04T17:14:54Z",
+      "discovered_date": "2026-12-07",
+      "hn_points": 0,
+      "hn_url": "",
+      "mermaid_diagram": "flowchart LR\n  A[\"选择目标论文\"] --> B[\"稀疏检出论文目录\"]\n  B --> C[\"下载预构建缓存 lake exe cache get\"]\n  C --> D[\"编译检查 lake build\"]\n  D --> E[\"公理审计 lake exe axioms\"]\n  E --> F[\"查看公理依赖与形式化笔记\"]",
+      "summary": "一个用 Lean 4 编写的、经机器校验的数学与计算机科学形式化论文合集，并配套共享定义库 PaperLib，帮助研究者复用已有形式化基础。",
+      "pain_point": "以前形式化一篇论文时，常要自己从头补写 Mathlib 等库里没有的背景理论，费时费力；现在可以直接复用 PaperLib 中已有的定义、结构和定理，减少重复劳动。",
+      "core_features": [
+        "提供 PaperLib 共享库，汇集可复用的定义、结构和定理，降低论文形式化的前置成本",
+        "用 megatheorem 机制把尚未证明的知名定理标记为带私有公理的声明，并自动追踪每篇论文的公理依赖",
+        "所有证明由 Lean 4 内核检查（不含 sorry），但项目明确提醒 AI 生成的陈述和定义仍可能有误，需谨慎核对"
+      ],
+      "usage_examples": [
+        "比如你想验证某篇 arXiv 论文里的主要定理在 Lean 4 中是否成立时，可以用它稀疏检出对应论文目录，运行 lake exe cache get 和 lake build 完成编译检查，再用 lake exe axioms 审计公理依赖。"
+      ],
+      "applicable_scenarios": "适合数学或计算机科学领域的研究者、形式化验证爱好者，以及想学习 Lean 4 形式化论文写法的开发者；最适用于需要复用已有形式化背景、快速检查论文定理陈述或审计公理依赖的场景。",
+      "platform_dependencies": [
+        "git >= 2.25",
+        "curl",
+        "elan（Lean 版本管理器）",
+        "Python 3.10+（仅搜索 PaperLib 脚本需要）",
+        "Lean 4 工具链（通过 elan 安装）"
+      ],
+      "category": "模型与推理"
     }
   ],
-  "weekly_xhs_digest": "🔥 GitHub 每周前沿开源精选（2026-11-29 ~ 2026-12-06）｜这 12 个新项目值得关注！\n\n整理了最近 7 天 GitHub 上增速最快的 12 个硬核新项目，按应用场景分好类了，建议先马住再看 👇\n\n━━━ 🤖 AI Agent ━━━\n1. 【forma】⭐ 10726 — 一个用纯 Rust 重写的轻量级无头 3D 建模引擎，专为 AI Agent 设计，提供 CLI、WASM 和 MCP 服务，能快速生成和导出 3D 模型。\n2. 【mit-institute-free-ai-api】⭐ 1402 — 一个号称由麻省理工学院提供的免费 AI 接口，把 Claude、GPT、GLM 等 13 个模型统一成 OpenAI 兼容格式，只需一个地址和一个固定密钥即可调用。\n3. 【blender-ai-mcp-addon】⭐ 1376 — 把 AI 助手装进 Blender 的插件，能看懂场景、建模型、改材质、找素材，还内置 MCP 服务器让外部 AI 客户端也能操作 Blender。\n4. 【uncensored-nsfw-ai-zh】⭐ 1280 — 一个纯静态的中文导航站，把 64 款无审查 AI 图像、视频与大模型工具和 8 款开源模型的显存参数、教程集中整理，方便成年创作者按需查找和本地部署。\n5. 【keystone】⭐ 1141 — 在自有电脑上为 UniFi Protect 提供虚拟 AI Key 与 AI Port，用本地开源模型实现自然语言搜索、事件描述、人脸车牌识别和第三方摄像头智能检测。\n━━━ ⚡ 开发效率优化工具 ━━━\n1. 【WSM】⭐ 4088 — WSM 让 Windows 电脑能直接运行 macOS 应用，每个应用像普通 Windows 窗口一样出现在任务栏和桌面上，后台自动管理一个 macOS 运行环境。\n2. 【mcpfs】⭐ 2253 — 把 MCP 服务器挂载成只读文件系统，用普通 Unix 命令浏览资源、技能并执行工具。\n3. 【fuck_baidunetdisk】⭐ 1239 — 一个用 Go 写的百度网盘客户端加速下载工具，通过本地代理和证书拦截改写请求，让非会员也能获得不限速、不限时的下载体验。\n━━━ 🔄 自动化工作流 ━━━\n1. 【kstuff-ng】⭐ 1203 — 一个用 C 语言编写的开源项目，提供可扩展的脚本与自动化能力，帮助开发者在本地环境中组织任务流程、减少重复操作。\n━━━ 🕸️ 数据与爬虫 ━━━\n1. 【ebti】⭐ 1151 — 把 Solana、Robinhood Chain 和 CSV 文件里的交易统一成带哈希证明的 JSON 记录，能读成人话、能校验没被改过。\n━━━ 🧠 模型与推理 ━━━\n1. 【larp】⭐ 4046 — 一个把 Xbox Series 版游戏在 Windows 上原生跑起来的兼容层（把主机版可执行文件与资源转译到 PC 的 D3D12 图形接口），用户需自备游戏文件。\n2. 【Lyra】⭐ 1687 — 一个从零训练的小型语言模型项目，包含预训练、指令微调、推理聊天全流程，让普通显卡也能跑起自己的对话模型。\n💡 你们这周最想先折腾哪一个？评论区告诉我，下期继续帮大家扒前沿开源工具！\n\n#GitHub #开源项目 #AIAgent #开发效率 #程序员工具 #效率神器 #自动化工作流"
+  "weekly_xhs_digest": "🔥 GitHub 每周前沿开源精选（2026-11-30 ~ 2026-12-07）｜这 12 个新项目值得关注！\n\n整理了最近 7 天 GitHub 上增速最快的 12 个硬核新项目，按应用场景分好类了，建议先马住再看 👇\n\n━━━ 🤖 AI Agent ━━━\n1. 【forma】⭐ 11701 — 一个用纯 Rust 重写的轻量级无头 3D 建模引擎，专为 AI Agent 设计，提供 CLI、WASM 和 MCP 服务，能快速生成和导出 3D 模型。\n2. 【blender-ai-mcp-addon】⭐ 1580 — 把 AI 助手装进 Blender 的插件，能看懂场景、建模型、改材质、找素材，还内置 MCP 服务器让外部 AI 客户端也能操作 Blender。\n3. 【uncensored-nsfw-ai-zh】⭐ 1300 — 一个纯静态的中文导航站，把 64 款无审查 AI 图像、视频与大模型工具和 8 款开源模型的显存参数、教程集中整理，方便成年创作者按需查找和本地部署。\n4. 【keystone】⭐ 1227 — 在自有电脑上为 UniFi Protect 提供虚拟 AI Key 与 AI Port，用本地开源模型实现自然语言搜索、事件描述、人脸车牌识别和第三方摄像头智能检测。\n5. 【Game-Anything】⭐ 1150 — 把想学的知识变成可玩的浏览器小游戏，让 AI 编程助手按你的学习目标生成规则里藏着知识点的互动游戏，边玩边学。\n6. 【pixelcore】⭐ 1088 — 一个给 AI 编程助手用的技能包，让助手按统一方法生成带光照、分层和动画的像素画游戏与循环动画。\n━━━ ⚡ 开发效率优化工具 ━━━\n1. 【WSM】⭐ 4616 — WSM 让 Windows 电脑能直接运行 macOS 应用，每个应用像普通 Windows 窗口一样出现在任务栏和桌面上，后台自动管理一个 macOS 运行环境。\n2. 【mcpfs】⭐ 2676 — 把 MCP 服务器挂载成只读文件系统，用普通 Unix 命令浏览资源、技能并执行工具。\n━━━ 🧠 模型与推理 ━━━\n1. 【larp】⭐ 6750 — 把 Xbox Series 版游戏在 Windows 上原生跑起来的兼容层，用户自备游戏文件，项目只提供转换与运行环境。\n2. 【Lyra】⭐ 1745 — 一个从零训练的小型语言模型项目，包含预训练、指令微调、推理聊天全流程，让普通显卡也能跑起自己的对话模型。\n3. 【MiniMax-M4】⭐ 1134 — MiniMax-M4 是一个开放权重、原生多模态的混合专家（MoE）大模型，总参数 2.74 万亿、每 token 激活 66B，支持 100 万 token 超长上下文，主打长程编程与智能体任务。\n4. 【formal-papers】⭐ 1023 — 一个用 Lean 4 编写的、经机器校验的数学与计算机科学形式化论文合集，并配套共享定义库 PaperLib，帮助研究者复用已有形式化基础。\n💡 你们这周最想先折腾哪一个？评论区告诉我，下期继续帮大家扒前沿开源工具！\n\n#GitHub #开源项目 #AIAgent #开发效率 #程序员工具 #效率神器 #自动化工作流"
 }

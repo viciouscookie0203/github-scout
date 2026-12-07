@@ -1,5 +1,191 @@
 [
   {
+    "full_name": "larpcity/larp",
+    "name": "larp",
+    "owner": "larpcity",
+    "html_url": "https://github.com/larpcity/larp",
+    "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+    "language": "HLSL",
+    "topics": [],
+    "stars": 6750,
+    "forks": 1225,
+    "created_at": "2026-12-05T11:09:19Z",
+    "discovered_date": "2026-12-07",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"用户自备游戏文件\"] --> B[\"configure.cmd 配置路径\"]\n  B --> C[\"选择 series-s 或 series-x 预设\"]\n  C --> D[\"larp.exe 加载兼容层\"]\n  D --> E[\"图形调用转译为 D3D12\"]\n  E --> F[\"游戏在 Windows 上运行\"]",
+    "summary": "把 Xbox Series 版游戏在 Windows 上原生跑起来的兼容层，用户自备游戏文件，项目只提供转换与运行环境。",
+    "pain_point": "以前想在 PC 上玩某些 Xbox Series 独占游戏，只能等官方移植或折腾模拟器，兼容性和性能都不稳定；现在用这个兼容层，配合自己的游戏文件就能在 Windows 上直接运行。",
+    "core_features": [
+      "将 Xbox Series 的图形调用转译成 Windows 的 D3D12（Direct3D 12，Windows 上的图形接口），让游戏能调用 PC 显卡渲染",
+      "提供 FULL 完整包和 UPDATE 增量包两种发布形式，更新时不用重新编译着色器缓存",
+      "内置配置文件与启动脚本（configure.cmd、series-s.cmd、series-x.cmd），按主机型号选择显存预设",
+      "支持 NVIDIA 与 AMD 显卡的独立发布通道，并附带 DLSS/FSR 等超分辨率相关组件"
+    ],
+    "usage_examples": [
+      "比如你想在 Windows 电脑上运行自己已购买的 Xbox Series 游戏时，可以下载 FULL 完整包，解压后运行 configure.cmd 指向你的游戏文件夹，再根据显卡选择 series-x.cmd 或 series-s.cmd 启动。"
+    ],
+    "applicable_scenarios": "适合拥有正版 Xbox Series 游戏文件、想在 Windows PC 上原生运行该游戏的玩家；也适合愿意按文档排查兼容性问题、提交日志反馈的技术型用户。",
+    "platform_dependencies": [
+      "Windows 操作系统（发布包包含 windows-nvidia 与 linux-proton 渠道，主力为 Windows）",
+      "用户自备的 Xbox Series 游戏文件（仓库不包含任何游戏文件、代码或资产）",
+      "NVIDIA 或 AMD 独立显卡（AMD 用户需使用 -amd 预发布包）",
+      "需要运行 configure.cmd 完成初始配置，并保证 Larp\\ 文件夹结构完整",
+      "可选：DLSS/FSR 相关组件、Mods 加载器、DualSense 手柄驱动"
+    ],
+    "category": "模型与推理"
+  },
+  {
+    "full_name": "HKUDS/Game-Anything",
+    "name": "Game-Anything",
+    "owner": "HKUDS",
+    "html_url": "https://github.com/HKUDS/Game-Anything",
+    "description": "Game-Anything: Play Games. Learn Anything",
+    "language": "JavaScript",
+    "topics": [
+      "agentic-ai",
+      "ai-agents",
+      "browser-games",
+      "edtech",
+      "game-based-learning",
+      "game-development",
+      "game-generation",
+      "llm",
+      "reinforcement-learning",
+      "rl-environment"
+    ],
+    "stars": 1150,
+    "forks": 118,
+    "created_at": "2026-12-06T05:12:35Z",
+    "discovered_date": "2026-12-07",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"选择学习主题\"] --> B[\"向 AI 助手描述目标\"]\n  B --> C[\"生成浏览器游戏\"]\n  C --> D[\"游玩并做决策\"]\n  D --> E[\"复盘结果\"]\n  E --> F[\"改进策略或修改游戏\"]\n  F --> D\n  C --> G[\"作为 AI Agent 训练环境\"]\n  G --> H[\"AGX 平台观察与迭代\"]",
+    "summary": "把想学的知识变成可玩的浏览器小游戏，让 AI 编程助手按你的学习目标生成规则里藏着知识点的互动游戏，边玩边学。",
+    "pain_point": "以前学抽象概念只能看文档、背定义或做选择题，很难体会每个选择带来的后果；现在把知识点写进游戏规则，通过决策和即时反馈来理解，还能反复重玩调整策略。",
+    "core_features": [
+      "用自然语言向 AI 编程助手描述学习目标，自动生成浏览器游戏，游戏规则直接编码核心概念",
+      "提供 Learn → Build → Play → Reflect → Improve 的循环：选主题、生成游戏、做决策、复盘结果、改进重玩",
+      "同一套游戏环境也能作为 AI Agent 的训练场，在 AGX 平台观察或让 Agent 实验、竞争、迭代策略"
+    ],
+    "usage_examples": [
+      "比如你想搞懂排序算法里最好、最坏和 n log n 复杂度的区别时，可以用它让 AI 助手生成一个“Big-O 仓库”小游戏，你选择不同排序方法并观察比较次数，玩几轮就能直观感受复杂度差异。"
+    ],
+    "applicable_scenarios": "适合刚入门某个学科或技能、希望通过动手决策来理解概念的学生和自学者；也适合老师把抽象知识点做成课堂互动游戏，或 AI Agent 开发者用游戏环境做策略训练和验证。",
+    "platform_dependencies": [
+      "Node.js（README 徽章标注 node-requirement，具体版本未在节选中给出）",
+      "Python（README 徽章标注 python-requirement，具体版本未在节选中给出）",
+      "支持浏览器运行的游戏环境（项目定位为 browser games）",
+      "AI 编程助手（用于根据学习目标生成游戏，具体模型/API Key 要求未在节选中说明）",
+      "AGX 在线平台（agx.cool，用于 agent-native 游戏和 Live Arena 功能）"
+    ],
+    "category": "AI Agent"
+  },
+  {
+    "full_name": "MiniMax-AI/MiniMax-M4",
+    "name": "MiniMax-M4",
+    "owner": "MiniMax-AI",
+    "html_url": "https://github.com/MiniMax-AI/MiniMax-M4",
+    "description": "",
+    "language": "Multi-language",
+    "topics": [],
+    "stars": 1134,
+    "forks": 51,
+    "created_at": "2026-12-03T07:05:26Z",
+    "discovered_date": "2026-12-07",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"用户输入长上下文请求\"] --> B[\"MoE 路由激活 66B 参数\"]\n  B --> C[\"MSA2 稀疏注意力计算\"]\n  C --> D[\"MFlashKV 将 KV 缓存卸载到 SSD\"]\n  D --> E[\"生成回答/工具调用\"]\n  E --> F[\"智能体多步任务循环\"]\n  F --> B",
+    "summary": "MiniMax-M4 是一个开放权重、原生多模态的混合专家（MoE）大模型，总参数 2.74 万亿、每 token 激活 66B，支持 100 万 token 超长上下文，主打长程编程与智能体任务。",
+    "pain_point": "以前跑超长上下文或智能体任务时，显存（HBM）容量不够、KV 缓存塞不下，只能缩短上下文或加卡；M4 通过 MSA2 稀疏注意力和 MFlashKV 把运行时 KV 缓存卸载到 SSD，在不明显增加延迟的前提下撑起 1M 上下文。",
+    "core_features": [
+      "原生多模态 MoE 架构：总参数 2.74T、每 token 激活 66B，兼顾模型能力与推理成本",
+      "100 万 token 上下文窗口：适合处理超长代码库、长文档和长程智能体任务",
+      "MSA2 稀疏注意力 + MFlashKV：把运行时 KV 缓存卸载到 SSD，缓解 HBM 容量瓶颈",
+      "软硬件协同设计：在 Ascend 950DT 等加速器上实现高吞吐、低延迟推理"
+    ],
+    "usage_examples": [
+      "比如你想让 AI 通读一个几十万行的老代码仓库并定位跨文件 bug 时，可以用它把整个仓库塞进 1M 上下文里一次性分析，不用反复切片丢上下文。"
+    ],
+    "applicable_scenarios": "适合需要超长上下文和智能体能力的开发者与研究团队，例如长程编程助手、代码库级问答、多步骤工具调用智能体、长文档理解，以及在国产加速器（如 Ascend 950DT）上部署高吞吐推理服务的场景。",
+    "platform_dependencies": [
+      "模型权重尚未发布（README 标注 Release Status: weights soon），需等待官方开放下载",
+      "需要支持大规模 MoE 推理的 GPU/NPU 加速器环境（如 Ascend 950DT 等），普通消费级显卡难以承载 2.74T 参数模型",
+      "需要 SSD 存储用于 KV 缓存卸载（MFlashKV 依赖）",
+      "可能需要 MiniMax 平台 API Key 或官方推理框架（具体以权重发布后的文档为准）"
+    ],
+    "category": "模型与推理"
+  },
+  {
+    "full_name": "xikhar/pixelcore",
+    "name": "pixelcore",
+    "owner": "xikhar",
+    "html_url": "https://github.com/xikhar/pixelcore",
+    "description": "An Agent Skill for making pixel art games and animations",
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 1088,
+    "forks": 101,
+    "created_at": "2026-12-04T00:52:37Z",
+    "discovered_date": "2026-12-07",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"用户输入：文字/照片/草图\"] --> B[\"SKILL.md 方法指导\"]\n  B --> C[\"refkit 生成方案与分块草图\"]\n  C --> D[\"WebGL2 引擎合成光照帧\"]\n  D --> E[\"round 检查与调优\"]\n  E --> F[\"shot 截图 / record 录制\"]\n  F --> G[\"输出游戏/循环动画/UI\"]",
+    "summary": "一个给 AI 编程助手用的技能包，让助手按统一方法生成带光照、分层和动画的像素画游戏与循环动画。",
+    "pain_point": "以前做像素动画要手绘精灵图或逐帧拼素材，风格和光照很难统一；现在助手调用内置引擎按图层、光照和运动规则合成每一帧，还能自动检查与录制。",
+    "core_features": [
+      "内置零依赖 WebGL2 引擎，用图层深度、表面形状材质和光照算子实时计算画面，而不是把光画死在像素里",
+      "附带 SKILL.md 与参考文档，教助手从文字、照片、草图等任意输入推导出画面方案、分块草图和区域检查",
+      "提供 Node 脚本工具链：新建项目、参考图解析、本地预览、截图、逐帧录制 MP4/GIF 并检查循环接缝"
+    ],
+    "usage_examples": [
+      "比如你想给自己的小游戏做一段 6 秒无缝循环的像素风篝火场景时，可以用它让助手先根据一句描述生成分层光照画面，再用 record 脚本导出带音效的循环视频并检查首尾是否接得上。"
+    ],
+    "applicable_scenarios": "适合用 Claude Code 等支持 Agent Skill 的助手做像素风游戏、过场动画、角色模型表、UI 界面和海报的独立开发者与美术方向新手；也适合想批量产出风格统一像素素材的小团队。",
+    "platform_dependencies": [
+      "Node.js（用于 npx skills add 安装及 scripts/ 下的命令行工具）",
+      "支持 Agent Skill 机制的 AI 编程助手（如 Claude Code，或手动复制到 .agents/skills/ 目录）",
+      "支持 WebGL2 与 Web Audio 的浏览器环境（用于本地预览和截图）",
+      "录制 MP4/GIF 需要本机具备对应编码能力（脚本提供 --pix-fmt yuv444p 等参数）"
+    ],
+    "category": "AI Agent"
+  },
+  {
+    "full_name": "google-deepmind/formal-papers",
+    "name": "formal-papers",
+    "owner": "google-deepmind",
+    "html_url": "https://github.com/google-deepmind/formal-papers",
+    "description": "Open collection of machine-checked mathematical and computer science formalizations in Lean 4",
+    "language": "Lean",
+    "topics": [],
+    "stars": 1023,
+    "forks": 120,
+    "created_at": "2026-12-04T17:14:54Z",
+    "discovered_date": "2026-12-07",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"选择目标论文\"] --> B[\"稀疏检出论文目录\"]\n  B --> C[\"下载预构建缓存 lake exe cache get\"]\n  C --> D[\"编译检查 lake build\"]\n  D --> E[\"公理审计 lake exe axioms\"]\n  E --> F[\"查看公理依赖与形式化笔记\"]",
+    "summary": "一个用 Lean 4 编写的、经机器校验的数学与计算机科学形式化论文合集，并配套共享定义库 PaperLib，帮助研究者复用已有形式化基础。",
+    "pain_point": "以前形式化一篇论文时，常要自己从头补写 Mathlib 等库里没有的背景理论，费时费力；现在可以直接复用 PaperLib 中已有的定义、结构和定理，减少重复劳动。",
+    "core_features": [
+      "提供 PaperLib 共享库，汇集可复用的定义、结构和定理，降低论文形式化的前置成本",
+      "用 megatheorem 机制把尚未证明的知名定理标记为带私有公理的声明，并自动追踪每篇论文的公理依赖",
+      "所有证明由 Lean 4 内核检查（不含 sorry），但项目明确提醒 AI 生成的陈述和定义仍可能有误，需谨慎核对"
+    ],
+    "usage_examples": [
+      "比如你想验证某篇 arXiv 论文里的主要定理在 Lean 4 中是否成立时，可以用它稀疏检出对应论文目录，运行 lake exe cache get 和 lake build 完成编译检查，再用 lake exe axioms 审计公理依赖。"
+    ],
+    "applicable_scenarios": "适合数学或计算机科学领域的研究者、形式化验证爱好者，以及想学习 Lean 4 形式化论文写法的开发者；最适用于需要复用已有形式化背景、快速检查论文定理陈述或审计公理依赖的场景。",
+    "platform_dependencies": [
+      "git >= 2.25",
+      "curl",
+      "elan（Lean 版本管理器）",
+      "Python 3.10+（仅搜索 PaperLib 脚本需要）",
+      "Lean 4 工具链（通过 elan 安装）"
+    ],
+    "category": "模型与推理"
+  },
+  {
     "full_name": "wrong-nebula/forma",
     "name": "forma",
     "owner": "wrong-nebula",
@@ -16,8 +202,8 @@
       "rust",
       "step"
     ],
-    "stars": 10726,
-    "forks": 844,
+    "stars": 11701,
+    "forks": 951,
     "created_at": "2026-12-02T18:09:07Z",
     "discovered_date": "2026-12-06",
     "hn_points": 0,
@@ -51,8 +237,8 @@
     "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
     "language": "C++",
     "topics": [],
-    "stars": 4088,
-    "forks": 255,
+    "stars": 4616,
+    "forks": 291,
     "created_at": "2026-12-02T08:36:55Z",
     "discovered_date": "2026-12-06",
     "hn_points": 0,
@@ -127,8 +313,8 @@
     "description": "MCP Filesystem Tools",
     "language": "Rust",
     "topics": [],
-    "stars": 2253,
-    "forks": 119,
+    "stars": 2676,
+    "forks": 147,
     "created_at": "2026-12-01T22:52:12Z",
     "discovered_date": "2026-12-06",
     "hn_points": 0,
@@ -166,8 +352,8 @@
     "description": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.",
     "language": "Python",
     "topics": [],
-    "stars": 1687,
-    "forks": 192,
+    "stars": 1745,
+    "forks": 199,
     "created_at": "2026-12-02T20:52:39Z",
     "discovered_date": "2026-12-06",
     "hn_points": 0,
@@ -193,6 +379,65 @@
       "约 32GB 系统内存（训练时）"
     ],
     "category": "模型与推理"
+  },
+  {
+    "full_name": "okimesem1983/blender-ai-mcp-addon",
+    "name": "blender-ai-mcp-addon",
+    "owner": "okimesem1983",
+    "html_url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+    "description": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+    "language": "Multi-language",
+    "topics": [
+      "ai-agents",
+      "ai-assistant",
+      "blender",
+      "blender-addon",
+      "blender-ai",
+      "blender-automation",
+      "blender-mcp",
+      "blender-plugin",
+      "blender-scripting",
+      "bpy",
+      "chatgpt",
+      "claude",
+      "gemini",
+      "llm",
+      "mcp",
+      "mcp-for-blender",
+      "mcp-server",
+      "model-context-protocol",
+      "ollama",
+      "opencode"
+    ],
+    "stars": 1580,
+    "forks": 5,
+    "created_at": "2026-12-04T15:18:15Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"用户在 Blender 或 Studio 输入需求\"] --> B[\"AI 助手读取场景上下文\"]\n  B --> C{\"单助手还是团队链\"}\n  C -->|\"单助手\"| D[\"调用 21 个场景工具执行操作\"]\n  C -->|\"团队链\"| E[\"经理拆分任务\"]\n  E --> F[\"执行者操作场景\"]\n  F --> G[\"审核者检查结果\"]\n  G -->|\"通过\"| H[\"更新视口与任务板\"]\n  G -->|\"不通过\"| I[\"一次修正后重审\"]\n  I --> G\n  D --> H\n  H --> J[\"外部 MCP 客户端也可连接操作\"]",
+    "summary": "把 AI 助手装进 Blender 的插件，能看懂场景、建模型、改材质、找素材，还内置 MCP 服务器让外部 AI 客户端也能操作 Blender。",
+    "pain_point": "以前在 Blender 里做重复建模、摆位、调材质只能手动点，或者自己写 bpy 脚本；现在用聊天描述需求，AI 会先检查场景再执行操作，还能用多智能体分工完成复杂任务。",
+    "core_features": [
+      "场景感知助手：动手前先读取场景和物体结构，让 AI 有上下文再改东西，减少瞎改",
+      "可视化 Studio 工作区：聊天、物体列表、视口截图、审批和任务板集中在一个窗口里",
+      "多模型接入：支持 OpenAI、Claude、Gemini、OpenRouter、Ollama 和自定义 API，可保存多套连接配置",
+      "单助手与团队链：简单改动用一个模型，复杂任务用经理、执行者、审核者分工，任务按顺序执行保证场景修改有序"
+    ],
+    "usage_examples": [
+      "比如你想快速搭一个产品展示场景时，用它可以对助手说“建一个带底座、相机和三盏灯的场景，底座用哑光蓝材质”，它会先检查场景再逐步创建。",
+      "比如你想把选中的物体复制成一排五个并均匀间隔时，用它可以一句话完成复制、排列并展示视口截图。",
+      "比如团队在做重复的资产整理和导出时，用它可以配置经理、执行者、审核者的团队链，让任务按顺序执行并自动审核结果。"
+    ],
+    "applicable_scenarios": "适合 Blender 艺术家加快迭代、技术美术自动化重复工作，以及想把 AI 工具接到 Blender 的开发者；也适合需要多智能体分工完成复杂场景任务的团队。",
+    "platform_dependencies": [
+      "Windows x64 操作系统（发布包目标平台）",
+      "Blender 4.2 或更高版本",
+      "至少一个 AI 提供商的 API Key 或本地 Ollama 服务（如 OpenAI、Anthropic Claude、Google Gemini、OpenRouter、OpenCode Zen、Ollama 或自定义端点）",
+      "使用 MCP 外部客户端时需要支持认证的 Streamable HTTP MCP（如 OpenCode）",
+      "使用 Studio 或外部客户端时需保持 Blender 开启"
+    ],
+    "category": "AI Agent"
   },
   {
     "full_name": "rinbayconra1977/mit-institute-free-ai-api",
@@ -253,65 +498,6 @@
     "category": "AI Agent"
   },
   {
-    "full_name": "okimesem1983/blender-ai-mcp-addon",
-    "name": "blender-ai-mcp-addon",
-    "owner": "okimesem1983",
-    "html_url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
-    "description": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
-    "language": "Multi-language",
-    "topics": [
-      "ai-agents",
-      "ai-assistant",
-      "blender",
-      "blender-addon",
-      "blender-ai",
-      "blender-automation",
-      "blender-mcp",
-      "blender-plugin",
-      "blender-scripting",
-      "bpy",
-      "chatgpt",
-      "claude",
-      "gemini",
-      "llm",
-      "mcp",
-      "mcp-for-blender",
-      "mcp-server",
-      "model-context-protocol",
-      "ollama",
-      "opencode"
-    ],
-    "stars": 1376,
-    "forks": 4,
-    "created_at": "2026-12-04T15:18:15Z",
-    "discovered_date": "2026-12-06",
-    "hn_points": 0,
-    "hn_url": "",
-    "mermaid_diagram": "flowchart LR\n  A[\"用户在 Blender 或 Studio 输入需求\"] --> B[\"AI 助手读取场景上下文\"]\n  B --> C{\"单助手还是团队链\"}\n  C -->|\"单助手\"| D[\"调用 21 个场景工具执行操作\"]\n  C -->|\"团队链\"| E[\"经理拆分任务\"]\n  E --> F[\"执行者操作场景\"]\n  F --> G[\"审核者检查结果\"]\n  G -->|\"通过\"| H[\"更新视口与任务板\"]\n  G -->|\"不通过\"| I[\"一次修正后重审\"]\n  I --> G\n  D --> H\n  H --> J[\"外部 MCP 客户端也可连接操作\"]",
-    "summary": "把 AI 助手装进 Blender 的插件，能看懂场景、建模型、改材质、找素材，还内置 MCP 服务器让外部 AI 客户端也能操作 Blender。",
-    "pain_point": "以前在 Blender 里做重复建模、摆位、调材质只能手动点，或者自己写 bpy 脚本；现在用聊天描述需求，AI 会先检查场景再执行操作，还能用多智能体分工完成复杂任务。",
-    "core_features": [
-      "场景感知助手：动手前先读取场景和物体结构，让 AI 有上下文再改东西，减少瞎改",
-      "可视化 Studio 工作区：聊天、物体列表、视口截图、审批和任务板集中在一个窗口里",
-      "多模型接入：支持 OpenAI、Claude、Gemini、OpenRouter、Ollama 和自定义 API，可保存多套连接配置",
-      "单助手与团队链：简单改动用一个模型，复杂任务用经理、执行者、审核者分工，任务按顺序执行保证场景修改有序"
-    ],
-    "usage_examples": [
-      "比如你想快速搭一个产品展示场景时，用它可以对助手说“建一个带底座、相机和三盏灯的场景，底座用哑光蓝材质”，它会先检查场景再逐步创建。",
-      "比如你想把选中的物体复制成一排五个并均匀间隔时，用它可以一句话完成复制、排列并展示视口截图。",
-      "比如团队在做重复的资产整理和导出时，用它可以配置经理、执行者、审核者的团队链，让任务按顺序执行并自动审核结果。"
-    ],
-    "applicable_scenarios": "适合 Blender 艺术家加快迭代、技术美术自动化重复工作，以及想把 AI 工具接到 Blender 的开发者；也适合需要多智能体分工完成复杂场景任务的团队。",
-    "platform_dependencies": [
-      "Windows x64 操作系统（发布包目标平台）",
-      "Blender 4.2 或更高版本",
-      "至少一个 AI 提供商的 API Key 或本地 Ollama 服务（如 OpenAI、Anthropic Claude、Google Gemini、OpenRouter、OpenCode Zen、Ollama 或自定义端点）",
-      "使用 MCP 外部客户端时需要支持认证的 Streamable HTTP MCP（如 OpenCode）",
-      "使用 Studio 或外部客户端时需保持 Blender 开启"
-    ],
-    "category": "AI Agent"
-  },
-  {
     "full_name": "paipiange/uncensored-nsfw-ai-zh",
     "name": "uncensored-nsfw-ai-zh",
     "owner": "paipiange",
@@ -319,8 +505,8 @@
     "description": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）",
     "language": "HTML",
     "topics": [],
-    "stars": 1280,
-    "forks": 263,
+    "stars": 1300,
+    "forks": 265,
     "created_at": "2026-12-01T11:45:03Z",
     "discovered_date": "2026-12-06",
     "hn_points": 0,
@@ -388,6 +574,63 @@
       "支持安装本地 CA 证书并修改代理的操作系统（README 提到按平台区分拦截方式，需参考具体平台支持表）"
     ],
     "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "seeARMS/keystone",
+    "name": "keystone",
+    "owner": "seeARMS",
+    "html_url": "https://github.com/seeARMS/keystone",
+    "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
+    "language": "Python",
+    "topics": [
+      "ai-key",
+      "computer-vision",
+      "home-assistant",
+      "homelab",
+      "local-ai",
+      "nvr",
+      "ollama",
+      "onvif",
+      "pgvector",
+      "proxmox",
+      "security-camera",
+      "self-hosted",
+      "ubiquiti",
+      "unifi",
+      "unifi-protect",
+      "unraid"
+    ],
+    "stars": 1227,
+    "forks": 137,
+    "created_at": "2026-12-01T19:40:17Z",
+    "discovered_date": "2026-12-06",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"UniFi Protect\"] --> B[\"Keystone 虚拟 AI Key/Port\"]\n  B --> C[\"本地视觉模型 (Ollama/API)\"]\n  B --> D[\"pgvector 搜索数据库\"]\n  B --> E[\"ONVIF 第三方摄像头\"]\n  B --> F[\"Home Assistant / MQTT / ntfy\"]\n  C --> G[\"事件描述/人脸/车牌/语音转写\"]\n  D --> H[\"自然语言与图片搜索\"]\n  E --> I[\"智能检测/区域/越线/逗留\"]",
+    "summary": "在自有电脑上为 UniFi Protect 提供虚拟 AI Key 与 AI Port，用本地开源模型实现自然语言搜索、事件描述、人脸车牌识别和第三方摄像头智能检测。",
+    "pain_point": "Ubiquiti 官方 AI Key 和 AI Port 价格高，第三方摄像头和老款 UniFi 摄像头无法使用 Protect 的 AI 功能；Keystone 用本地模型替代，无需云订阅和改机。",
+    "core_features": [
+      "自然语言与图片搜索（Find Anything）：在 Protect 搜索栏输入“red Tesla today”或上传参考图，本地 CPU 即可运行。",
+      "事件描述：用视觉模型（Ollama 或 API）把“Vehicle detected”变成具体句子，并跨摄像头共享上下文。",
+      "虚拟 AI Port：为最多 10 台 ONVIF 第三方摄像头（Reolink、Amcrest、Nest via Scrypted）提供原生智能检测、区域、越线、逗留检测。",
+      "人脸识别与 Enhance Face：在 Protect 的 Faces 中识别 G4/G5 及配对第三方摄像头的人脸，可选使用家庭称呼。"
+    ],
+    "usage_examples": [
+      "比如你想在 Protect 里快速找到“今天下午穿红衣服的人”时，可以直接在搜索栏输入自然语言，Keystone 会调用本地模型返回匹配片段。",
+      "比如你家里有 Reolink 或 Amcrest 的 ONVIF 摄像头，想用 Protect 的智能检测和事件描述时，可以用 Keystone 的虚拟 AI Port 配对，无需购买 Ubiquiti 硬件。",
+      "比如你想让 Home Assistant 在检测到“UPS 快递员放包裹”时自动触发通知，可以用 Keystone 生成的事件描述并通过 webhook/MQTT 推送到 HA 或 ntfy。"
+    ],
+    "applicable_scenarios": "适合拥有 UniFi Protect 系统、希望低成本获得 AI 搜索/描述/人脸车牌识别能力的家庭实验室用户；也适合混用 UniFi 与第三方 ONVIF 摄像头、想统一在 Protect 中管理智能检测的 DIY 安防爱好者。",
+    "platform_dependencies": [
+      "Python 3.x（项目主要语言为 Python）",
+      "UniFi Protect 7.3.74 / 7.4.112 / 7.4.114（已在上述版本测试）",
+      "本地视觉模型：Ollama 或兼容 API（用于事件描述、人脸/车牌识别等）",
+      "PostgreSQL + pgvector（本地搜索数据库，Protect 7.3+ 的 Find Anything 依赖）",
+      "可选：Docker / Home Assistant OS 应用安装方式",
+      "可选：ONVIF 第三方摄像头（Reolink、Amcrest、Nest via Scrypted）用于虚拟 AI Port",
+      "可选：Home Assistant / MQTT / ntfy 用于通知集成"
+    ],
+    "category": "AI Agent"
   },
   {
     "full_name": "EchoStretch/kstuff-ng",
@@ -469,62 +712,5 @@
       "无需 API Key；Solana 和 Robinhood Chain 数据以本地 JSON 文件形式提供，不直接连接节点"
     ],
     "category": "数据与爬虫"
-  },
-  {
-    "full_name": "seeARMS/keystone",
-    "name": "keystone",
-    "owner": "seeARMS",
-    "html_url": "https://github.com/seeARMS/keystone",
-    "description": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.",
-    "language": "Python",
-    "topics": [
-      "ai-key",
-      "computer-vision",
-      "home-assistant",
-      "homelab",
-      "local-ai",
-      "nvr",
-      "ollama",
-      "onvif",
-      "pgvector",
-      "proxmox",
-      "security-camera",
-      "self-hosted",
-      "ubiquiti",
-      "unifi",
-      "unifi-protect",
-      "unraid"
-    ],
-    "stars": 1141,
-    "forks": 129,
-    "created_at": "2026-12-01T19:40:17Z",
-    "discovered_date": "2026-12-06",
-    "hn_points": 0,
-    "hn_url": "",
-    "mermaid_diagram": "flowchart LR\n  A[\"UniFi Protect\"] --> B[\"Keystone 虚拟 AI Key/Port\"]\n  B --> C[\"本地视觉模型 (Ollama/API)\"]\n  B --> D[\"pgvector 搜索数据库\"]\n  B --> E[\"ONVIF 第三方摄像头\"]\n  B --> F[\"Home Assistant / MQTT / ntfy\"]\n  C --> G[\"事件描述/人脸/车牌/语音转写\"]\n  D --> H[\"自然语言与图片搜索\"]\n  E --> I[\"智能检测/区域/越线/逗留\"]",
-    "summary": "在自有电脑上为 UniFi Protect 提供虚拟 AI Key 与 AI Port，用本地开源模型实现自然语言搜索、事件描述、人脸车牌识别和第三方摄像头智能检测。",
-    "pain_point": "Ubiquiti 官方 AI Key 和 AI Port 价格高，第三方摄像头和老款 UniFi 摄像头无法使用 Protect 的 AI 功能；Keystone 用本地模型替代，无需云订阅和改机。",
-    "core_features": [
-      "自然语言与图片搜索（Find Anything）：在 Protect 搜索栏输入“red Tesla today”或上传参考图，本地 CPU 即可运行。",
-      "事件描述：用视觉模型（Ollama 或 API）把“Vehicle detected”变成具体句子，并跨摄像头共享上下文。",
-      "虚拟 AI Port：为最多 10 台 ONVIF 第三方摄像头（Reolink、Amcrest、Nest via Scrypted）提供原生智能检测、区域、越线、逗留检测。",
-      "人脸识别与 Enhance Face：在 Protect 的 Faces 中识别 G4/G5 及配对第三方摄像头的人脸，可选使用家庭称呼。"
-    ],
-    "usage_examples": [
-      "比如你想在 Protect 里快速找到“今天下午穿红衣服的人”时，可以直接在搜索栏输入自然语言，Keystone 会调用本地模型返回匹配片段。",
-      "比如你家里有 Reolink 或 Amcrest 的 ONVIF 摄像头，想用 Protect 的智能检测和事件描述时，可以用 Keystone 的虚拟 AI Port 配对，无需购买 Ubiquiti 硬件。",
-      "比如你想让 Home Assistant 在检测到“UPS 快递员放包裹”时自动触发通知，可以用 Keystone 生成的事件描述并通过 webhook/MQTT 推送到 HA 或 ntfy。"
-    ],
-    "applicable_scenarios": "适合拥有 UniFi Protect 系统、希望低成本获得 AI 搜索/描述/人脸车牌识别能力的家庭实验室用户；也适合混用 UniFi 与第三方 ONVIF 摄像头、想统一在 Protect 中管理智能检测的 DIY 安防爱好者。",
-    "platform_dependencies": [
-      "Python 3.x（项目主要语言为 Python）",
-      "UniFi Protect 7.3.74 / 7.4.112 / 7.4.114（已在上述版本测试）",
-      "本地视觉模型：Ollama 或兼容 API（用于事件描述、人脸/车牌识别等）",
-      "PostgreSQL + pgvector（本地搜索数据库，Protect 7.3+ 的 Find Anything 依赖）",
-      "可选：Docker / Home Assistant OS 应用安装方式",
-      "可选：ONVIF 第三方摄像头（Reolink、Amcrest、Nest via Scrypted）用于虚拟 AI Port",
-      "可选：Home Assistant / MQTT / ntfy 用于通知集成"
-    ],
-    "category": "AI Agent"
   }
 ]
