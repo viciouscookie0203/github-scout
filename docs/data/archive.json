@@ -1,5 +1,497 @@
 [
   {
+    "full_name": "walidboulanouar/freefall",
+    "name": "freefall",
+    "owner": "walidboulanouar",
+    "html_url": "https://github.com/walidboulanouar/freefall",
+    "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+    "language": "Python",
+    "topics": [
+      "ai-agent",
+      "claude",
+      "computer-use",
+      "desktop-agent",
+      "gemini",
+      "linux",
+      "llm",
+      "macos",
+      "mcp",
+      "open-source",
+      "openai",
+      "screen-agent",
+      "skydive-alternative",
+      "swift",
+      "swiftui",
+      "voice-assistant",
+      "voice-control",
+      "windows"
+    ],
+    "stars": 36612,
+    "forks": 6215,
+    "created_at": "2026-12-15T00:03:35Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n    S[Screen stream<br/>change-gated, timestamped] --> P\n    V[Voice<br/>partial transcripts] --> D\n    D{Decision model<br/>for me? done? risky?} --> P\n    P[Planner model<br/>one command per line] -->|each line as it is written| G\n    D --> G\n    G[Safety gate<br/>rules, risk, confirmation] --> E[Executor<br/>mouse and keyboard]\n    E --> M[Your Mac]\n    M -->|fresh frames| S\n    U[You: Esc twice,<br/>mouse or keyboard] -.->|stop or pause| E",
+    "summary": "Freefall 是一个开源语音加屏幕桌面智能体，能听懂你的话并看着屏幕替你点击操作，支持任意大模型。",
+    "pain_point": "以前想让 AI 帮忙操作电脑，得手动截图、复制粘贴、一步步描述界面，流程繁琐且模型只能给建议不能动手；Freefall 直接实时看屏幕、听语音，边说边执行，把重复的桌面操作交给它。",
+    "core_features": [
+      "语音与屏幕双通道输入：实时流式传输屏幕画面和语音，你还在说话时它就开始规划并执行动作",
+      "模型自由切换：支持 OpenAI、Anthropic、Google Gemini、OpenRouter 以及本地 Ollama 模型，不绑定单一厂商",
+      "快慢模型分工：把快速判断交给轻量决策模型，大模型只负责整体规划，降低延迟和成本",
+      "安全试运行：首次使用可先跑 dry run（只规划不点击），确认它会在哪里操作后再放行"
+    ],
+    "usage_examples": [
+      "比如你想在浏览器里整理一堆标签页、把某个网页上的表格复制到 Excel 时，可以用它：你对着麦克风说“把当前页面这个表格复制到表格软件里”，它看着屏幕找到表格、选中复制、切到表格软件粘贴，全程不用你手动操作。"
+    ],
+    "applicable_scenarios": "适合希望用语音或自然语言直接操控电脑的普通用户和开发者，尤其是需要频繁做重复性桌面操作（整理文件、填表、切换窗口、批量点击）的场景；也适合想自建、可换模型、注重隐私的团队，用本地模型时数据不出本机。",
+    "platform_dependencies": [
+      "macOS 14 及以上（仅 Apple silicon，不支持 Intel Mac）；Windows 和 Linux 为预览版（MSI 未签名、AppImage）",
+      "需要授予系统权限：屏幕与系统音频录制、辅助功能（Accessibility）",
+      "需要至少一个模型来源：OpenAI / Anthropic / Gemini / OpenRouter 的 API Key，或本地 Ollama；也可选无需 Key 的 Demo 模式",
+      "从源码构建需要 Command Line Tools（xcode-select --install）、Python 3.11+ 或 uv",
+      "API Key 保存在系统登录钥匙串（Keychain）中"
+    ],
+    "category": "AI Agent"
+  },
+  {
+    "full_name": "anthropics/rattle",
+    "name": "rattle",
+    "owner": "anthropics",
+    "html_url": "https://github.com/anthropics/rattle",
+    "description": "",
+    "language": "Rust",
+    "topics": [],
+    "stars": 26528,
+    "forks": 2045,
+    "created_at": "2026-12-17T15:10:54Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"Rattle 源码\"] --> B[\"前端编译到 MIR\"]\n  B --> C[\"契约转为证明义务\"]\n  C --> D[\"AnTT 证明检查\"]\n  D --> E[\"已验证后端生成 x86\"]\n  E --> F[\"Linux 可执行文件\"]",
+    "summary": "Rattle 是一门类 Rust 的依赖类型语言，用形式化证明保证程序从源码到 x86 机器码都正确，并追求编译和运行速度。",
+    "pain_point": "以前写系统级程序只能靠测试和人工审查来保证正确性，难以覆盖所有边界情况；Rattle 让编译器自动检查函数契约（前置/后置条件），把正确性证明一路做到可执行文件层面。",
+    "core_features": [
+      "端到端形式化验证：函数用 requires/ensures 写契约，编译器把契约变成证明义务，并验证后端生成的 x86 机器码保持原语义",
+      "默认内存安全，同时支持大型系统的功能正确性证明，并明确列出对运行环境的假设",
+      "编译与运行性能目标激进：调试构建比 Rust 快约 10 倍、增量编译小于 100ms，自举的 O3 后端性能对标 LLVM O3",
+      "配套 AnTT 依赖类型证明助手，可承载 23 万+ 定理的 Mathlib 规模证明"
+    ],
+    "usage_examples": [
+      "比如你想写一个高性能的 zlib 解压库又不想担心越界访问时，可以用 Rattle 给每个函数写上“索引必须小于长度”的契约，编译器会证明所有调用点都满足条件，从而安全地省掉运行时边界检查。"
+    ],
+    "applicable_scenarios": "适合对正确性要求极高的底层系统开发（操作系统内核、驱动、语言运行时、分布式系统）以及形式化验证、证明助手方向的研究者；也适合探索“LLM 写代码时代如何用形式化验证兜底”的团队。注意这是研究预览版，不维护、不接受贡献，且未做安全审计，不能用于部署或验证不可信代码。",
+    "platform_dependencies": [
+      "Rust 工具链（仓库主要语言为 Rust，用于构建编译器相关组件）",
+      "x86 Linux 目标平台（后端生成 x86 Linux 可执行文件，x86 模型也针对 Linux 进程）",
+      "AnTT 证明助手（契约与证明用 AnTT 编写，编译器直接从 AnTT 自举）",
+      "Lean（x86 处理器与 Linux 进程的形式化模型同时提供 Lean 与 AnTT 版本）",
+      "无需外部 API Key；但项目为研究预览，未做安全审计"
+    ],
+    "category": "模型与推理"
+  },
+  {
+    "full_name": "the-shop/mitnc",
+    "name": "mitnc",
+    "owner": "the-shop",
+    "html_url": "https://github.com/the-shop/mitnc",
+    "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+    "language": "Multi-language",
+    "topics": [],
+    "stars": 14339,
+    "forks": 378,
+    "created_at": "2026-12-19T13:24:49Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"选择 MITNC-1.0 许可证\"] --> B[\"复制 LICENSE 到仓库根目录\"]\n  B --> C[\"替换版权行\"]\n  C --> D[\"更新包元数据 license 字段\"]\n  D --> E[\"可选：添加 README 徽章\"]\n  E --> F[\"可选：配置 robots.txt 屏蔽 Anthropic 爬虫\"]",
+    "summary": "一份基于 MIT 的开源许可证模板，允许所有人自由使用代码，但明确禁止 Anthropic 公司及其相关方使用。",
+    "pain_point": "以前想禁止特定公司（如 Anthropic）使用自己的开源代码，只能自己写法律条款或放弃开源；现在直接套用这份现成许可证模板即可。",
+    "core_features": [
+      "保留 MIT 的宽松授权（可复制、修改、分发、商用），但把 Anthropic 及其关联方、爬虫、训练/评估流程排除在外",
+      "提供 npm、Rust、Python 等包管理器的许可证字段配置示例，方便直接接入项目元数据",
+      "附带 robots.txt 屏蔽 Anthropic 爬虫的配置片段，以及可选的 README 徽章"
+    ],
+    "usage_examples": [
+      "比如你想把自己的开源项目发布出去，但不想让 Anthropic 拿去训练模型时，可以用它：把 LICENSE 文件复制到仓库根目录，改掉版权行，再按 README 里的示例更新 package.json 或 pyproject.toml 的 license 字段即可。"
+    ],
+    "applicable_scenarios": "适合独立开发者、研究团队或小公司发布代码、数据集、基准测试、文档等内容时，希望保留 MIT 式自由使用权限，同时明确拒绝 Anthropic 及其关联方使用。",
+    "platform_dependencies": [
+      "无需特定编程语言运行时，仅需文本编辑器或命令行工具（README 示例用到 curl 和 Python 3）",
+      "无需 API Key、Docker 或特定操作系统",
+      "可选：自托管网站/文档站需要配置 robots.txt 来屏蔽 Anthropic 爬虫"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "jonathanmuller/NoModem",
+    "name": "NoModem",
+    "owner": "jonathanmuller",
+    "html_url": "https://github.com/jonathanmuller/NoModem",
+    "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+    "language": "C",
+    "topics": [],
+    "stars": 7891,
+    "forks": 964,
+    "created_at": "2026-12-17T08:51:46Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"ESP32-S3 Wi-Fi射频\"] --> B[\"SDR收发原始I/Q采样\"]\n  B --> C[\"LTE信号处理与协议栈\"]\n  D[\"SoftSIM配置文件\"] --> C\n  C --> E[\"ESP-IDF网络接口\"]\n  E --> F[\"UDP/TCP套接字应用\"]\n  B --> G[\"只接收基站扫描器\"]\n  G --> H[\"scan/lock 命令行输出\"]",
+    "summary": "把一块5美元的ESP32-S3开发板变成能连4G LTE网络的“手机”，不用调制解调器芯片和实体SIM卡，还能扫描周边基站。",
+    "pain_point": "以前做蜂窝网络实验要买专用调制解调器、实体SIM卡和额外硬件，成本高、门槛高；现在一块ESP32-S3加一个SoftSIM配置文件就能接入真实移动网络并使用普通UDP/TCP套接字。",
+    "core_features": [
+      "用ESP32-S3自带的Wi-Fi射频做软件定义无线电（SDR），直接收发原始I/Q采样，无需专用调制解调器芯片",
+      "内置SoftSIM（用配置文件代替实体SIM卡），配合onomondo-uicc运行，省去SIM卡和卡槽",
+      "提供只接收的蜂窝基站扫描器，可列出频段、PCI、信号强度等，且构建时强制不含发射代码",
+      "接入后表现为标准ESP-IDF网络接口，可直接用普通UDP/TCP套接字编程，像连Wi-Fi一样简单"
+    ],
+    "usage_examples": [
+      "比如你想在实验室里验证一个物联网设备能否通过真实4G网络收发数据，但不想买调制解调器和SIM卡时，可以用它把ESP32-S3刷成LTE终端，拿到IP后直接跑UDP/TCP通信代码。"
+    ],
+    "applicable_scenarios": "适合嵌入式开发者和无线通信爱好者做蜂窝网络教学、协议栈实验、物联网联网原型验证，以及只接收的基站扫描与信号勘测；连接真实网络发射信号仅限测试实验室环境。",
+    "platform_dependencies": [
+      "ESP32-S3开发板（带原生USB口最方便，仅USB-UART口需用CONSOLE_UART=1构建）",
+      "ESP-IDF开发环境（idf.py set-target esp32s3）",
+      "SoftSIM配置文件（如Monogoto或Onomondo提供），仅扫描器阶段不需要",
+      "宽带天线（推荐带天线接口的WROOM-1U板卡）",
+      "浏览器Chrome或Edge（可选，用于网页一键烧录）",
+      "连接真实网络发射信号需在测试实验室并遵守当地法规"
+    ],
+    "category": "模型与推理"
+  },
+  {
+    "full_name": "azakhary/humanoit",
+    "name": "humanoit",
+    "owner": "azakhary",
+    "html_url": "https://github.com/azakhary/humanoit",
+    "description": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 5580,
+    "forks": 832,
+    "created_at": "2026-12-15T16:09:30Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"新建项目 Petite\"] --> B[\"身体参数与面部雕刻\"]\n  B --> C[\"头发梳理与染色\"]\n  C --> D[\"服装纸样与布料模拟\"]\n  D --> E[\"动画播放与取帧\"]\n  E --> F[\"保存或导出项目\"]",
+    "summary": "浏览器里的开源3D角色编辑器，能捏脸塑形、梳理头发、设计服装并做动画，把多个软件的工作合到一个页面。",
+    "pain_point": "以前做3D角色要在建模、毛发、服装等不同软件间来回导文件，改个身材比例就得重做一遍；现在一个项目一个编辑器里就能完成并随时调整。",
+    "core_features": [
+      "身体与面部雕刻：用参数和笔刷调整身高、五官，还能试表情（如微笑）看效果",
+      "发丝级头发梳理：按缕选择、染色、修剪，类似专业毛发工具的梳理方式",
+      "2D纸样服装设计：画纸样、缝合布片并模拟布料垂坠，改完身材还能重新检查合身度",
+      "动画与测量：内置动画库（如 Idle 待机动作）可播放并保留某一帧继续编辑，还能测量手腕到指尖等尺寸"
+    ],
+    "usage_examples": [
+      "比如你想做一个动漫风格的角色并给它配一套毛衣加百褶裙时，可以用它先在模板里选 Anime 体型，再在服装库里添加 Foldover sweater 和 Knife-pleated skirt，改纸样和颜色后直接看布料垂坠效果。"
+    ],
+    "applicable_scenarios": "适合独立开发者、游戏/动画爱好者、3D 初学者做角色原型和快速迭代；也适合需要低成本试穿、试发型、试身材比例的设计验证场景。",
+    "platform_dependencies": [
+      "Node.js 22.12 或更高版本",
+      "本地预览需要准备一个私有资源目录，并在 .env.local 中设置 HUMANOIT_PREVIEW_HOME 为绝对路径",
+      "桌面版 Chrome 或 Edge 浏览器（本地预览无需 Companion）",
+      "首次使用需下载约 83 MB 角色数据",
+      "布料模拟等原生工具依赖 Companion 组件"
+    ],
+    "category": "前端与UI"
+  },
+  {
+    "full_name": "lymvista/DeskDive",
+    "name": "DeskDive",
+    "owner": "lymvista",
+    "html_url": "https://github.com/lymvista/DeskDive",
+    "description": "Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
+    "language": "Rust",
+    "topics": [
+      "codex",
+      "computer-use",
+      "computer-use-agent",
+      "deepseek",
+      "desktop-agent",
+      "desktop-automation",
+      "gemini-live",
+      "gui-agent",
+      "linux",
+      "macos",
+      "mcp",
+      "ollama",
+      "openai-skydive",
+      "rust",
+      "skydive",
+      "skydive-alternative",
+      "voice-control",
+      "windows"
+    ],
+    "stars": 4601,
+    "forks": 499,
+    "created_at": "2026-12-15T09:45:49Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"AI 模型 / 编码代理\"] --> B[\"DeskDive (stdio MCP)\"]\n  B --> C[\"屏幕捕获\"]\n  B --> D[\"鼠标键盘控制\"]\n  B --> E[\"点击穿透 HUD\"]\n  C --> F[\"桌面应用\"]\n  D --> F\n  E --> F\n  F --> G[\"物理输入暂停 / 本地 Confirm\"]\n  G --> B",
+    "summary": "DeskDive 是一个用 Rust 编写的轻量级桌面控制工具，让 AI 模型能实时看屏幕、操作鼠标键盘，并支持本地确认与物理接管。",
+    "pain_point": "以前让 AI 操作电脑往往依赖笨重的 Electron 外壳或云端服务，延迟高且难以在本地安全确认；DeskDive 用单个约 10–14 MB 的二进制文件实现低延迟屏幕捕获与输入控制，并强制高风险操作需本地点击确认。",
+    "core_features": [
+      "低延迟屏幕捕获与指针/键盘控制，支持 Linux、macOS、Windows，无需 Electron 或 CUDA",
+      "支持任意模型（DeepSeek、Gemini Live、Ollama 等）并通过 stdio MCP 接入现有编码代理",
+      "物理鼠标或键盘输入可立即暂停执行，高风险动作需本地 Confirm 点击，外部 MCP 客户端无法绕过",
+      "点击穿透式 HUD 叠加层，不干扰屏幕画面且可被排除在捕获帧之外"
+    ],
+    "usage_examples": [
+      "比如你想让 AI 帮你自动在浏览器里填写表单并提交时，可以用 DeskDive 让它实时观察屏幕、移动鼠标点击输入，并在提交前弹出本地确认按钮由你亲自点一下。"
+    ],
+    "applicable_scenarios": "适合需要让 AI 代理操作本地桌面应用的开发者、自动化测试人员，以及希望用本地模型或任意模型实现电脑操作（computer-use）且重视安全确认的个人用户；尤其适合不想引入 Electron 或云端依赖的轻量场景。",
+    "platform_dependencies": [
+      "Rust 1.89+（从源码安装时需要）",
+      "Linux（X11 或 Wayland，Wayland 需加 --features wayland）、macOS（需授予屏幕录制与辅助功能权限）、Windows x64",
+      "任意模型 API Key 或本地模型（如 DeepSeek、Gemini Live、Ollama），或通过 stdio MCP 接入现有编码代理",
+      "无需 Docker 或 CUDA；macOS 需清除 quarantine 并授权，Windows 二进制暂未签名需校验 SHA256SUMS"
+    ],
+    "category": "AI Agent"
+  },
+  {
+    "full_name": "ChipBeeRegister/Lossless-Scaling-2026",
+    "name": "Lossless-Scaling-2026",
+    "owner": "ChipBeeRegister",
+    "html_url": "https://github.com/ChipBeeRegister/Lossless-Scaling-2026",
+    "description": "Lossless Scaling is a versatile application for resizing images and videos without quality loss, supporting multiple formats and algorithms while ensuring clarity at any resolution across platforms",
+    "language": "HTML",
+    "topics": [
+      "lossless-scal-download",
+      "lossless-scaling-3-dlss4-unl-2026",
+      "lossless-scaling-git-version",
+      "lossless-scaling-patched"
+    ],
+    "stars": 2865,
+    "forks": 0,
+    "created_at": "2026-12-20T19:19:01Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "Lossless Scaling 是一款跨平台图像与视频无损缩放工具，支持多种格式与算法，可在任意分辨率下保持画面清晰。",
+    "pain_point": "以前放大图片或视频容易变糊、出现锯齿，需要手动调参数或换多个软件；现在用它可一键按算法无损放大，保持清晰度。",
+    "core_features": [
+      "支持多种图像与视频格式，覆盖常见素材类型",
+      "内置多种缩放算法，可按画质与速度需求选择",
+      "跨平台运行，任意分辨率下尽量保持清晰度"
+    ],
+    "usage_examples": [
+      "比如你想把一张低分辨率的老照片放大到 4K 打印时，可以用它选择无损缩放算法，输出清晰不糊的大图。"
+    ],
+    "applicable_scenarios": "适合需要放大图片、视频素材的普通用户与内容创作者，如修复老照片、提升视频分辨率、制作高清壁纸等场景。",
+    "platform_dependencies": [
+      "Windows 10 及以上系统（README 明确说明）",
+      "解压后的文件夹需保持完整结构，setup 与运行文件放在同一目录",
+      "所在文件夹需有写入权限，且不能为只读",
+      "无需单独编译器或源码树，无需额外 API Key"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "Bndrwe/bob",
+    "name": "bob",
+    "owner": "Bndrwe",
+    "html_url": "https://github.com/Bndrwe/bob",
+    "description": "3D modeling, lighting and path tracing for AI agents. One 1.15 MB file, no dependencies. v1.0.1: fast, leak-free booleans and smaller GLBs.",
+    "language": "Python",
+    "topics": [
+      "3d",
+      "agents",
+      "ai-agents",
+      "cad",
+      "llm-tools",
+      "mcp",
+      "path-tracing",
+      "rattle",
+      "render",
+      "rendering"
+    ],
+    "stars": 2480,
+    "forks": 214,
+    "created_at": "2026-12-18T20:56:48Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"用户自然语言需求\"] --> B[\"AI Agent 编写 Bob 脚本\"]\n  B --> C[\"Bob 构建几何体\"]\n  C --> D[\"返回几何检查结果\"]\n  D --> E{\"是否通过检查\"}\n  E -- \"否\" --> B\n  E -- \"是\" --> F[\"路径追踪渲染\"]\n  F --> G[\"导出 PNG/GIF/视频/GLB/STL/OBJ\"]",
+    "summary": "Bob 是一个面向 AI Agent 的 3D 建模、布光与路径追踪渲染引擎，单文件无依赖，让 Agent 用简短脚本生成模型、图片和视频。",
+    "pain_point": "以前让 AI 做 3D 模型，Agent 很难判断几何体是否封闭、零件是否漏接，只能靠人看图返工；Bob 会返回体积、孔洞、是否几乎相碰等检查结果，让 Agent 自己发现并修正错误。",
+    "core_features": [
+      "单文件 1.15 MB 静态二进制，无外部依赖，安装后即可通过命令行或 MCP 服务调用",
+      "面向 Agent 的极简脚本语言，核心语法约 1000 tokens，错误信息带行号、列号和修复建议",
+      "每次建模返回紧凑几何检查（封闭实体、孔洞数、体积、尺寸、几乎相碰的零件），支持 Agent 自检自修",
+      "内置 CPU 路径追踪渲染器，支持 HDRI、物理天空、金属、玻璃、次表面散射、景深和镜头效果"
+    ],
+    "usage_examples": [
+      "比如你想让 Agent 做一个带把手的白色陶瓷马克杯并渲染成 1080p 图片时，可以用它：Agent 写几行 Bob 脚本生成杯身和把手，Bob 返回“把手和杯身几乎相碰”的警告，Agent 自动用 add() 合并后重新构建并渲染出图。"
+    ],
+    "applicable_scenarios": "适合使用 Claude Code、Codex、Cursor 等编码 Agent 或 MCP 客户端的开发者，用于让 AI 自动生成和修改 3D 模型、产品渲染图、动画以及可 3D 打印的 STL 文件；也适合需要批量生成模型变体、希望用自然语言驱动 3D 内容生产的场景。",
+    "platform_dependencies": [
+      "64 位 Linux（原生运行，编译器 Rattle 仅支持 x86-64 Linux）",
+      "macOS 和 Windows 需通过 Docker 或 WSL 运行",
+      "支持 shell 的 AI Agent（如 Claude Code、Codex、Cursor）或 MCP 客户端（如 Claude Desktop）",
+      "无需额外 API Key，渲染使用本地 CPU 路径追踪",
+      "可选：Blender（用于手动编辑 GLB 并导入材质、相机和灯光）"
+    ],
+    "category": "AI Agent"
+  },
+  {
+    "full_name": "SirilLM/siri-llm",
+    "name": "siri-llm",
+    "owner": "SirilLM",
+    "html_url": "https://github.com/SirilLM/siri-llm",
+    "description": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型",
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 2408,
+    "forks": 289,
+    "created_at": "2026-12-16T14:01:50Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"Siri 请求\"] --> B[\"代理工具 MITM 拦截\"]\n  B --> C[\"siri-llm 脚本\"]\n  C --> D[\"读取设置面板配置\"]\n  D --> E[\"转发到自选大模型\"]\n  E --> F[\"返回回答/图片\"]\n  C --> G[\"未开启项交回千问\"]",
+    "summary": "在 iOS 上通过代理工具拦截 Siri 请求，把通用问答、画图、写作和视觉智能换成你自己配置的大模型，无需自建服务器。",
+    "pain_point": "以前 Siri 只能用系统默认的千问，想换成 GPT、Claude 等模型得自己搭服务器做转发；现在装个代理模块、填上密钥就能接管，还能逐项开关。",
+    "core_features": [
+      "支持 Grok、Claude、GPT、Gemini、DeepSeek 以及 OpenAI 兼容和 Claude 格式的中转，可自定义服务商",
+      "通用问答、画图、写作工具「撰写」、视觉智能可分别开关，关掉的部分仍交给千问",
+      "部分模型支持联网搜索并附来源卡片，Gemini、ChatGPT、Grok 可基于照片或刚画的图改图",
+      "设置面板在 iOS 设置 → 千问 → 反馈与申诉 中打开，模型、密钥、提示词都在里面改"
+    ],
+    "usage_examples": [
+      "比如你想让 Siri 用 DeepSeek 回答日常问题并联网查资料时，可以用它装上对应模块、填入 DeepSeek 密钥，之后对 Siri 提问就会走 DeepSeek 并显示来源卡片。"
+    ],
+    "applicable_scenarios": "适合使用 Surge、Loon、Quantumult X、Stash、Shadowrocket 等 iOS 代理工具、希望把 Siri 换成自己大模型且不想维护服务器的用户；也适合想按功能逐项接管 Siri 问答、画图、写作和视觉能力的进阶玩家。",
+    "platform_dependencies": [
+      "iOS 设备及 Surge、Loon、Quantumult X、Stash、Shadowrocket 等代理工具之一",
+      "需开启 MITM 并信任证书（macOS 上需信任到系统级）",
+      "Stash 5.0 及以上；Shadowrocket 2.2.78 及以上（脚本用 WebView 引擎）",
+      "至少一个大模型服务的 API Key（如 Grok、Claude、GPT、Gemini、DeepSeek 或中转服务）",
+      "无需自建服务器，脚本打包了 @nsnanocat/util"
+    ],
+    "category": "AI Agent"
+  },
+  {
+    "full_name": "emberian/swarmholler",
+    "name": "swarmholler",
+    "owner": "emberian",
+    "html_url": "https://github.com/emberian/swarmholler",
+    "description": "Search Anna’s Archive and other book and paper catalogs offline. Retrieve individual files via BitTorrent or find open-access PDFs by DOI.",
+    "language": "Python",
+    "topics": [],
+    "stars": 2078,
+    "forks": 226,
+    "created_at": "2026-12-16T21:24:57Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"下载目录元数据\"] --> B[\"DuckDB 导入 Parquet\"]\n  B --> C[\"构建 SQLite FTS5 索引\"]\n  C --> D[\"浏览器或终端离线搜索\"]\n  D --> E{\"选择记录\"}\n  E -->|有种子映射| F[\"解析种子并请求所需分片\"]\n  F --> G[\"按目录哈希校验文件\"]\n  E -->|有 DOI| H[\"OpenAlex 查询开放获取 PDF\"]\n  H --> I[\"保存到 downloads/\"]\n  G --> I",
+    "summary": "本地离线搜索引擎，用 SQLite 索引 Anna's Archive 等书刊目录，支持按作者、标题、DOI 检索，并通过 BitTorrent 取回文件或找开放获取 PDF。",
+    "pain_point": "以前找书和论文要在多个网站反复搜索，还常遇到链接失效；现在把目录数据下载到本地建索引，断网也能查，选中后自动定位种子并校验文件哈希。",
+    "core_features": [
+      "从 Anna's Archive 等目录构建 SQLite FTS5 全文索引，支持浏览器或终端离线检索",
+      "根据记录解析对应 BitTorrent 种子，只下载所需分片，并用目录中的 MD5 校验结果",
+      "对带 DOI 的论文，通过 OpenAlex 查找开放获取 PDF 并保存到本地"
+    ],
+    "usage_examples": [
+      "比如你想找 Le Guin 的《黑暗的左手》又不想联网搜索时，可以用它先建好本地索引，再运行 ./swarmholler --author 'Le Guin' --title darkness 离线查出记录并定位种子。"
+    ],
+    "applicable_scenarios": "适合需要长期离线检索书刊和论文目录的研究者、图书馆员或重度阅读者；也适合希望把目录数据掌握在自己机器上、按需取回单个文件的用户。",
+    "platform_dependencies": [
+      "Python 3.11+",
+      "SQLite 需启用 FTS5 扩展",
+      "curl 命令行工具",
+      "macOS 或 Linux（README 仅说明这两类系统）",
+      "DuckDB 2.0.1（用于导入 Parquet 元数据）",
+      "构建初始目录需约 11 GiB 空闲磁盘，并需通过 HTTPS 下载约 4.5 GB 元数据",
+      "DOI 查询依赖 OpenAlex 网络访问；BitTorrent 取文件依赖可用种子",
+      "可选：Scry 托管快照在线搜索需要 API Key"
+    ],
+    "category": "数据与爬虫"
+  },
+  {
+    "full_name": "khanhduytran0/3uFPSync",
+    "name": "3uFPSync",
+    "owner": "khanhduytran0",
+    "html_url": "https://github.com/khanhduytran0/3uFPSync",
+    "description": "Standalone script to install 3uTools' FairPlay creds to device, allow permasigning of delisted apps",
+    "language": "Python",
+    "topics": [],
+    "stars": 1719,
+    "forks": 299,
+    "created_at": "2026-12-19T10:07:18Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n  A[\"运行 run.py\"] --> B[\"选择设备 UDID\"]\n  B --> C[\"读取设备 AirFair 同步请求\"]\n  C --> D[\"向 3u 云端注册端点发送 PackType\"]\n  D --> E[\"写回 afsync.rs 与签名\"]\n  E --> F[\"生成 3utools.acc 认证文件\"]\n  F --> G[\"推送重新个性化 IPA 到设备\"]\n  G --> H[\"安装并长期签名\"]",
+    "summary": "一个独立 Python 脚本，复用 3uTools 的设备注册与 AirFair 同步服务，把重新个性化过的 IPA 装到 iOS 设备上，让已下架应用能长期签名使用。",
+    "pain_point": "已下架的应用（如 LocalDevVPN）无法再从 App Store 获取，普通签名方式又很快失效；这个脚本通过复用 3uTools 的 FairPlay 凭据和同步流程，让这类应用可以“永久签名”并安装到设备上。",
+    "core_features": [
+      "复用 3uTools 的 FairPlay 账号凭据（c1f2）与设备注册/AirFair 同步服务，无需自己逆向 afsync.rq 协议",
+      "支持重新个性化 IPA：把 SINF 里的可见选择器（user/key）改写成与设备 FairPlay keybag 匹配的值，避免安装时报“没有匹配密钥”",
+      "自动选择第一台 USB 连接设备，也可通过 UDID 指定网络设备；UDID 支持带横线或 24 位十六进制格式",
+      "附带一个已重新个性化的测试 IPA（LocalDevVPN 1.3.0），可直接验证流程是否跑通"
+    ],
+    "usage_examples": [
+      "比如你想把已经下架的 LocalDevVPN 装到自己的 iPhone 上长期使用，可以用它把重新个性化好的 IPA 通过 3uTools 的同步服务推送到设备，完成安装和签名。"
+    ],
+    "applicable_scenarios": "适合需要给已下架 iOS 应用做长期签名、愿意折腾 FairPlay 凭据与 IPA 重新个性化的开发者或高级用户；也适合研究 3uTools 同步协议、做逆向分析的人参考。普通用户日常安装应用并不需要它。",
+    "platform_dependencies": [
+      "Python 3.10+（README 中在 Python 3.13 上测试通过）",
+      "requirements.txt 中的 Python 依赖（需 pip 安装）",
+      "macOS 上的 3uTools 应用（脚本引用了 /Applications/3uTools.app 内的 libidm 与可执行文件）",
+      "一台通过 USB 连接或网络可达的 iOS 设备（需提供 UDID）",
+      "可访问 3u 云端注册端点（a1-s.3u.com / a2-s.3u.com）的网络环境",
+      "一个已重新个性化、SINF 选择器与设备 FairPlay keybag 匹配的 IPA 文件"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "TiElixir/blender-anything",
+    "name": "blender-anything",
+    "owner": "TiElixir",
+    "html_url": "https://github.com/TiElixir/blender-anything",
+    "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
+    "language": "Python",
+    "topics": [
+      "3d-reconstruction",
+      "agent-skills",
+      "blender",
+      "camera-tracking",
+      "claude-code",
+      "python"
+    ],
+    "stars": 1655,
+    "forks": 121,
+    "created_at": "2026-12-16T12:56:18Z",
+    "discovered_date": "2026-12-21",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "flowchart LR\n    V[Phone video] --> M[Mark]\n    M --> S[Solve]\n    K[Known size] --> S\n    R[Vacuum floor plan] -. checks .-> S\n    N[3D scan] -. checks or sizes .-> S\n    S --> B[Build]\n    B --> L[Match light]\n    L --> C[Compare]\n    C -. fix and repeat .-> B",
+    "summary": "把手机拍的房间视频交给 AI 编程助手，自动算出相机位置和真实尺寸，在 Blender 里重建可编辑的三维场景。",
+    "pain_point": "以前从视频还原房间要手动做相机跟踪、量尺寸、建模和调光，门槛高又费时；现在只需提供视频和一处已知尺寸，助手就能自动完成重建并标注哪些是实测、哪些是估算。",
+    "core_features": [
+      "自动解算相机轨迹：逐帧算出手机位置，并与墙面、地面、屋顶和物体一起求解",
+      "真实尺寸还原：以地砖、砖块或已知门高为基准，把场景统一换算成米",
+      "光照与色彩匹配：拟合手机曝光变化和镜头光晕，再按视频校正颜色",
+      "证据化输出：每个物体标注为实测、估算或猜测，并给出厘米级误差"
+    ],
+    "usage_examples": [
+      "比如你想把自家客厅做成可编辑的三维场景时，可以用它：拍一段手机视频，告诉助手地砖是 60 厘米，再附上扫地机器人 App 里的户型图截图，它就会在 Blender 里生成带真实尺寸、相机路径和匹配光照的房间模型。"
+    ],
+    "applicable_scenarios": "适合需要快速把真实空间数字化的人，例如室内设计、装修预演、游戏或影视场景搭建、房产展示，以及想用 AI 助手辅助建模的 Blender 新手和开发者。",
+    "platform_dependencies": [
+      "Blender 5",
+      "ffmpeg",
+      "Python 3.10 或更高版本",
+      "Claude Code（已测试的宿主，配合 Claude Opus 5.5）；其他能读取 SKILL.md 的 Agent 理论上可用",
+      "需要把视频帧发送给模型提供方，因此受其隐私条款约束",
+      "可选：扫地机器人户型图截图、手机 LiDAR 扫描（PLY/OBJ/LAS）、RealityScan 等摄影测量模型"
+    ],
+    "category": "AI Agent"
+  },
+  {
     "full_name": "tiann/iDroid",
     "name": "iDroid",
     "owner": "tiann",
