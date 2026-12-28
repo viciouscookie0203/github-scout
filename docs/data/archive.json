@@ -1,5 +1,382 @@
 [
   {
+    "full_name": "fursonek/smooth",
+    "name": "smooth",
+    "owner": "fursonek",
+    "html_url": "https://github.com/fursonek/smooth",
+    "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+    "language": "Rust",
+    "topics": [],
+    "stars": 9199,
+    "forks": 967,
+    "created_at": "2026-12-24T22:29:12Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Rust"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "yetone/alma",
+    "name": "alma",
+    "owner": "yetone",
+    "html_url": "https://github.com/yetone/alma",
+    "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+    "language": "Go",
+    "topics": [],
+    "stars": 7168,
+    "forks": 1109,
+    "created_at": "2026-12-24T12:09:19Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Go"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "anomalyco/bloodshot",
+    "name": "bloodshot",
+    "owner": "anomalyco",
+    "html_url": "https://github.com/anomalyco/bloodshot",
+    "description": "A code-first film studio written in Blood",
+    "language": "C",
+    "topics": [],
+    "stars": 4797,
+    "forks": 251,
+    "created_at": "2026-12-25T22:13:37Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "A code-first film studio written in Blood",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "C"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "context-dot-dev/blood-browser",
+    "name": "blood-browser",
+    "owner": "context-dot-dev",
+    "html_url": "https://github.com/context-dot-dev/blood-browser",
+    "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+    "language": "JavaScript",
+    "topics": [
+      "automation",
+      "blood",
+      "browser",
+      "cdp",
+      "headless-browser",
+      "mcp",
+      "playwright",
+      "puppeteer",
+      "selenium",
+      "web-scraping"
+    ],
+    "stars": 3476,
+    "forks": 242,
+    "created_at": "2026-12-25T22:36:33Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "JavaScript"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "arezoumarita2-spec/ai-image-video-generators-no-filter",
+    "name": "ai-image-video-generators-no-filter",
+    "owner": "arezoumarita2-spec",
+    "html_url": "https://github.com/arezoumarita2-spec/ai-image-video-generators-no-filter",
+    "description": "Compare AI image and video generators by quality, consistency and cost per result. Explore the tools and read full reviews at https://aicompanionexplorer.com",
+    "language": "Multi-language",
+    "topics": [
+      "ai-image-generator-free",
+      "ai-image-generator-online",
+      "ai-image-generator-pc",
+      "uncensored-ai-image-video-generator"
+    ],
+    "stars": 3053,
+    "forks": 5,
+    "created_at": "2026-12-24T08:52:02Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "Compare AI image and video generators by quality, consistency and cost per result. Explore the tools and read full reviews at https://aicompanionexplorer.com",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Multi-language"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "User-fpj/-NSFW-AI-Image-Video-Generator",
+    "name": "-NSFW-AI-Image-Video-Generator",
+    "owner": "User-fpj",
+    "html_url": "https://github.com/User-fpj/-NSFW-AI-Image-Video-Generator",
+    "description": " 2026 reviews and comparisons of AI companions, NSFW chat, and AI image and AI video generator platforms. Explore features, pricing, output quality, privacy controls, and limitations to find the right service. Full guides: https://aicompaniondesk.com/",
+    "language": "Multi-language",
+    "topics": [
+      "ai-chatbot",
+      "ai-futa-generator",
+      "ai-futanari-generator",
+      "ai-generated-futa",
+      "ai-image-generator-free",
+      "image-to-video-ai",
+      "uncensored-ai-chat",
+      "uncensored-ai-image-video-generator",
+      "unrestricted-ai",
+      "unrestricted-ai-image-generator",
+      "unrestricted-ai-video-generator"
+    ],
+    "stars": 2614,
+    "forks": 4,
+    "created_at": "2026-12-26T18:25:56Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": " 2026 reviews and comparisons of AI companions, NSFW chat, and AI image and AI video generator platforms. Explore features, pricing, output quality, privacy controls, and limitations to find the right service. Full guides: https://aicompaniondesk.com/",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Multi-language"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "jualatikah/rob",
+    "name": "rob",
+    "owner": "jualatikah",
+    "html_url": "https://github.com/jualatikah/rob",
+    "description": "",
+    "language": "CSS",
+    "topics": [
+      "rob-run-cheat-overlay"
+    ],
+    "stars": 2571,
+    "forks": 4,
+    "created_at": "2026-12-23T14:07:35Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "jualatikah/rob",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "CSS"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "rysana-os/ftlc",
+    "name": "ftlc",
+    "owner": "rysana-os",
+    "html_url": "https://github.com/rysana-os/ftlc",
+    "description": "FTLC is a C and C++ compiler",
+    "language": "C++",
+    "topics": [],
+    "stars": 1713,
+    "forks": 107,
+    "created_at": "2026-12-25T16:00:50Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "FTLC is a C and C++ compiler",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "C++"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "ThornMinister31/Lossless-Scaling-Desktop",
+    "name": "Lossless-Scaling-Desktop",
+    "owner": "ThornMinister31",
+    "html_url": "https://github.com/ThornMinister31/Lossless-Scaling-Desktop",
+    "description": "Lossless Scaling is a versatile application for resizing images and videos without quality loss, supporting multiple formats and algorithms while ensuring clarity at any resolution across platforms",
+    "language": "HTML",
+    "topics": [
+      "lossless-scal-download",
+      "lossless-scaling-3-dlss4-unl-2026",
+      "lossless-scaling-git-version",
+      "lossless-scaling-patched"
+    ],
+    "stars": 1644,
+    "forks": 1,
+    "created_at": "2026-12-26T08:38:17Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "Lossless Scaling is a versatile application for resizing images and videos without quality loss, supporting multiple formats and algorithms while ensuring clarity at any resolution across platforms",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "HTML"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "everettjf/PocketNT",
+    "name": "PocketNT",
+    "owner": "everettjf",
+    "html_url": "https://github.com/everettjf/PocketNT",
+    "description": "A user-mode NT kernel that runs Windows on ARM64 programs natively on Android: no VM, no translation, no JIT.",
+    "language": "C++",
+    "topics": [
+      "android",
+      "arm64",
+      "compatibility-layer",
+      "nt-kernel",
+      "windows-on-arm"
+    ],
+    "stars": 1390,
+    "forks": 98,
+    "created_at": "2026-12-26T01:02:34Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "A user-mode NT kernel that runs Windows on ARM64 programs natively on Android: no VM, no translation, no JIT.",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "C++"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "cihataykas/talktofit-3d-exercises",
+    "name": "talktofit-3d-exercises",
+    "owner": "cihataykas",
+    "html_url": "https://github.com/cihataykas/talktofit-3d-exercises",
+    "description": "680 exercises in 3D on a male and a female body, with players for the web, iPhone and Android.",
+    "language": "Python",
+    "topics": [],
+    "stars": 1361,
+    "forks": 219,
+    "created_at": "2026-12-23T12:08:43Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "680 exercises in 3D on a male and a female body, with players for the web, iPhone and Android.",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "Python"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
+    "full_name": "LiteLoaderCC/LiteloaderCC",
+    "name": "LiteloaderCC",
+    "owner": "LiteLoaderCC",
+    "html_url": "https://github.com/LiteLoaderCC/LiteloaderCC",
+    "description": "轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯",
+    "language": "JavaScript",
+    "topics": [],
+    "stars": 1320,
+    "forks": 176,
+    "created_at": "2026-12-23T04:35:10Z",
+    "discovered_date": "2026-12-28",
+    "hn_points": 0,
+    "hn_url": "",
+    "mermaid_diagram": "",
+    "summary": "轻量简洁的Claude Code桌面端插件框架，内置反检测插件。Fuck Claude! (╬▔皿▔)╯",
+    "pain_point": "解决研发或自动化流程中的重复效率问题。",
+    "core_features": [
+      "开源可自托管",
+      "结构清晰易于二次集成"
+    ],
+    "usage_examples": [],
+    "applicable_scenarios": "适合相关技术栈开发者参考与评估使用。",
+    "platform_dependencies": [
+      "JavaScript"
+    ],
+    "category": "开发效率优化工具"
+  },
+  {
     "full_name": "walidboulanouar/freefall",
     "name": "freefall",
     "owner": "walidboulanouar",
